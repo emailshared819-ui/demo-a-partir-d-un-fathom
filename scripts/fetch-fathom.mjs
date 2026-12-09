@@ -66,6 +66,11 @@ try {
 
   const title = (await page.title()).trim();
 
+  // Durée affichée par Fathom (« 24 mins »), avant nettoyage
+  const raw0 = await page.evaluate(() => document.body.innerText);
+  const dureeMatch = raw0.match(/^(\d+)\s*mins?$/m);
+  let dureeMin = dureeMatch ? Number(dureeMatch[1]) : null;
+
   // 1) Résumé (onglet affiché par défaut). Il arrive quelques secondes après
   //    le reste de la page ; on attend qu'il apparaisse (max 20 s). Il peut
   //    ne jamais venir si Fathom n'en a pas généré pour cet appel.
@@ -91,7 +96,37 @@ try {
       }
     }
   });
-  const transcript = clean(await page.evaluate(() => document.body.innerText));
+  const rawT = await page.evaluate(() => document.body.innerText);
+  if (dureeMin === null) { const m = rawT.match(/^(\d+)\s*mins?$/m); if (m) dureeMin = Number(m[1]); }
+  let transcript = clean(rawT);
+
+  // Fathom répète en fin de page le panneau latéral (titre, date, ACTION ITEMS,
+  // YOUR/THEIR QUESTIONS). On le coupe de la transcription.
+  {
+    const lines = transcript.split("\n");
+    const markers = /^(ACTION ITEMS|YOUR QUESTIONS|THEIR QUESTIONS|Copy for .*|Copy Follow-up Email)$/;
+    let cut = -1;
+    for (let i = Math.floor(lines.length / 2); i < lines.length; i++) {
+      if (markers.test(lines[i].trim())) { cut = i; break; }
+    }
+    if (cut > 0) {
+      // remonter au-dessus du titre et de la date répétés juste avant
+      let start = cut;
+      for (let k = 1; k <= 4 && start - 1 >= 0; k++) {
+        const l = lines[start - 1].trim();
+        if (l === "" || l === title || /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(l) || title.startsWith(l)) start--;
+        else break;
+      }
+      transcript = lines.slice(0, start).join("\n").trim();
+    }
+  }
+
+  // Pas de vrai résumé : Fathom affiche alors la même chose dans les deux onglets
+  if (summary && transcript && summary.slice(0, 300) === transcript.slice(0, 300)) summary = "";
+
+  const avertissements = [];
+  if (dureeMin !== null && dureeMin < 5) avertissements.push(`appel très court (${dureeMin} min)`);
+  if (transcript.length < 1500) avertissements.push(`transcription très courte (${transcript.length} caractères)`);
 
   if (transcript.length < 200 && summary.length < 200) {
     throw new Error("Page vide : le lien est-il bien public (partage activé dans Fathom) ?");
@@ -104,6 +139,10 @@ try {
     "",
     `Source : ${url}`,
     `Récupéré le : ${new Date().toISOString().slice(0, 10)}`,
+    `Durée : ${dureeMin !== null ? dureeMin + " min" : "inconnue"}`,
+    ...(avertissements.length ? ["", `> ATTENTION : ${avertissements.join(", ")}. Vérifie qu'il y a assez de matière avant de continuer.`] : []),
+    "",
+    "> Les noms des intervenants et certains mots (noms propres, sigles) sont souvent mal transcrits : recoupe avec le contexte.",
     "",
     "## Résumé Fathom",
     "",
@@ -116,7 +155,7 @@ try {
   ].join("\n");
   const file = path.join(outDir, "fathom.md");
   await writeFile(file, md, "utf8");
-  console.log(JSON.stringify({ title, file, summaryChars: summary.length, transcriptChars: transcript.length }));
+  console.log(JSON.stringify({ title, file, dureeMin, summaryChars: summary.length, transcriptChars: transcript.length, avertissements }));
 } finally {
   await browser.close();
 }
