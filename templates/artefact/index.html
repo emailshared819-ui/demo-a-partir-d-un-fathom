@@ -121,7 +121,7 @@ const DEMO = {
   essai: {
     // "essai" : un cas → un résultat (posts, emails, relances…). "conversation" : une fenêtre de chat (chatbot, agent vocal montré à l'écrit).
     mode: "essai",
-    // En mode conversation seulement : le premier message de l'agent
+    // En mode conversation seulement (ignoré en mode essai) : le premier message de l'agent
     accueil: "Bonjour, ici l'assistant de Marc. Vous avez une question sur un devis ou un dépannage ?",
     titre: "Essaie avec un vrai devis",
     label: "Le devis à relancer",
@@ -135,12 +135,14 @@ const DEMO = {
       { nom: "Chaudière", entree: "Remplacement de chaudière, M. Petit, devis de 4 100 € envoyé il y a 3 semaines, il hésitait sur le délai",
         sortie: "RELANCE 1 (email)\nBonjour Monsieur Petit, vous m'aviez parlé du délai : j'ai une disponibilité la semaine du 12. Je vous la garde jusqu'à jeudi si ça vous convient.\n\nRELANCE 2 (SMS)\nBonjour M. Petit, Marc pour la chaudière. Le créneau du 12 est toujours libre, je vous le réserve ?\n\nRELANCE 3 (appel)\n« Bonjour Monsieur Petit, c'est Marc. Je voulais savoir si le créneau du 12 vous arrangeait pour la chaudière. »" }
     ],
+    // Optionnel : seulement si une durée a été dite pendant l'appel. Sinon "".
     tempsManuel: "20 min par devis à la main"
   },
   // Optionnel, pour un agent de prospection : de vrais prospects de sa cible (informations publiques).
   // Un clic sur « Écrire le message » met le prospect dans la zone d'essai. Mettre null pour masquer.
   prospects: null,
-  // ex. prospects: { titre: "20 prospects trouvés pour toi", liste: [{ nom: "Plomberie Martin", detail: "Rouen · 4,8 sur Google · site sans prix", entree: "Plomberie Martin, Rouen, …" }] },
+  // ex. prospects: { titre: "20 prospects trouvés pour toi", note: "Informations publiques, à revérifier avant envoi.",
+  //   liste: [{ nom: "Plomberie Martin", detail: "Rouen · 4,8 sur Google · site sans prix", source: "Google Maps", entree: "Plomberie Martin, Rouen, …" }] },
   // Optionnel : ce que l'agent a fait « cette semaine » (exemples). Mettre null pour masquer.
   semaine: {
     titre: "Cette semaine (exemple)",
@@ -212,9 +214,10 @@ function montrerExemple(raison) {
 
 if (DEMO.prospects && DEMO.prospects.liste?.length) {
   $("prospects-bloc").hidden = false; txt($("prospects-titre"), DEMO.prospects.titre);
+  if (DEMO.prospects.note) { const n = make("p", DEMO.prospects.note); n.className = "note"; $("prospects-bloc").append(n); }
   for (const p of DEMO.prospects.liste) {
     const row = document.createElement("div"); row.className = "prospect";
-    const info = document.createElement("div"); info.append(make("b", p.nom), make("span", p.detail || ""));
+    const info = document.createElement("div"); info.append(make("b", p.nom), make("span", [p.detail, p.source ? "Source : " + p.source : ""].filter(Boolean).join(" · ")));
     const b = make("button", "Écrire le message"); b.type = "button";
     b.onclick = () => { $("in").value = p.entree || p.nom; puces.forEach((x) => x.setAttribute("aria-pressed", "false")); $("in").scrollIntoView({ behavior: "smooth", block: "center" }); };
     row.append(info, b); $("prospects").append(row);
@@ -271,7 +274,7 @@ $("go").onclick = async () => {
       signal: ctl.signal, cache: false, onText: ({ text }) => { $("out").textContent = text; }
     });
     const s = ((performance.now() - t0) / 1000).toFixed(0);
-    txt($("note"), `Fait en ${s} s, au lieu de ${E.tempsManuel}.`);
+    txt($("note"), E.tempsManuel ? `Fait en ${s} s, au lieu de ${E.tempsManuel}.` : `Fait en ${s} s.`);
   } catch (e) {
     if (e?.code === "cancelled") { txt($("note"), "Arrêté."); }
     else if (e?.text) { $("out").textContent = e.text; txt($("note"), messages[e.code] || "Interrompu : relance si besoin."); }
