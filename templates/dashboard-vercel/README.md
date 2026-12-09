@@ -2,7 +2,7 @@
 
 La même page que `../artefact/`, servie avec une route `/api/run` qui appelle Claude : le client tape **ses propres cas** et voit le résultat en direct.
 
-> Ce template demande une **clé API Anthropic** (console.anthropic.com, payée à l'usage, différente de l'abonnement Claude Code). Pour une démo, `../artefact/` suffit presque toujours et ne demande aucune clé. Utilise celui-ci surtout en production, avec la clé du client.
+> **Pour la production seulement**, après la signature : un tableau de bord en ligne que le client utilise tous les jours, hors de Claude. Il demande une **clé API Anthropic** du client (console.anthropic.com, payée à l'usage). Pour la démo, utilise `../artefact/`, qui fait répondre Claude en direct sans clé.
 
 ```
 public/index.html   l'interface (bloc DEMO à personnaliser)
