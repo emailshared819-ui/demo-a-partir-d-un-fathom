@@ -19,6 +19,32 @@ Clone https://github.com/emailshared819-ui/demo-a-partir-d-un-fathom, va dans le
 
 C'est tout. Claude Code clone le repo, installe ce qu'il faut et déroule le workflow.
 
+## Les questions qu'on se pose
+
+**Quelle clé API faut-il rentrer ?**
+Aucune. Tu colles le message ci-dessus avec ton lien Fathom dans Claude Code, et c'est tout. Ton abonnement Claude Code suffit : c'est lui qui lit l'appel, écrit le diagnostic, écrit les exemples de résultats et construit la démo. Pour une démo normale, Claude Code ne te demandera aucune clé.
+
+**La démo, elle se présente comment ?**
+C'est une page web dans un seul fichier (`index.html`), rangée dans `demos/<client>/`. Tu l'ouvres d'un double-clic dans ton navigateur et tu la montres en partage d'écran pendant l'appel. Les résultats affichés (posts, emails, réponses du chatbot…) sont déjà écrits dedans, la page n'appelle aucune IA.
+
+**Je peux en faire un artefact Claude ?**
+Oui, si tu veux un lien à envoyer au client. Dans l'app Claude, demande « publie cette page en artefact ». Ce n'est pas obligatoire : pour l'appel, le fichier ouvert dans ton navigateur suffit.
+
+**Et avec Codex ?**
+Ça marche aussi : Codex construit la même page. Il n'y a pas d'artefact chez Codex, donc tu ouvres le fichier dans ton navigateur, ou tu le mets en ligne sur Vercel si tu veux un lien.
+
+**Il faut Vercel ?**
+Non, pas pour la démo. Vercel sert à mettre une page en ligne avec un lien (compte gratuit, pas de clé API), ou plus tard à héberger le vrai tableau de bord du client.
+
+**Et pour un agent vocal ?**
+Il ne faut pas de clé non plus. Il te faut un compte sur ElevenLabs, Vapi ou Retell. Claude Code écrit le texte de l'agent dans `agent.md`. Tu crées l'agent sur leur site en collant ce texte, et tu le testes depuis ton navigateur ou avec un numéro de test. Leur clé API ne sert que si tu veux que Claude Code crée l'agent à ta place.
+
+**Alors, à quoi sert la clé `ANTHROPIC_API_KEY` dans `.env.example` ?**
+Seulement après la signature, quand l'agent livré doit tourner tout seul, sans Claude Code : une tâche qui prospecte chaque matin, une page en ligne où l'IA répond en direct. C'est alors la clé du client, sur son compte. Ton abonnement Claude Code ne peut pas servir à ça.
+
+**Et si une clé devient vraiment nécessaire ?**
+Claude Code doit s'arrêter et te demander laquelle, pourquoi, où la créer et combien elle coûte. Tu la mets toi-même dans le fichier `.env`, qui ne part jamais sur GitHub. Le détail, démo par démo, est dans [`docs/cles-et-outils.md`](docs/cles-et-outils.md).
+
 ### Si tu as déjà cloné le repo
 
 ```bash
