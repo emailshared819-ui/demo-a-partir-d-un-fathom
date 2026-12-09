@@ -1,6 +1,8 @@
 # Démo automatisée à partir d'un Fathom
 
-Ce repo transforme **un appel de diagnostic enregistré sur Fathom** en **démo prête à montrer au client** au deuxième appel, selon la méthode DDDC (Diagnostic, Démo, Delivery, Coaching). La méthode complète est dans `docs/methode-dddc.md` : lis-la avant de commencer.
+Ce repo transforme **un appel de diagnostic enregistré sur Fathom** en **artefacts Claude prêts pour le deuxième appel**, selon la méthode DDDC (Diagnostic, Démo, Delivery, Coaching). La méthode complète est dans `docs/methode-dddc.md` : lis-la avant de commencer.
+
+On l'utilise dans **Claude Code, dans l'app Claude de bureau**. Tu as donc l'outil **Artifact** : sers-t'en. Les livrables sont des artefacts Claude, pas des fichiers à ouvrir à la main.
 
 Dès que l'utilisateur colle un lien `https://fathom.video/share/...` (avec ou sans autre texte), déroule **tout le workflow ci-dessous sans demander de confirmation entre les étapes**. Parle en français, tutoie, fais des phrases simples. Écris comme on parle, pas comme un rapport.
 
@@ -9,6 +11,16 @@ Ce qu'il faut garder en tête :
 - Les clients arrivent avec cinq idées d'agents, sans savoir par où commencer. Leur vraie question est presque toujours : **comment je trouve plus de clients ?**
 - Il y a deux types d'agents. **Ceux qui ramènent des clients** (vues, leads, rendez-vous, ventes), souvent des choses que le client ne fait pas du tout aujourd'hui. Et **ceux qui font gagner du temps**. Cherche toujours les premiers d'abord : ce sont eux qui se vendent.
 - On vend **un seul agent** pour commencer : celui qui lui ramènera le plus de clients. Les autres viendront après.
+
+## Ce que l'utilisateur obtient à la fin
+
+| Artefact | Pour qui | Format |
+|---|---|---|
+| **Préparation de l'appel 2** : diagnostic, agents possibles, offre, déroulé de l'appel, objections | L'utilisateur seulement | Une page artefact (`templates/preparation/`) |
+| **L'audit** : pourquoi ça ne marche pas, ce qui marche chez les autres, son agent | Le client, en partage d'écran | Une présentation (type d'artefact **Slides**) |
+| **La démo** de l'agent prioritaire | Le client, en partage d'écran ou par lien | Une page artefact où Claude répond **en direct** (`templates/artefact/`), ou un autre type d'artefact selon l'agent (voir l'étape 5) |
+
+Les fichiers de travail (`fathom.md`, `diagnostic.md`…) restent aussi dans `demos/<id>/`, sur l'ordinateur.
 
 ---
 
@@ -64,85 +76,106 @@ Ce qu'il a dit : <une phrase courte de l'appel>
 
 Écris aussi `demos/<id>/agents.json` : la liste des agents avec les mêmes champs, `valeur_mensuelle_eur` en nombre ou `null`.
 
-## Étape 3 · Préparer l'analyse à montrer → `demos/<id>/analyse.md`
+## Étape 3 · Préparer l'audit → `demos/<id>/audit.md`, puis l'artefact Slides
 
-Au deuxième appel, avant la démo, on montre au client **pourquoi ça ne marche pas aujourd'hui** et **ce qui marche chez les autres**. Prépare-le :
+Au deuxième appel, avant la démo, on montre au client **pourquoi ça ne marche pas aujourd'hui** et **ce qui marche chez les autres**. Écris d'abord le contenu dans `audit.md` :
 
 - **Son point de départ** : ce qui ne va pas dans ce qu'il fait aujourd'hui (appels manqués, devis jamais relancés, aucune prospection, contenu sans accroche, page sans prix…). Si tu as accès au web ou à un navigateur et qu'il a donné ses liens, va voir son site et ses comptes. Sinon, appuie-toi sur ce qu'il a dit.
 - **Ce qui marche dans sa niche** : 3 à 5 comptes ou concurrents qui font des résultats, et ce qu'ils font de différent. Si tu ne peux pas chercher, liste ce que l'utilisateur doit aller regarder et comment le trouver.
 - **Ce que ça lui coûte de ne rien changer**, avec ses chiffres à lui (ex. « 40 demandes par mois, la moitié jamais rappelée »). Sinon, écris `À demander`.
 - **Les tendances** utiles (sujets ou mots-clés qui montent), seulement si tu peux les vérifier.
 
-## Étape 4 · Proposer la démo → `demos/<id>/propositions.md`
+Puis crée la présentation : outil **Artifact**, `action: "quickstart"` avec `intent: "slides"`, et suis les instructions du type Slides qu'il te renvoie. Si le type Slides n'est pas proposé, fais une page artefact avec une section par diapositive. 6 à 8 diapositives, peu de texte par diapositive, ses mots à lui :
+
+1. Titre : « [Son activité] : comment trouver plus de clients »
+2. Où tu en es aujourd'hui (ses canaux, ce qu'ils rapportent)
+3. Pourquoi ça ne marche pas (2 ou 3 raisons concrètes)
+4. Ce qui marche chez les autres (les concurrents, ce qu'ils font)
+5. Ce que ça te coûte de ne rien changer (si on a les chiffres)
+6. Ton agent : ce qu'il fait, en 3 étapes
+7. Ce que ça peut te rapporter
+8. La suite (sans prix : le prix se dit à l'oral)
+
+## Étape 4 · Choisir la démo → `demos/<id>/propositions.md`
 
 Une **démo principale** pour l'agent prioritaire, et au maximum une ou deux autres en option. Pour chacune :
 
 - **Un nom** qui parle au client (ex. « L'assistant téléphonique de Marc »).
-- **Ce qu'on va lui montrer, écran par écran**. Exemple pour un agent vocal : un prospect appelle, l'agent répond, pose les questions de qualification, propose un créneau, le rendez-vous arrive dans l'agenda avec un résumé, et le client voit la liste des appels de la semaine. `docs/methode-dddc.md` liste ce qu'on montre pour chaque type d'agent.
-- **Le format de la démo**. Par défaut, **une page HTML en un seul fichier**, sans clé API (voir `docs/cles-et-outils.md`) :
-
-| L'agent… | Démo (sans clé) | Template |
-|---|---|---|
-| Rédige ou produit quelque chose (posts, emails, messages, relances) | Une page avec ses exemples de résultats | `templates/artefact/` |
-| A un écran que le client utilisera tous les jours | La même page, avec les écrans de son futur tableau de bord | `templates/artefact/` |
-| Tourne tout seul (prospection, relances, publication) | La page qui montre ce que l'agent a fait « cette semaine », avec des résultats d'exemple | `templates/artefact/` |
-| Répond au téléphone, qualifie, prend rendez-vous | Les textes de l'agent, prêts à coller sur ElevenLabs, Vapi ou Retell | `templates/agent-vocal/` |
-| Travaille en autonomie sur plusieurs outils | La page qui montre ce qu'il produit, sur des fichiers d'exemple | `templates/artefact/` |
-
+- **Ce qu'on va lui montrer, étape par étape**. `docs/methode-dddc.md` liste ce qu'on montre pour chaque type d'agent.
+- **Le format** (voir l'étape 5).
 - **Ce que ça peut lui rapporter**, avec ses chiffres à lui s'il les a donnés.
-- **Où ça tournera une fois livré** (Vercel, Trigger.dev, plateforme vocale, serveur : voir `docs/hebergement.md`), quelles clés et quels comptes le client devra avoir, et combien ça coûtera par mois (IA, hébergement, outils).
+- **Où ça tournera une fois livré** (Vercel, Trigger.dev, plateforme vocale, serveur : voir `docs/hebergement.md`), quels comptes et quelles clés le client devra avoir, et combien ça coûtera par mois.
 - **Le temps pour le livrer** : quelques jours, une semaine, plus.
 
 Termine par **l'offre**, en une seule phrase : un seul prix, sans abonnement, qui comprend l'agent prioritaire et 3 mois de coaching (on optimise l'agent avec lui, il le prend en main et apprend à le modifier tout seul). Le montant dépend du client : écris `Prix : à fixer` et n'invente pas de chiffre. 50 % à la commande, 50 % à la livraison.
 
-## Étape 5 · Construire la démo → `demos/<id>/demo-<nom>/`
+## Étape 5 · Construire la démo et la publier en artefact
 
-La démo n'est **pas** le produit fini. C'est une **coquille vide** : l'interface avec ses boutons, qui montre au client à quoi ressemblera sa semaine, plus quelques exemples de résultats. Le client doit se dire : « C'est exactement ce que je veux. »
+La démo n'est **pas** le produit fini. C'est une **coquille vide** : l'interface, qui montre au client à quoi ressemblera sa semaine. La différence avec une maquette : **Claude répond en direct** dedans, avec le compte Claude de la personne qui la regarde, sans clé API. Le client doit se dire : « C'est exactement ce que je veux. »
 
-1. Copie le template qui correspond dans `demos/<id>/demo-<nom>/`. Par défaut, c'est `templates/artefact/` : une page HTML autonome, sans serveur ni clé.
-2. Personnalise :
-   - son nom, sa marque, ses mots à lui, des couleurs qui lui ressemblent ;
-   - des **exemples réalistes tirés de son métier** : de vraies questions de ses clients, de vrais profils de prospects, de vrais messages. Indique clairement que ce sont des exemples ;
-   - les instructions de l'agent (`prompt.md`) écrites à partir de ce qu'il a dit : son ton, sa cible, ses règles.
-3. **Écris toi-même les résultats d'exemple** (posts, emails, réponses du chatbot, comptes rendus…) et mets-les dans la page. C'est toi qui fais le travail de l'IA pendant cette session : la démo n'appelle aucune IA quand on la montre.
-4. Vérifie que la page s'ouvre dans un navigateur et que chaque bouton fait quelque chose.
-5. Pour un agent vocal : remplis `agent.md` et explique en 5 lignes comment le créer sur ElevenLabs, Vapi ou Retell en collant ces textes. Ne crée rien toi-même sans que l'utilisateur le demande.
-6. Écris un `README.md` court : comment l'ouvrir (double-clic sur le fichier), comment la montrer (partage d'écran), comment avoir un lien à envoyer (artefact Claude ou Vercel).
+Choisis le format selon l'agent :
 
-Ne déploie et ne publie rien sans que l'utilisateur le demande. Prépare les commandes, c'est lui qui décide.
+| L'agent… | Artefact de démo |
+|---|---|
+| Rédige ou produit quelque chose : posts, emails de prospection, messages LinkedIn, relances, réponses de chatbot, comptes rendus | **Page artefact avec Claude en direct** : copie `templates/artefact/index.html` dans `demos/<id>/demo-<nom>/`. Le client tape un cas, Claude répond devant lui. |
+| Est un chatbot (site, WhatsApp) | La même page, en mode conversation : mets `DEMO.essai.mode` à `"conversation"` et écris le premier message de l'agent dans `DEMO.essai.accueil`. Le client écrit comme un de ses clients, l'agent répond en direct. |
+| Sert surtout à suivre des chiffres (leads, rendez-vous, ventes, coût par client) | Un tableau de bord : `action: "quickstart"` avec `intent: "other"`, puis le type **Data** s'il est proposé. Données d'exemple clairement marquées comme telles. |
+| Est une interface ou un site (landing page, refonte, écrans de son futur outil) | Des maquettes : `action: "quickstart"` avec `intent: "design"` (type **Design**). |
+| Répond au téléphone | La page artefact avec Claude en direct, en mode `"conversation"`, pour montrer à l'écrit comment l'agent répond, et `templates/agent-vocal/agent.md` rempli, prêt à coller sur ElevenLabs, Vapi ou Retell pour un vrai test au téléphone. |
+| Crée des vidéos | La page artefact (idées, accroches, scripts écrits en direct par Claude) et, si l'utilisateur a un outil vidéo branché à Claude Code (une skill de montage, un connecteur vidéo), une courte vidéo d'exemple avec ses mots. Sinon, ne promets pas de vidéo. |
+| Tourne tout seul ou sur un serveur | La page artefact : la zone d'essai montre ce que l'agent produit sur un cas, et le tableau « Cette semaine » montre ce qu'il a fait. |
 
-## Étape 6 · Préparer le deuxième appel → `demos/<id>/appel-2.md`
+Les types d'artefacts proposés dépendent du compte. Si `quickstart` ne propose pas le type voulu (Slides, Data, Design), fais une page artefact classique à la place.
+
+Pour la page artefact (`templates/artefact/`) :
+
+1. Personnalise tout le bloc `DEMO` : son nom, ses mots, les étapes de sa semaine, des chiffres d'exemple marqués « (exemple) », des couleurs qui lui ressemblent dans `:root`, et un `<title>` court (2 à 4 mots).
+2. Écris la **consigne** de l'agent (`DEMO.essai.consigne`) à partir de ce qu'il a dit : son métier, sa cible, son ton, ses règles, le format de sortie. C'est elle que Claude suit en direct.
+3. Écris toi-même **2 ou 3 exemples** avec leur résultat (`DEMO.essai.exemples`), tirés de son métier. Ils servent de boutons de départ, et de secours si Claude n'est pas disponible.
+4. Publie avec l'outil **Artifact** et `capabilities: {"sample": {}}`. C'est ce qui permet à Claude de répondre en direct.
+5. Garde le lien de chaque artefact pour l'étape 7.
+
+Au premier essai, Claude demande à la personne qui regarde d'autoriser la page : préviens l'utilisateur de faire un essai avant l'appel.
+
+## Étape 6 · Préparer le deuxième appel → `demos/<id>/appel-2.md`, puis l'artefact « Préparation »
+
+Écris dans `appel-2.md` :
 
 - **Le message pour proposer l'appel** (WhatsApp ou email, 4 ou 5 lignes, naturel) : « J'ai regardé ton activité et tes concurrents, j'ai une idée précise, je te montre ? »
 - **Le déroulé**, dans cet ordre. C'est l'utilisateur qui partage son écran et qui déroule :
   1. Recentrer : « Je te propose qu'on se concentre sur … Le reste, ce sera pour plus tard. »
-  2. Pourquoi ça ne marche pas aujourd'hui (tiré de `analyse.md`).
-  3. Ce qui marche chez les autres.
-  4. Son agent, étape par étape, en disant que c'est l'interface et pas le produit fini, avec un exemple de son métier tapé en direct.
-  5. « J'ai beaucoup parlé. Tu as des questions ? » En général, la question, c'est le prix.
-  6. Le prix, un seul, avec ce qu'il comprend (l'agent et 3 mois de coaching), le paiement en deux fois et le délai.
-  7. La suite : les autres agents de sa liste.
+  2. L'audit (la présentation) : pourquoi ça ne marche pas, ce qui marche chez les autres.
+  3. La démo : son agent, étape par étape, en disant que c'est l'interface et pas le produit fini, avec un cas de son métier tapé en direct.
+  4. « J'ai beaucoup parlé. Tu as des questions ? » En général, la question, c'est le prix.
+  5. Le prix, un seul, avec ce qu'il comprend (l'agent et 3 mois de coaching), le paiement en deux fois et le délai.
+  6. La suite : les autres agents de sa liste.
 - **La proposition écrite** à envoyer le jour même : ce qui est compris et ce qui ne l'est pas, `Prix : à fixer`, le paiement en deux fois, le délai, les accès nécessaires.
 - **Les objections probables**, tirées de l'appel, avec une réponse courte pour chacune. Prévois toujours :
   - « Il y a un abonnement ? » : non, c'est un seul prix. Tout est à son nom, et ensuite il ne paie que ses outils (on lui écrit combien par mois).
   - « Je saurai m'en servir ? » : oui, les 3 mois de coaching sont compris, il apprend à le modifier lui-même.
   - « Et si ça ne marche pas ? » : c'est pour ça qu'il voit la démo avant de payer.
 
-## Étape 7 · Résumé dans le chat
+Puis publie la **page de préparation** : copie `templates/preparation/index.html` dans `demos/<id>/`, remplis le bloc `PREP` avec le diagnostic (étape 2), l'offre (étape 4), le déroulé, la proposition écrite et les objections (cette étape), et les liens de l'audit et de la démo. Publie-la avec l'outil **Artifact**, sans capacité particulière. Cette page est pour l'utilisateur, pas pour le client.
 
-En moins de 15 lignes, simplement :
-- son vrai problème, en une phrase ;
-- les agents trouvés, une ligne chacun, avec ce qu'ils peuvent rapporter ;
-- la démo construite, et la commande pour l'ouvrir ;
-- où elle tournera une fois livrée ;
-- ce qu'il faut encore demander au client.
+## Étape 7 · Les liens, dans le chat
+
+Termine par un message court, dans cet ordre :
+
+1. **Les liens des artefacts**, cliquables, chacun sur sa ligne avec ce que c'est :
+   - Préparation de l'appel 2 (pour toi) : <lien>
+   - Audit à montrer (présentation) : <lien>
+   - Démo de <nom de l'agent> : <lien>
+2. En 3 lignes : son vrai problème, l'agent choisi et pourquoi, ce qu'il faut encore lui demander.
+3. Un rappel : « Les artefacts sont privés. Pour envoyer un lien au client, ouvre l'artefact et partage-le depuis le menu Partager. Fais un essai de la démo avant l'appel, Claude te demandera de l'autoriser. »
 
 ---
 
 ## Règles
 
 - N'invente jamais un chiffre, un outil ou un besoin que le client n'a pas évoqué. Une idée ajoutée est toujours marquée comme telle.
-- **Aucune clé API pour la démo.** Si une clé te semble vraiment nécessaire (par exemple l'utilisateur veut que le client teste en direct), **arrête-toi et demande** : quelle clé, pourquoi, où la créer, combien elle peut coûter. Ne continue pas sans réponse. `docs/cles-et-outils.md` dit quelle clé sert à quoi.
+- **Aucune clé API pour la démo.** Les artefacts utilisent le compte Claude de l'utilisateur. Si une clé te semble vraiment nécessaire, **arrête-toi et demande** : quelle clé, pourquoi, où la créer, combien elle peut coûter. Ne continue pas sans réponse. `docs/cles-et-outils.md` dit quelle clé sert à quoi.
+- Les artefacts sont **privés** par défaut. Tu ne peux pas les partager toi-même : c'est l'utilisateur qui le fait depuis le menu Partager.
+- Ne mets jamais dans un artefact une information que le client ne doit pas voir, sauf dans la page de préparation, qui est pour l'utilisateur seulement.
 - L'utilisateur met lui-même ses clés dans `.env` (ignoré par git ; modèle dans `.env.example`). Ne lui demande jamais de coller une clé dans la conversation, et n'écris jamais de clé dans le code.
 - Modèle par défaut pour les agents : le Claude le plus récent adapté (Sonnet pour le volume, Opus pour le raisonnement difficile).
 - En production, les comptes sont **au nom du client**. Celui qui construit l'agent est invité, pas propriétaire.

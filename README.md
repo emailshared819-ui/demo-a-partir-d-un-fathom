@@ -1,90 +1,79 @@
 # Démo automatisée à partir d'un Fathom
 
-Tu as fait le premier appel avec un client (le **diagnostic** de la méthode DDDC) et il est enregistré sur Fathom.
-Tu colles le lien dans Claude Code. Il te prépare le deuxième appel :
+Tu as fait le premier appel avec un prospect (le **diagnostic** de la méthode DDDC) et il est enregistré sur Fathom. Tu colles le lien dans Claude Code, et il te prépare le deuxième appel sous forme d'**artefacts Claude**, avec les liens à la fin :
 
-- le **diagnostic** : comment ton client trouve ses clients aujourd'hui, son vrai problème, et les agents qui peuvent l'aider (d'abord ceux qui lui ramènent des clients, ensuite ceux qui lui font gagner du temps) ;
-- l'**analyse à lui montrer** : pourquoi ça ne marche pas aujourd'hui, et ce qui marche chez les autres dans sa niche ;
-- la **démo** de l'agent prioritaire, construite et personnalisée pour lui, prête à montrer en partage d'écran ;
-- l'**offre** et le **plan d'hébergement** (artefact Claude, dashboard Vercel, automatisation Trigger.dev, agent vocal, Claude Code sur un serveur) ;
-- le **déroulé du deuxième appel** : le message pour le proposer, l'ordre de la démo, le prix, les objections.
+| Artefact | Pour qui | Ce qu'il y a dedans |
+|---|---|---|
+| **Préparation de l'appel 2** | Toi | Son vrai problème, comment il trouve ses clients, les agents possibles, l'agent prioritaire, l'offre, le message pour caler l'appel, le déroulé, les objections, la proposition à envoyer après |
+| **L'audit** (une présentation) | Le client, en partage d'écran | Où il en est, pourquoi ça ne marche pas, ce qui marche chez les autres, son agent, ce que ça peut lui rapporter |
+| **La démo** de l'agent prioritaire | Le client, en partage d'écran ou par lien | Son futur agent, avec Claude qui répond **en direct** : le client tape un cas de son métier et voit le résultat |
+
+Selon l'agent, la démo peut aussi être un tableau de bord de chiffres (artefact Data), des maquettes d'écrans ou de site (artefact Design), ou une fenêtre de discussion pour un chatbot.
 
 ## Utilisation en 1 message
 
-Dans n'importe quelle conversation Claude Code, colle :
+Dans **Claude Code, dans l'app Claude de bureau** (onglet Code), colle :
 
 ```text
 Clone https://github.com/emailshared819-ui/demo-a-partir-d-un-fathom, va dans le dossier, lis CLAUDE.md et applique-le à cet appel : https://fathom.video/share/XXXXXXXX
 ```
 
-C'est tout. Claude Code clone le repo, installe ce qu'il faut et déroule le workflow.
+C'est tout. Claude Code clone le repo, récupère l'appel, prépare tout et te donne les liens des artefacts.
 
-## Les questions qu'on se pose
-
-**Quelle clé API faut-il rentrer ?**
-Aucune. Tu colles le message ci-dessus avec ton lien Fathom dans Claude Code, et c'est tout. Ton abonnement Claude Code suffit : c'est lui qui lit l'appel, écrit le diagnostic, écrit les exemples de résultats et construit la démo. Pour une démo normale, Claude Code ne te demandera aucune clé.
-
-**La démo, elle se présente comment ?**
-C'est une page web dans un seul fichier (`index.html`), rangée dans `demos/<client>/`. Tu l'ouvres d'un double-clic dans ton navigateur et tu la montres en partage d'écran pendant l'appel. Les résultats affichés (posts, emails, réponses du chatbot…) sont déjà écrits dedans, la page n'appelle aucune IA.
-
-**Je peux en faire un artefact Claude ?**
-Oui, si tu veux un lien à envoyer au client. Dans l'app Claude, demande « publie cette page en artefact ». Ce n'est pas obligatoire : pour l'appel, le fichier ouvert dans ton navigateur suffit.
-
-**Et avec Codex ?**
-Ça marche aussi : Codex construit la même page. Il n'y a pas d'artefact chez Codex, donc tu ouvres le fichier dans ton navigateur, ou tu le mets en ligne sur Vercel si tu veux un lien.
-
-**Il faut Vercel ?**
-Non, pas pour la démo. Vercel sert à mettre une page en ligne avec un lien (compte gratuit, pas de clé API), ou plus tard à héberger le vrai tableau de bord du client.
-
-**Et pour un agent vocal ?**
-Il ne faut pas de clé non plus. Il te faut un compte sur ElevenLabs, Vapi ou Retell. Claude Code écrit le texte de l'agent dans `agent.md`. Tu crées l'agent sur leur site en collant ce texte, et tu le testes depuis ton navigateur ou avec un numéro de test. Leur clé API ne sert que si tu veux que Claude Code crée l'agent à ta place.
-
-**Alors, à quoi sert la clé `ANTHROPIC_API_KEY` dans `.env.example` ?**
-Seulement après la signature, quand l'agent livré doit tourner tout seul, sans Claude Code : une tâche qui prospecte chaque matin, une page en ligne où l'IA répond en direct. C'est alors la clé du client, sur son compte. Ton abonnement Claude Code ne peut pas servir à ça.
-
-**Et si une clé devient vraiment nécessaire ?**
-Claude Code doit s'arrêter et te demander laquelle, pourquoi, où la créer et combien elle coûte. Tu la mets toi-même dans le fichier `.env`, qui ne part jamais sur GitHub. Le détail, démo par démo, est dans [`docs/cles-et-outils.md`](docs/cles-et-outils.md).
-
-### Si tu as déjà cloné le repo
-
-```bash
-git clone https://github.com/emailshared819-ui/demo-a-partir-d-un-fathom
-```
-
-```bash
-cd demo-a-partir-d-un-fathom && npm run setup
-```
-
-Puis ouvre Claude Code dans le dossier et colle simplement le lien Fathom, ou tape :
+Si tu as déjà le repo sur ton ordinateur, ouvre son dossier dans Claude Code et tape :
 
 ```text
 /demo https://fathom.video/share/XXXXXXXX
 ```
 
-## Prérequis
+## Ce qu'il te faut
 
-- Claude Code
-- Node.js 18 ou plus
-- Un lien Fathom **partagé publiquement** (dans Fathom : Share → lien public)
-- **Aucune clé API.** Ton abonnement Claude Code (ou Codex) suffit : c'est lui qui écrit le diagnostic, les exemples et la démo. Les clés ne servent qu'en production, au nom du client. Le détail démo par démo est dans [`docs/cles-et-outils.md`](docs/cles-et-outils.md).
+- **L'app Claude de bureau, avec Claude Code.** C'est là que les artefacts existent.
+- **Node.js 18 ou plus**, pour lire la page Fathom. Claude Code l'installe s'il manque.
+- **Un lien Fathom partagé publiquement** (dans Fathom : Share → lien public).
+- **Aucune clé API.**
+
+## Les questions qu'on se pose
+
+**Quelle clé API faut-il rentrer ?**
+Aucune. Ton abonnement Claude suffit : c'est lui qui lit l'appel, écrit le diagnostic et l'audit, et construit la démo. Même la démo où Claude répond en direct utilise ton compte Claude, pas une clé.
+
+**Comment Claude répond « en direct » dans la démo ?**
+La démo est publiée en artefact avec la capacité de demander à Claude. Quand quelqu'un clique sur le bouton, c'est son propre compte Claude qui répond. Pendant l'appel, c'est toi qui partages ton écran, donc c'est ton compte. La première fois, Claude te demande d'autoriser la page : fais un essai avant l'appel.
+
+**Et si j'envoie le lien au client ?**
+Les artefacts sont privés. Pour envoyer un lien, ouvre l'artefact et partage-le depuis le menu Partager. Si le client teste lui-même, c'est son compte Claude qui répond. Si Claude n'est pas disponible pour lui, la page lui montre les exemples déjà écrits.
+
+**Et pour un agent vocal ?**
+La démo montre à l'écrit comment l'agent répond, en direct. Claude Code prépare aussi le texte de l'agent (`agent.md`) : tu le colles sur ElevenLabs, Vapi ou Retell si tu veux un vrai test au téléphone. Pour ça, il te faut un compte sur la plateforme, pas de clé.
+
+**Et des vidéos ?**
+Si tu as un outil vidéo branché à Claude Code (une skill de montage, un connecteur vidéo), Claude Code peut faire une courte vidéo d'exemple. Sinon, la démo montre les idées, les accroches et les scripts écrits en direct.
+
+**À quoi sert la clé `ANTHROPIC_API_KEY` dans `.env.example` ?**
+Seulement après la signature, quand l'agent livré doit tourner tout seul, hors de Claude : une tâche qui prospecte chaque matin, par exemple. C'est alors la clé du client, sur son compte. Le détail est dans [`docs/cles-et-outils.md`](docs/cles-et-outils.md).
 
 ## Ce que contient le repo
 
 | Dossier | Rôle |
 |---|---|
 | `CLAUDE.md` | Le prompt : tout le workflow que Claude Code suit |
-| `scripts/fetch-fathom.mjs` | Récupère résumé + transcription d'un lien Fathom |
+| `scripts/fetch-fathom.mjs` | Récupère le résumé et la transcription d'un lien Fathom |
 | `docs/methode-dddc.md` | La méthode DDDC : les 3 appels et le coaching |
-| `docs/cles-et-outils.md` | Quelle clé pour quelle démo (réponse courte : aucune) |
+| `docs/cles-et-outils.md` | Quels artefacts, quels comptes et quelles clés pour quoi |
 | `docs/hebergement.md` | Où faire tourner l'agent une fois livré |
-| `templates/` | Points de départ des démos (artefact, Vercel, Trigger.dev, vocal, VPS) |
-| `demos/` | Tes sorties. **Ignoré par git** : les données de tes clients restent sur ta machine |
+| `templates/artefact/` | La page de démo, avec Claude en direct |
+| `templates/preparation/` | La page de préparation de l'appel 2 |
+| `templates/agent-vocal/` | Le texte d'un agent vocal, à coller sur la plateforme |
+| `templates/dashboard-vercel/`, `automatisation-trigger/`, `claude-code-vps/` | Pour la production, après la signature |
+| `demos/` | Tes fichiers de travail. **Ignoré par git** : les données de tes clients restent sur ton ordinateur |
 
 ## Pourquoi un script pour lire Fathom ?
 
-Une page de partage Fathom est vide tant que son JavaScript n'a pas tourné. Un simple téléchargement de la page (curl, WebFetch) renvoie « Network Error ». Le script ouvre donc la page dans un vrai navigateur sans écran (Playwright), attend le résumé, clique sur « Transcript » et enregistre tout dans `demos/<client>/fathom.md`.
+Une page de partage Fathom est vide tant que son JavaScript n'a pas tourné. Un simple téléchargement de la page renvoie « Network Error ». Le script ouvre donc la page dans un vrai navigateur invisible (Playwright), attend le résumé, clique sur « Transcript » et enregistre tout dans `demos/<client>/fathom.md`.
 
 ## Confidentialité
 
+- Les artefacts sont privés tant que tu ne les partages pas.
 - Ne commite jamais `demos/` ni `.env` (déjà dans `.gitignore`).
 - Si tu forkes ce repo en public, vérifie qu'aucune transcription ni clé n'y traîne.
