@@ -112,22 +112,28 @@ Compte 3 à 5 jours. Tu prépares deux choses.
 
 ### L'audit, à montrer au début du deuxième appel
 
+Présente-le comme une courte présentation (un artefact Slides de Claude), pas comme un document.
+
+
 - **Ce qu'il fait aujourd'hui, et pourquoi ça ne marche pas.** Sois précis et concret : pas d'accroche dans les trois premières secondes, des appels qui tombent sur répondeur, des devis jamais relancés, des posts trop généraux, une page sans prix…
 - **Ce qui marche chez les autres.** Trois à cinq concurrents ou comptes de sa niche qui ont des résultats, et ce qu'ils font de différent. Tu peux te construire un petit tableau de bord des concurrents avec Claude Code.
 - **Ce que ça lui coûte de ne rien changer**, avec ses chiffres à lui quand il les a donnés.
 
 ### La démo de l'agent prioritaire
 
-Pas le produit fini : **une coquille vide**. L'interface avec ses boutons, le parcours, et quelques exemples de résultats tirés de son métier. Le client doit se dire : « C'est exactement ce que je veux. » Avec Claude Code, ça te prend quelques heures.
+Pas le produit fini : **une coquille vide**. L'interface avec ses boutons, le parcours, et quelques exemples de résultats tirés de son métier. Le client doit se dire : « C'est exactement ce que je veux. »
+
+Publie-la en **artefact Claude** : dedans, Claude peut répondre en direct, avec ton compte, sans clé API. Le client tape un cas de son métier et voit le résultat s'écrire devant lui. Avec Claude Code, ça te prend quelques heures, et le repo du module le fait pour toi.
 
 Ce que tu peux montrer selon l'agent :
 
-- **Création de contenu** : l'écran où il écrit son idée et reçoit trois accroches, l'endroit où il dépose ses vidéos brutes, le choix du style, la validation, le planning de publication.
-- **Prospection par email** : une liste de 20 vrais prospects qui correspondent à sa cible, le premier email personnalisé, et les relances.
+- **Création de contenu** : il écrit son idée, Claude lui propose trois accroches et un script en direct. Puis l'endroit où il dépose ses vidéos brutes, le choix du style, la validation, le planning de publication.
+- **Prospection par email** : une liste de 20 vrais prospects qui correspondent à sa cible, et Claude qui écrit en direct le premier email personnalisé et les relances.
 - **Agent LinkedIn** : trois posts écrits dans son ton, une liste de prospects, le premier message.
-- **Chatbot sur son site** : une copie de sa page d'accueil avec le chatbot qui répond, qualifie et propose un créneau.
-- **Agent vocal** : un numéro de test qu'il appelle lui-même pendant l'appel.
-- **Relances** : la séquence de messages, et un tableau qui montre qui a été relancé et qui a répondu.
+- **Chatbot sur son site** : une fenêtre de discussion où il écrit comme un de ses clients, et le chatbot répond en direct, qualifie et propose un créneau.
+- **Agent vocal** : la même fenêtre de discussion pour montrer comment l'agent répond, et si tu veux aller plus loin, un numéro de test qu'il appelle lui-même pendant l'appel.
+- **Relances** : il colle un devis ou un rendez-vous manqué, Claude écrit les relances en direct, et un tableau montre qui a été relancé et qui a répondu.
+- **Tableau de bord** : s'il veut suivre ses chiffres (leads, rendez-vous, ventes), un tableau de bord avec des données d'exemple.
 
 Prépare aussi un message court pour caler l'appel : « J'ai regardé ton activité et tes concurrents, j'ai une idée précise. Je te montre ? »
 

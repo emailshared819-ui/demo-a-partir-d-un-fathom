@@ -1,41 +1,54 @@
-# Quelle clé pour quelle démo ?
+# Artefacts, comptes et clés : quoi pour quoi
 
 ## En bref
 
-**Pour préparer et montrer une démo, tu n'as besoin d'aucune clé API.**
+On utilise ce repo dans **Claude Code, dans l'app Claude de bureau**. Pour préparer et montrer une démo, il te faut **ton compte Claude, et rien d'autre** : aucune clé API, aucun hébergement.
 
-Ton abonnement Claude Code (ou Codex) suffit. C'est lui qui lit l'appel, écrit le diagnostic, écrit les exemples de résultats et construit la démo. La démo est une **coquille vide** : une page avec des boutons et des résultats déjà écrits. Elle n'a pas besoin d'appeler une IA pendant que tu la montres.
+Tout ce que Claude Code produit pour le deuxième appel est un **artefact Claude** : une page privée sur claude.ai, avec un lien.
 
-Une clé API ne sert qu'à une chose : **faire tourner un agent tout seul, en dehors de Claude Code.** Par exemple, une page en ligne où le client tape un texte et l'IA répond en direct, ou une tâche qui prospecte chaque matin. C'est le cas en production (après la signature), et c'est alors **la clé du client**, sur **son** compte.
+## Les artefacts utilisés
 
-> Ton abonnement Claude Code et une clé API sont deux choses différentes. L'abonnement te permet d'utiliser Claude Code. Une clé API, qui se crée sur console.anthropic.com et se paie à l'usage, permet à un programme d'appeler Claude sans toi.
-
-## Démo par démo
-
-| Démo | Ce qu'il te faut | Clé API ? |
+| Artefact | Type | À quoi il sert |
 |---|---|---|
-| **Une interface** (création de contenu, prospection, LinkedIn, chatbot, relances…) | Rien. Claude Code crée une page HTML avec des résultats d'exemple tirés du métier du client. Tu l'ouvres dans ton navigateur et tu la montres en partage d'écran. | Non |
-| **Un lien à envoyer au client** | Soit un **artefact Claude** : dans l'app Claude, demande « publie cette page en artefact ». C'est inclus dans ton compte Claude. Soit **Vercel** : un compte gratuit, puis `npx vercel` ; il te demande de te connecter, sans clé. | Non |
-| **Le client tape ses propres cas et l'IA répond en direct** | Le template `dashboard-vercel/` et une clé Anthropic. Rarement utile pour une démo, la coquille vide suffit. | Oui : `ANTHROPIC_API_KEY` |
-| **Un agent vocal** | Un compte sur ElevenLabs, Vapi ou Retell. Claude Code prépare les textes de l'agent (`agent.md`). Tu les colles dans leur site, et tu testes l'agent depuis le navigateur ou avec un numéro de test. | Non si tu le crées à la main sur leur site. La clé de la plateforme seulement si tu veux que Claude Code le crée pour toi. |
-| **Un agent qui tourne tout seul** (prospecter, relancer, publier) | Pour la démo, rien : tu montres l'interface avec des résultats d'exemple. | Non pour la démo |
-| **Un agent sur un serveur** (Claude Code sur Hetzner) | Pour la démo, rien : tu montres ce qu'il produit, sur des fichiers d'exemple. | Non pour la démo |
+| Préparation de l'appel 2 | Page (`templates/preparation/`) | Pour toi : diagnostic, agents, offre, déroulé, objections, proposition |
+| Audit | **Slides** (présentation) | À montrer au client au début de l'appel 2 |
+| Démo d'un agent qui écrit ou répond (prospection, relances, posts, chatbot, agent vocal montré à l'écrit) | Page avec **Claude en direct** (`templates/artefact/`, publiée avec la capacité `sample`) | Le client tape un cas, Claude répond devant lui |
+| Démo d'un tableau de bord de chiffres | **Data** | Leads, rendez-vous, ventes, coût par client, avec des données d'exemple |
+| Démo d'un site ou d'écrans | **Design** (maquettes) | Une landing page, une refonte, les écrans de son futur outil |
 
-Récupérer l'appel Fathom ne demande pas de clé non plus : le lien doit juste être partagé publiquement.
+Les types proposés (Slides, Data, Design…) dépendent du compte Claude. S'il en manque un, Claude Code fait une page artefact à la place.
+
+## « Claude en direct » sans clé : comment ça marche
+
+La page de démo est publiée avec la capacité de demander à Claude. Quand quelqu'un clique sur le bouton, **son propre compte Claude** répond. Pendant l'appel, c'est toi qui partages ton écran, donc c'est ton compte, comme si tu posais la question dans une conversation.
+
+- La première fois, Claude te demande d'autoriser la page. Fais un essai avant l'appel.
+- Si Claude n'est pas disponible pour la personne qui regarde, la page montre les exemples déjà écrits.
+
+## Partager un artefact
+
+Les artefacts sont **privés**. Claude Code ne peut pas les partager à ta place : pour envoyer un lien au client, ouvre l'artefact et utilise le menu Partager. Ne partage jamais la page de préparation, elle est pour toi.
+
+## Les cas qui demandent un compte en plus
+
+| Cas | Ce qu'il te faut | Clé API ? |
+|---|---|---|
+| Vrai test d'un agent vocal au téléphone | Un compte ElevenLabs, Vapi ou Retell. Tu crées l'agent sur leur site en collant `agent.md`. | Non. Leur clé seulement si tu veux que Claude Code crée l'agent à ta place. |
+| Vidéo d'exemple pour un agent de contenu | Un outil vidéo branché à Claude Code (une skill de montage ou un connecteur vidéo) | Selon l'outil |
 
 ## Après la signature (production)
 
-Là, l'agent doit tourner tout seul. Tout se crée **au nom du client** :
+Là, l'agent doit tourner tout seul, hors de Claude. Tout se crée **au nom du client** :
 
 | L'agent | Ce que le client doit avoir |
 |---|---|
-| Page en ligne qui appelle l'IA | Un compte Vercel et une clé Anthropic |
-| Tâche automatique (Trigger.dev) | Un compte Trigger.dev (`TRIGGER_SECRET_KEY`), une clé Anthropic, et les accès aux outils à brancher (boîte mail, CRM…) |
+| Page en ligne utilisée chaque jour | Un compte Vercel, et une clé Anthropic si la page appelle l'IA |
+| Tâche automatique (prospecter, relancer, publier) | Un compte Trigger.dev (`TRIGGER_SECRET_KEY`), une clé Anthropic, et les accès aux outils à brancher (boîte mail, CRM…) |
 | Agent vocal | Un compte sur la plateforme vocale, un numéro, son agenda |
 | Claude Code sur un serveur | Un serveur Hetzner et une clé Anthropic |
 
 ## La règle pour Claude Code
 
-- Par défaut, il construit des démos **sans clé**.
+- Par défaut, il construit tout **sans clé**, en artefacts.
 - S'il a vraiment besoin d'une clé, il **s'arrête et te demande** : laquelle, pourquoi, où la créer, et combien elle peut coûter. Il ne continue pas sans ta réponse.
 - Tu mets la clé toi-même dans le fichier `.env` (copie `.env.example`), qui ne part jamais sur GitHub. Ne la colle pas dans la conversation.
