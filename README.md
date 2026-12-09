@@ -41,6 +41,9 @@ Aucune. Ton abonnement Claude suffit : c'est lui qui lit l'appel, écrit le diag
 **Comment Claude répond « en direct » dans la démo ?**
 La démo est publiée en artefact avec la capacité de demander à Claude. Quand quelqu'un clique sur le bouton, c'est son propre compte Claude qui répond. Pendant l'appel, c'est toi qui partages ton écran, donc c'est ton compte. La première fois, Claude te demande d'autoriser la page : fais un essai avant l'appel.
 
+**L'appel est trop court ou vide ?**
+Claude Code s'arrête après le diagnostic, sans inventer de client ni publier d'artefact, et te dit quoi faire.
+
 **Et si j'envoie le lien au client ?**
 Les artefacts sont privés. Pour envoyer un lien, ouvre l'artefact et partage-le depuis le menu Partager. Si le client teste lui-même, c'est son compte Claude qui répond. Si Claude n'est pas disponible pour lui, la page lui montre les exemples déjà écrits.
 
@@ -64,6 +67,7 @@ Seulement après la signature, quand l'agent livré doit tourner tout seul, hors
 | `docs/hebergement.md` | Où faire tourner l'agent une fois livré |
 | `templates/artefact/` | La page de démo, avec Claude en direct |
 | `templates/preparation/` | La page de préparation de l'appel 2 |
+| `templates/audit/` | La présentation de l'audit (artefact Slides) |
 | `templates/agent-vocal/` | Le texte d'un agent vocal, à coller sur la plateforme |
 | `templates/dashboard-vercel/`, `automatisation-trigger/`, `claude-code-vps/` | Pour la production, après la signature |
 | `demos/` | Tes fichiers de travail. **Ignoré par git** : les données de tes clients restent sur ton ordinateur |
