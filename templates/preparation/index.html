@@ -118,7 +118,7 @@ const $ = (id) => document.getElementById(id);
 const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text == null ? "" : String(text); return e; };
 const liste = (id, items) => { for (const i of items) $(id).append(make("li", i)); };
 
-$("titre").textContent = PREP.titre;
+$("titre").textContent = PREP.titre; document.title = PREP.titre.replace("Préparation de l'appel 2 · ", "Préparation appel ");
 $("soustitre").textContent = PREP.soustitre;
 for (const l of PREP.liens) {
   if (!/^https:\/\//.test(l.url)) continue;

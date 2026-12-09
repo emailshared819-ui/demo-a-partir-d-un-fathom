@@ -5,9 +5,8 @@ La page **pour l'utilisateur** (jamais pour le client) : tout ce qu'il faut savo
 ## Remplir le bloc `PREP`
 | Champ | Contenu |
 |---|---|
-| `titre`, `soustitre` | « Préparation de l'appel 2 · <prénom> », et son activité en une ligne |
+| `titre`, `soustitre` | « Préparation de l'appel 2 · <prénom> », et son activité en une ligne. Change aussi le `<title>` en haut du fichier (« Préparation appel <prénom> »). |
 | `liens` | L'audit et la démo (publie-les d'abord). Vide si l'appel n'a pas assez de matière. |
-| `refaire` | Seulement si l'appel n'a pas assez de matière : pourquoi, et quoi faire. Sinon `null`. |
 | `contexte` | Type d'appel, qui était là, tu ou vous, ce qui lui a été promis, date de l'appel 2, lien Fathom |
 | `probleme` | Son vrai problème, en une phrase |
 | `client`, `canaux` | Qui il est, comment il trouve ses clients aujourd'hui (avec ses chiffres) |
