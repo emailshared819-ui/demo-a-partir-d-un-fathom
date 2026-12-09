@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+# Les données de vrais clients ne partent jamais sur GitHub
+demos/
+.vercel/
+.trigger/
+.DS_Store

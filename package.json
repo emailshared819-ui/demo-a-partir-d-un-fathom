@@ -1,0 +1,14 @@
+{
+  "name": "demo-a-partir-d-un-fathom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Colle le lien Fathom d'un appel de diagnostic : Claude Code propose et pré-crée les démos d'agents IA à montrer au client.",
+  "scripts": {
+    "fathom": "node scripts/fetch-fathom.mjs",
+    "setup": "npm install && npx playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}
