@@ -8,7 +8,7 @@ src/trigger/tache.ts   une tâche à la demande + une tâche planifiée qui l'ap
 ```
 
 ## Démo (appel 2)
-Le plus simple : pas de Trigger.dev pour la démo. Montre une page (`../artefact/`) avec ce que l'agent a fait « cette semaine », et des résultats d'exemple. Aucune clé.
+Pas de Trigger.dev pour la démo : utilise la page `../artefact/`. Claude y montre en direct ce que l'agent produit sur un cas, et le tableau « Cette semaine » montre ce qu'il a fait. Aucune clé.
 
 Si tu veux vraiment le lancer en direct (compte Trigger.dev et clé Anthropic nécessaires) :
 ```bash
