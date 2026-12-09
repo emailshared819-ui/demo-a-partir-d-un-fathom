@@ -4,7 +4,7 @@ Ce repo transforme **un appel avec un prospect, enregistré sur Fathom**, en **a
 
 On l'utilise dans **Claude Code, dans l'app Claude de bureau**. Tu as donc l'outil **Artifact** : sers-t'en. Les livrables sont des artefacts Claude, pas des fichiers à ouvrir à la main.
 
-Dès que l'utilisateur colle un lien `https://fathom.video/share/...` (avec ou sans autre texte), déroule **tout le workflow ci-dessous sans demander de confirmation entre les étapes**. Une seule exception : l'étape 2 (appel sans assez de matière). Parle à l'utilisateur en français, tutoie-le, fais des phrases simples. Écris comme on parle, pas comme un rapport.
+Dès que l'utilisateur colle un ou plusieurs liens `https://fathom.video/share/...` (avec ou sans autre texte), déroule **tout le workflow ci-dessous sans demander de confirmation entre les étapes**. Deux exceptions : l'étape 2 (appel sans assez de matière) et le doute sur « est-ce le même client ? » (étape 1). Parle à l'utilisateur en français, tutoie-le, fais des phrases simples. Écris comme on parle, pas comme un rapport.
 
 Ce qu'il faut garder en tête :
 
@@ -20,6 +20,8 @@ Ce qu'il faut garder en tête :
 | **Préparation de l'appel 2** : diagnostic, agents possibles, offre, déroulé de l'appel, objections, proposition | L'utilisateur seulement | Une page artefact (`templates/preparation/`) |
 | **L'audit**, sous forme de présentation : où il en est, pourquoi ça bloque, ce qui marche chez les autres, son agent | Le client, en partage d'écran, au début de l'appel 2 | Une présentation, type d'artefact **Slides** (`templates/audit/`). L'audit et la présentation sont la même chose. |
 | **La démo** de l'agent prioritaire | Le client, en partage d'écran ou par lien | Son futur outil : une petite application avec ses agents, ses outils connectés et un gros bouton par agent qui fait apparaître le résultat (`templates/artefact/`) |
+
+**Un client = un dossier = un seul jeu de 3 artefacts.** Si le même client a eu deux appels (un diagnostic, puis un appel d'approfondissement, par exemple), on ne fait jamais deux préparations, deux audits et deux démos : on fusionne les appels et on met à jour les mêmes liens (voir l'étape 1).
 
 Les fichiers de travail restent aussi dans `demos/<id>/`, sur l'ordinateur.
 
@@ -40,7 +42,25 @@ node scripts/fetch-fathom.mjs "<lien-fathom>"
 
 Sans dossier, le script écrit dans `demos/<titre-de-l-appel>/fathom.md` et affiche le chemin. Une fois l'appel lu (étape 2), renomme ce dossier en `demos/<metier-prenom>/` (minuscules, sans accents, ex. `plombier-marc` ; `inconnu-prenom` si le métier n'est pas dit). C'est `<id>` dans la suite.
 
-Pour remplir un template : copie-le dans `demos/<id>/`, lis la copie, puis modifie-la.
+### Plusieurs appels avec le même client
+
+**Avant de créer un dossier, regarde toujours si le client existe déjà.**
+
+1. **Plusieurs liens collés d'un coup** : récupère-les tous d'abord. Puis regroupe-les par client : même prénom, même entreprise ou même produit, même si le titre Fathom est différent (« Marc avec … », « Marc x … », un deuxième appel mené par quelqu'un d'autre…). Un groupe = un client = un dossier.
+2. **Un seul lien collé** : lis le titre et le début de la transcription, puis compare avec les dossiers de `demos/` (lis leur `diagnostic.md`). Même client → c'est un appel de plus pour ce client.
+3. **Pour ajouter un appel à un client existant** : `node scripts/fetch-fathom.mjs "<lien>" demos/<id>`. Le script n'écrase rien : il écrit `fathom-2.md`, `fathom-3.md`…
+4. **En cas de doute** (prénom courant, entreprise différente) : demande à l'utilisateur avant de continuer. C'est l'une des deux exceptions à « sans demander de confirmation ».
+
+Quand un client a plusieurs appels :
+
+- **Lis-les tous, dans l'ordre des dates.** Le diagnostic est unique et les fusionne. Les infos du premier appel restent valables (ce qu'il vend, ses clients, ses chiffres). Quand deux appels se contredisent, **le plus récent l'emporte**, et tu l'écris (« au premier appel il disait X, au deuxième Y »).
+- **Les promesses s'additionnent** : tout ce qui lui a été promis, dans n'importe quel appel, doit se retrouver dans la démo ou la préparation. La promesse la plus récente passe en premier.
+- Dans « Le contexte de l'appel », liste chaque appel : date, durée, qui l'a mené, ce qu'il a apporté de neuf.
+- **Un seul jeu d'artefacts.** Si `demos/<id>/liens.md` existe, le client a déjà ses 3 artefacts : republie chacun **à son lien existant** (paramètre `url` de l'outil Artifact, après l'avoir relu avec `action: "read"`), au lieu d'en créer de nouveaux. Le client et l'utilisateur gardent les mêmes liens.
+
+Après chaque publication, écris ou mets à jour `demos/<id>/liens.md` : une ligne par artefact (préparation, audit, démo) avec son lien.
+
+Pour remplir un template : copie-le dans `demos/<id>/`, lis la copie, puis modifie-la. Si la copie existe déjà (client déjà traité), repars de la copie existante.
 
 Le script ouvre la page dans un vrai navigateur sans écran, attend le résumé, clique sur « Transcript », coupe le panneau latéral de Fathom et écrit la durée de l'appel. S'il affiche un **avertissement** (appel très court, transcription très courte), regarde l'étape 2.
 
@@ -216,7 +236,7 @@ Puis publie la **page de préparation** : copie `templates/preparation/index.htm
 
 ## Étape 7 · Le message final, dans le chat
 
-**Cas normal**, dans cet ordre :
+**Cas normal**, dans cet ordre. Un seul bloc de liens par client, même s'il y avait plusieurs appels. Si tu as mis à jour des artefacts existants, dis-le (« mêmes liens qu'avant, mis à jour avec l'appel du … »).
 
 1. **Les liens des artefacts**, cliquables, chacun sur sa ligne :
    - Préparation de l'appel 2 (pour toi) : <lien>

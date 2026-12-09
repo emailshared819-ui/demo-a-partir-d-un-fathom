@@ -41,6 +41,9 @@ Aucune. Ton abonnement Claude suffit : c'est lui qui lit l'appel, écrit le diag
 **La démo fonctionne pour de vrai ?**
 Non, et ce n'est pas le but : elle montre à quoi ressemblera son outil. Chaque bouton fait apparaître un résultat déjà préparé pour lui. En bonus, la démo est publiée avec la capacité de demander à Claude : « Réécrire avec l'IA » et les générateurs font écrire Claude en direct, avec le compte Claude de la personne qui regarde. Pendant l'appel, c'est toi qui partages ton écran, donc c'est ton compte. La première fois, Claude te demande d'autoriser la page : fais un essai avant l'appel.
 
+**J'ai eu deux appels avec le même client ?**
+Colle les deux liens dans le même message. Claude Code les regroupe dans un seul dossier, fusionne les appels (le plus récent l'emporte quand ils se contredisent) et te donne un seul jeu de liens : une préparation, une présentation, une démo. Si tu colles plus tard le lien d'un nouvel appel avec un client déjà traité, il reconnaît le client et met à jour ses artefacts, aux mêmes liens.
+
 **L'appel est trop court ou vide ?**
 Claude Code s'arrête après le diagnostic, sans inventer de client ni publier d'artefact, et te dit quoi faire.
 
