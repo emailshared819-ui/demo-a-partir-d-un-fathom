@@ -6,8 +6,8 @@
   DÉMO « APPLI » : le futur outil du client, écran par écran, avec ses agents, ses outils branchés
   et Claude qui écrit en direct. Publier avec capabilities: {"sample": {}}.
   Tout se personnalise dans le bloc DEMO (en bas). Vues possibles par agent :
-  "table" (liste de leads), "inbox" (boîte mail), "composer" (générateur de posts),
-  "sequence" (relances), "chat" (chatbot ou agent vocal montré à l'écrit).
+  "table" (liste de leads), "inbox" (boîte mail ou messagerie), "composer" (générateur de posts),
+  "sequence" (relances), "chat" (chatbot ou agent vocal montré à l'écrit), "stats" (chiffres et barres).
 -->
 <style>
 /* Mise en page : appli à barre latérale (agents + connexions), zone de travail à droite */
@@ -172,6 +172,15 @@ label.f textarea{min-height:84px;resize:vertical}
 .note.warn{color:var(--warn)}
 
 
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.kpi .stat{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.bars{display:flex;flex-direction:column;gap:8px}
+.barline{display:grid;grid-template-columns:minmax(90px,200px) 1fr auto;gap:10px;align-items:center;font-size:13px}
+.barline .track{height:10px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.barline .track span{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .9s ease-out}
+.barline .val{font-variant-numeric:tabular-nums;color:var(--muted)}
+.tool small.todo{color:var(--warn)}
 /* Le grand bouton de chaque écran */
 .cta{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;padding:18px 20px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid var(--line)}
 .cta > div:first-child{flex:1;min-width:220px}
@@ -233,6 +242,7 @@ const DEMO = {
     { nom: "Gmail", initiale: "G", compte: "contact@atelier-martin.fr", role: "Les emails partent de ta boîte, dans « Envoyés »." },
     { nom: "Google Sheets", initiale: "S", compte: "Fichier « Prospects 2027 »", role: "La liste des leads et leur statut." },
     { nom: "Google Maps", initiale: "M", compte: "Recherche publique", role: "Trouve les entreprises de ta zone." }
+    // etat: "à brancher" pour un outil que le client n'a pas encore (affiché en orange)
   ],
   // Les réglages : ils sont envoyés à Claude à chaque génération, donc modifiables en direct pendant la démo
   reglages: [
@@ -353,7 +363,8 @@ function nav() {
       p.n ? h("span", { class: "meta" }, h("span", { class: "dot" + (p.actif ? " on" : "") })) : null));
   }
 }
-for (const c of DEMO.connexions) $("#tools").append(h("div", { class: "tool" }, h("i", { text: c.initiale }), h("span", { text: c.nom }), h("small", { text: "connecté" })));
+const brancher = (c) => c.etat === "à brancher";
+for (const c of DEMO.connexions) $("#tools").append(h("div", { class: "tool" }, h("i", { text: c.initiale }), h("span", { text: c.nom }), h("small", { class: brancher(c) ? "todo" : "", text: brancher(c) ? "à brancher" : "connecté" })));
 
 function aller(id, apres) {
   courant = id; nav();
@@ -362,7 +373,7 @@ function aller(id, apres) {
   if (id === "accueil") vueAccueil(v);
   else if (id === "reglages") vueReglages(v);
   else if (id === "connexions") vueConnexions(v);
-  else ({ table: vueTable, inbox: vueInbox, composer: vueComposer, sequence: vueSequence, chat: vueChat }[p.vue] || vueTable)(v, p.agent, p.n);
+  else ({ table: vueTable, inbox: vueInbox, composer: vueComposer, sequence: vueSequence, chat: vueChat, stats: vueStats }[p.vue] || vueTable)(v, p.agent, p.n);
   if (apres) apres();
   window.scrollTo({ top: 0 });
 }
@@ -400,7 +411,7 @@ function vueAccueil(v) {
       k.statut.className = "status ok"; k.statut.textContent = "Terminé";
       const s = k.c.querySelector(".stat"); if (s) s.textContent = k.a.stat.valeur;
     }
-    remplirFeed(true); journee = true;
+    remplirFeed(true); journee = true; DEMO.agents.forEach((a) => (a.fait = true));
     etat.textContent = T("C'est fait. Clique sur un agent pour voir ce qu'il a produit.", "C'est fait. Cliquez sur un agent pour voir ce qu'il a produit.");
   });
   v.append(el, h("div", { class: "flow" }, cartes.map((k) => k.c)));
@@ -435,7 +446,11 @@ function versAgent(id, ligne) {
   if (cible.vue === "inbox") {
     const nom = ligne.cells[0];
     let m = cible.messages.find((x) => x.a === nom);
-    if (!m) { m = { a: nom, email: ligne.email || "", objet: "Nouveau brouillon", statut: "À valider", corps: "", infos: ligne.infos || ligne.cells.join(" · ") }; cible.messages.unshift(m); }
+    if (!m) {
+      const modele = cible.modele || cible.messages[0]?.corps || "";
+      m = { a: nom, email: ligne.email || "", objet: cible.objetModele ? cible.objetModele.replaceAll("{nom}", nom) : (cible.messages[0]?.objet || "Nouveau message"), statut: "À valider", corps: modele.replaceAll("{nom}", nom).replaceAll(cible.messages[0]?.a || "\u0000", nom), infos: ligne.infos || ligne.cells.join(" · ") };
+      cible.messages.unshift(m);
+    }
     cible.fait = true;
     aller(id, () => ouvrirMail(cible, m, true));
   } else aller(id);
@@ -464,14 +479,14 @@ function ouvrirMail(a, m, ecrire, animer) {
   const corps = h("div", { class: "body" });
   const note = h("p", { class: "note", style: "padding:0 20px" });
   const objet = h("h3", { text: m.objet });
-  const de = DEMO.connexions.find((c) => /gmail|outlook|mail/i.test(c.nom))?.compte || DEMO.app.nom;
+  const de = a.expediteur || DEMO.connexions.find((c) => /gmail|outlook|mail/i.test(c.nom))?.compte || DEMO.app.nom;
   r.append(h("div", { class: "hdr" }, objet, h("div", { class: "line", text: `À : ${m.a}${m.email ? " <" + m.email + ">" : ""}` }), h("div", { class: "line", text: `De : ${de}` })), corps, note);
   const ecrireMail = async () => {
     const txt = await generer(`${a.consigne}\n\nDestinataire : ${m.infos || m.a}\nFormat : première ligne « Objet : … », puis une ligne vide, puis le message.`, corps, m.corps);
     const mm = /^Objet\s*:\s*(.+)\n+/i.exec(txt || ""); if (mm) { objet.textContent = m.objet = mm[1].trim(); corps.textContent = m.corps = txt.slice(mm[0].length); } else m.corps = txt;
   };
   const edit = h("button", { class: "btn", type: "button", text: "Modifier", onclick: () => { const on = corps.getAttribute("contenteditable") === "true"; corps.setAttribute("contenteditable", on ? "false" : "true"); edit.textContent = on ? "Modifier" : "Terminer"; if (on) m.corps = corps.textContent; else corps.focus(); } });
-  const envoyer = h("button", { class: "btn primary", type: "button", text: m.statut === "Envoyé" ? "Envoyé" : "Valider et envoyer", disabled: m.statut === "Envoyé", onclick: () => { m.corps = corps.textContent; m.statut = "Envoyé"; note.textContent = a.apresEnvoi || T("En vrai, le message part de ta boîte et l'agent suivant prend le relais s'il n'y a pas de réponse.", "En vrai, le message part de votre compte."); envoyer.textContent = "Envoyé"; envoyer.disabled = true; } });
+  const envoyer = h("button", { class: "btn primary", type: "button", text: m.statut === "Envoyé" ? "Envoyé" : (a.libelleValider || "Valider et envoyer"), disabled: m.statut === "Envoyé", onclick: () => { m.corps = corps.textContent; m.statut = "Envoyé"; note.textContent = a.apresEnvoi || T("En vrai, le message part de ta boîte et l'agent suivant prend le relais s'il n'y a pas de réponse.", "En vrai, le message part de votre compte."); envoyer.textContent = "Envoyé"; envoyer.disabled = true; const it = [...document.querySelectorAll(".mlist button")][a.messages.indexOf(m)]; const st = it?.querySelector(".status"); if (st) { st.textContent = "Envoyé"; st.className = "status ok"; } } });
   r.append(h("div", { class: "actions" }, envoyer, edit, h("button", { class: "btn", type: "button", text: "Réécrire avec l'IA", onclick: ecrireMail })));
   if (ecrire) ecrireMail(); else if (animer) taper(corps, m.corps || ""); else corps.textContent = m.corps || "";
 }
@@ -495,12 +510,13 @@ function vueComposer(v, a, n) {
   } });
   const editer = h("button", { class: "btn", type: "button", text: "Modifier", onclick: () => { const on = texte.getAttribute("contenteditable") === "true"; texte.setAttribute("contenteditable", on ? "false" : "true"); editer.textContent = on ? "Modifier" : "Terminer"; } });
   const q = h("ul", { class: "queue" }, (a.planning || []).map((x) => h("li", {}, h("time", { text: x.quand }), h("span", { text: x.titre }))));
-  const planifier = h("button", { class: "btn", type: "button", text: "Programmer", onclick: () => { q.prepend(h("li", { class: "fade" }, h("time", { text: a.prochainCreneau || "Demain 8:30" }), h("span", { text: `${type.nom} · ${texte.textContent.split("\n")[0].slice(0, 70)}` }))); note.textContent = T("Programmé. En vrai, il part tout seul à l'heure prévue.", "Programmé. En vrai, il part tout seul à l'heure prévue."); } });
+  const planifier = h("button", { class: "btn", type: "button", text: a.libelleProgrammer || "Programmer", onclick: () => { q.prepend(h("li", { class: "fade" }, h("time", { text: a.prochainCreneau || "Demain 8:30" }), h("span", { text: `${type.nom} · ${texte.textContent.split("\n")[0].slice(0, 70)}` }))); note.textContent = T("Programmé. En vrai, il part tout seul à l'heure prévue.", "Programmé. En vrai, il part tout seul à l'heure prévue."); } });
   const p = a.profil || {};
   const post = h("div", { class: "post" }, h("div", { class: "ph" }, h("div", { class: "avatar", text: p.initiales || DEMO.app.initiales }), h("div", {}, h("b", { text: p.nom || DEMO.app.nom }), h("span", { text: p.titre || "" }))), texte, h("div", { class: "pf" }, h("span", { text: "J'aime" }), h("span", { text: "Commenter" }), h("span", { text: "Republier" })));
   majTypes();
+  if (a.ctaTitre) v.append(h("section", { class: "cta" }, h("div", {}, h("h2", { text: a.ctaTitre }), h("p", { text: a.ctaTexte || a.role }))));
   v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: a.titreZone || "Nouveau post" }), h("span", { class: "grow" }), outilsChips(a)),
-    h("div", { class: "compose" }, h("div", { class: "form" }, h("div", { class: "small muted", text: "1. Le type de post" }), types, aide, champs.length ? h("div", { class: "small muted", text: "2. Ton idée (facultatif)" }) : null, champs.map((x) => x.el), go),
+    h("div", { class: "compose" }, h("div", { class: "form" }, h("div", { class: "small muted", text: "1. Le type de post" }), types, aide, champs.length ? h("div", { class: "small muted", text: T("2. Ton idée (facultatif)", "2. Votre idée (facultatif)") }) : null, champs.map((x) => x.el), go),
       h("div", { class: "preview" }, post, h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, planifier, editer), note))));
   v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: "Programmés" })), q));
 }
@@ -524,6 +540,30 @@ function vueSequence(v, a, n) {
   });
   v.append(el, h("section", { class: "panel" }, h("header", {}, h("h2", { text: "La séquence" }), h("span", { class: "grow" }), h("span", { class: "small muted", text: "Délais et textes modifiables." }), outilsChips(a)), seq));
   v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: "Où en sont les prospects" })), h("div", { class: "tw" }, h("table", {}, h("thead", {}, h("tr", {}, h("th", { text: "Prospect" }), h("th", { text: "Où il en est" }))), tb))));
+}
+
+// --- Chiffres : cartes + barres (tableau de bord, bilan, publicités, SEO) ---
+function vueStats(v, a, n) {
+  entete(`Agent ${n} · ${a.nom}`, a.role);
+  const cartes = h("div", { class: "kpis" });
+  const graph = h("div", { class: "bars" });
+  const max = Math.max(1, ...(a.barres || []).map((x) => x.valeur));
+  const dessiner = (anim) => {
+    cartes.textContent = ""; graph.textContent = "";
+    for (const c of a.cartes || []) cartes.append(h("div", { class: "kpi" + (anim ? " fade" : "") }, h("div", { class: "stat", text: c.valeur }), h("div", { class: "small muted", text: c.libelle })));
+    for (const x of a.barres || []) {
+      const fill = h("span", { style: `width:${anim ? 0 : (x.valeur / max) * 100}%` });
+      graph.append(h("div", { class: "barline" }, h("span", { class: "lbl", text: x.label }), h("div", { class: "track" }, fill), h("span", { class: "val", text: x.affiche || x.valeur })));
+      if (anim) requestAnimationFrame(() => requestAnimationFrame(() => (fill.style.width = (x.valeur / max) * 100 + "%")));
+    }
+  };
+  const { el } = cta(a.ctaTitre || a.nom, a.ctaTexte || a.role, a.bouton || "Mettre à jour", async (etat) => {
+    etat.textContent = `${a.attente || "Calcul"}…`; await pause(900); dessiner(true); a.fait = true; etat.textContent = a.apres || "À jour.";
+  });
+  v.append(el, h("section", { class: "panel" }, h("header", {}, h("h2", { text: a.titreZone || "Les chiffres" }), h("span", { class: "grow" }), outilsChips(a)), h("div", { class: "pad" }, cartes, a.barres ? h("h3", { class: "small muted", style: "margin:18px 0 8px", text: a.titreGraph || "" }) : null, graph)));
+  if (a.decisions) v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: T("À valider par toi", "À valider par vous") })), h("ul", { class: "feed" }, a.decisions.map((d) => h("li", {}, h("span", { text: d }))))));
+  if (a.fait) dessiner(false);
+  if (a.note) v.append(h("p", { class: "note", text: a.note }));
 }
 
 // --- Chatbot ou agent vocal montré à l'écrit ---
@@ -559,7 +599,7 @@ function vueReglages(v) {
 function vueConnexions(v) {
   entete("Connexions", T("Les outils que tes agents utilisent. Tout est à ton nom.", "Les outils que vos agents utilisent. Tout est à votre nom."));
   const g = h("div", { class: "grid2" });
-  for (const c of DEMO.connexions) g.append(h("div", { class: "conn" }, h("div", { class: "row" }, h("i", { text: c.initiale }), h("div", {}, h("b", { text: c.nom }), h("div", { class: "small muted", text: c.compte }))), h("span", { class: "status ok", text: "Connecté" }), h("div", { class: "note", text: c.role })));
+  for (const c of DEMO.connexions) g.append(h("div", { class: "conn" }, h("div", { class: "row" }, h("i", { text: c.initiale }), h("div", {}, h("b", { text: c.nom }), h("div", { class: "small muted", text: c.compte }))), h("span", { class: "status " + (brancher(c) ? "warn" : "ok"), text: brancher(c) ? "À brancher à la livraison" : "Connecté" }), h("div", { class: "note", text: c.role })));
   v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: "Outils connectés" })), g));
   v.append(h("p", { class: "note", text: T("Démo : aucune connexion réelle. Les accès se branchent avec toi le jour de la livraison.", "Démo : aucune connexion réelle. Les accès se branchent avec vous le jour de la livraison.") }));
 }
