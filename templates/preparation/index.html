@@ -4,7 +4,8 @@
   puis publie la page avec l'outil Artifact (aucune capacité particulière).
 -->
 <title>Préparation appel Marc</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{--bg:#F5F6F8;--card:#fff;--fg:#16181D;--muted:#5F6673;--line:#DFE3EA;--accent:#2F5BEA;--accent-soft:#E8EDFF;--warn:#A15C00;--warn-soft:#FFF4E5}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1115;--card:#181B21;--fg:#E9ECF1;--muted:#9AA2AF;--line:#2A2F38;--accent:#8EA6FF;--accent-soft:#1E2640;--warn:#E0A75E;--warn-soft:#2B2116;color-scheme:dark}}
@@ -39,18 +40,27 @@ dd{margin:2px 0 0;color:var(--muted)}
   <h1 id="titre"></h1>
   <p class="sub" id="soustitre"></p>
   <div class="liens" id="liens"></div>
+  <div class="card prio" id="refaire" hidden><h2>Diagnostic à refaire</h2><p id="refaire-texte"></p></div>
+
+  <div class="card"><h2>Le contexte de l'appel</h2><dl id="contexte"></dl></div>
 
   <div class="card"><h2>Son vrai problème</h2><p class="probleme" id="probleme"></p></div>
   <div class="card"><h2>Le client</h2><ul id="client"></ul></div>
   <div class="card"><h2>Comment il trouve ses clients aujourd'hui</h2><ul id="canaux"></ul></div>
   <div class="card prio"><h2>L'agent prioritaire</h2><p id="prioritaire"></p></div>
   <div class="card"><h2>Les agents possibles</h2><div id="agents"></div></div>
+  <div class="card"><h2>Les démos en option</h2><ul id="options"></ul></div>
   <div class="card"><h2>L'offre</h2><p id="offre"></p></div>
+  <div class="card"><h2>Une fois livré</h2><dl id="production"></dl></div>
+  <div class="card"><h2>Les signaux à surveiller</h2><ul id="signaux"></ul></div>
+  <div class="card prio" id="sensibles-bloc"><h2>À ne jamais montrer au client</h2><ul id="sensibles"></ul></div>
   <div class="card"><h2>Le message pour caler l'appel</h2><div class="msg" id="message"></div></div>
   <div class="card"><h2>Le déroulé de l'appel</h2><ol id="deroule"></ol></div>
   <div class="card"><h2>Les objections et les réponses</h2><dl id="objections"></dl></div>
   <div class="card"><h2>Ce qu'il faut encore lui demander</h2><ul id="questions"></ul></div>
   <div class="card"><h2>La proposition à envoyer après l'appel</h2><div class="msg" id="proposition"></div></div>
+  <div class="card"><h2>À faire avant l'appel</h2><ul id="afaire"></ul></div>
+  <div class="card"><h2>Sources</h2><ul id="sources"></ul></div>
 </div>
 
 <script>
@@ -62,6 +72,16 @@ const PREP = {
     { nom: "Audit à montrer", detail: "La présentation", url: "https://claude.ai/artifact/..." },
     { nom: "Démo de l'agent", detail: "Claude répond en direct", url: "https://claude.ai/artifact/..." }
   ],
+  // Si l'appel n'a pas assez de matière : liens vides et refaire rempli
+  refaire: null,
+  contexte: [
+    { q: "Type d'appel", r: "Diagnostic (premier appel)" },
+    { q: "Qui était là", r: "Toi et Marc" },
+    { q: "Tu ou vous", r: "Tu" },
+    { q: "Ce qu'on lui a promis", r: "Lui montrer une idée précise dans la semaine" },
+    { q: "Appel 2", r: "À caler" },
+    { q: "Enregistrement", r: "https://fathom.video/share/..." }
+  ],
   probleme: "Il pense manquer de demandes. En vrai, il en a assez, mais il ne relance jamais ses devis.",
   client: ["Vend : dépannage et rénovation (salle de bain, chauffage)", "Panier moyen : À demander", "IA aujourd'hui : ChatGPT pour ses emails"],
   canaux: ["Fiche Google : la plupart des demandes, il ne sait pas combien", "Bouche-à-oreille", "Aucune relance des devis envoyés"],
@@ -70,6 +90,17 @@ const PREP = {
     { nom: "Relance des devis", type: "Ramène des clients", texte: "Relance chaque devis sans réponse par email, SMS et script d'appel.", phrase: "« Je ne relance jamais, je n'ai pas le temps »" },
     { nom: "Réponse au téléphone", type: "Ramène des clients", texte: "Répond quand il est sur un chantier et prend le rendez-vous.", phrase: "[IDÉE AJOUTÉE]" }
   ],
+  options: ["[IDÉE AJOUTÉE] L'agent qui répond au téléphone pendant les chantiers"],
+  production: [
+    { q: "Où ça tourne", r: "Trigger.dev (relances automatiques), sur son compte" },
+    { q: "Comptes et clés du client", r: "Trigger.dev, clé Anthropic, accès à sa boîte mail" },
+    { q: "Coût par mois", r: "À chiffrer" },
+    { q: "Délai de livraison", r: "Une semaine environ" }
+  ],
+  signaux: ["Budget serré : il a parlé de ses charges du moment"],
+  sensibles: [],
+  afaire: ["Regarder sa fiche Google", "Faire un essai de la démo (Claude te demandera de l'autoriser)"],
+  sources: [],
   offre: "Un seul prix, sans abonnement : l'agent de relance livré en une semaine, et 3 mois de coaching. Prix : à fixer. 50 % à la commande, 50 % à la livraison.",
   message: "Salut Marc, j'ai regardé tes devis et ce que font les autres plombiers du coin. J'ai une idée précise pour te faire signer plus de devis sans chercher de nouveaux clients. Je te montre en 30 minutes cette semaine ?",
   deroule: ["Recentrer : on se concentre sur les devis, le reste plus tard", "L'audit (la présentation)", "La démo : un de ses devis, tapé en direct", "« J'ai beaucoup parlé. Tu as des questions ? »", "Le prix, le paiement en deux fois, le délai", "La suite : l'agent qui répond au téléphone"],
@@ -94,6 +125,9 @@ for (const l of PREP.liens) {
   const a = make("a", l.nom); a.href = l.url; a.target = "_blank"; a.rel = "noopener";
   a.append(make("span", l.detail)); $("liens").append(a);
 }
+const dl = (id, items) => { for (const o of items || []) $(id).append(make("dt", o.q), make("dd", o.r)); };
+if (PREP.refaire) { $("refaire").hidden = false; $("refaire-texte").textContent = PREP.refaire; }
+dl("contexte", PREP.contexte);
 $("probleme").textContent = PREP.probleme;
 liste("client", PREP.client);
 liste("canaux", PREP.canaux);
@@ -103,7 +137,13 @@ for (const a of PREP.agents) {
   const b = make("b", a.nom); b.append(make("span", a.type)); b.lastChild.className = "tag";
   d.append(b, make("p", a.texte), make("p", a.phrase)); $("agents").append(d);
 }
+liste("options", PREP.options || []);
 $("offre").textContent = PREP.offre;
+dl("production", PREP.production);
+liste("signaux", PREP.signaux || []);
+if (!PREP.sensibles?.length) $("sensibles-bloc").hidden = true; else liste("sensibles", PREP.sensibles);
+liste("afaire", PREP.afaire || []);
+liste("sources", PREP.sources || []);
 $("message").textContent = PREP.message;
 liste("deroule", PREP.deroule);
 for (const o of PREP.objections) $("objections").append(make("dt", o.q), make("dd", o.r));
