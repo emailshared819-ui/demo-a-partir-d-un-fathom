@@ -21,6 +21,8 @@ Règle simple :
 
 - **Prospection par email** : il trouve les entreprises de la cible, écrit un email personnalisé pour chacune, relance, et transmet les réponses.
   - Démo : **artefact** où Claude écrit l'email en direct pour un prospect. Production : envois quotidiens sur **Trigger.dev**, tableau de suivi sur **Vercel**.
+- **Prospection LinkedIn** : messages personnalisés, demandes de connexion, relances.
+  - Démo : **artefact** où Claude écrit le message en direct pour un prospect. Production : un outil d'automatisation LinkedIn sur le compte du client, avec des limites d'envoi par jour pour éviter un blocage du compte, et une validation humaine au début. Coût à chiffrer selon l'outil.
 - **Agent vocal** : il répond au téléphone quand le client est occupé, qualifie, prend le rendez-vous.
   - Démo : **artefact** en mode conversation, et un vrai test sur la plateforme si besoin. Production : **Vapi, ElevenLabs ou Retell**, agenda du client branché.
 - **Chatbot sur le site** : il répond aux visiteurs, qualifie, propose un créneau.
