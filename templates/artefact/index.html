@@ -512,7 +512,7 @@ function vueComposer(v, a, n) {
   const q = h("ul", { class: "queue" }, (a.planning || []).map((x) => h("li", {}, h("time", { text: x.quand }), h("span", { text: x.titre }))));
   const planifier = h("button", { class: "btn", type: "button", text: a.libelleProgrammer || "Programmer", onclick: () => { q.prepend(h("li", { class: "fade" }, h("time", { text: a.prochainCreneau || "Demain 8:30" }), h("span", { text: `${type.nom} · ${texte.textContent.split("\n")[0].slice(0, 70)}` }))); note.textContent = T("Programmé. En vrai, il part tout seul à l'heure prévue.", "Programmé. En vrai, il part tout seul à l'heure prévue."); } });
   const p = a.profil || {};
-  const post = h("div", { class: "post" }, h("div", { class: "ph" }, h("div", { class: "avatar", text: p.initiales || DEMO.app.initiales }), h("div", {}, h("b", { text: p.nom || DEMO.app.nom }), h("span", { text: p.titre || "" }))), texte, h("div", { class: "pf" }, h("span", { text: "J'aime" }), h("span", { text: "Commenter" }), h("span", { text: "Republier" })));
+  const post = h("div", { class: "post" }, h("div", { class: "ph" }, h("div", { class: "avatar", text: p.initiales || DEMO.app.initiales }), h("div", {}, h("b", { text: p.nom || DEMO.app.nom }), h("span", { text: p.titre || "" }))), texte, a.reseau === false ? null : h("div", { class: "pf" }, h("span", { text: "J'aime" }), h("span", { text: "Commenter" }), h("span", { text: "Republier" })));
   majTypes();
   if (a.ctaTitre) v.append(h("section", { class: "cta" }, h("div", {}, h("h2", { text: a.ctaTitre }), h("p", { text: a.ctaTexte || a.role }))));
   v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: a.titreZone || "Nouveau post" }), h("span", { class: "grow" }), outilsChips(a)),

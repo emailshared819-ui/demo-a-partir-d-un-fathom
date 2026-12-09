@@ -9,7 +9,7 @@ Elle n'a pas besoin de fonctionner pour de vrai. Elle doit être simple, visible
 - **Un écran par agent**, selon sa vue :
   - `table` : une liste qui se remplit ligne par ligne (leads, devis, rendez-vous) ;
   - `inbox` : une boîte mail ou une messagerie où les messages arrivent, avec « Valider et envoyer », « Modifier », « Réécrire avec l'IA » ;
-  - `composer` : un générateur avec un bouton par type de contenu (posts LinkedIn, scripts…) et un aperçu réaliste ;
+  - `composer` : un générateur avec un bouton par type de contenu (posts LinkedIn, scripts…) et un aperçu réaliste . Pour un contenu qui n'est pas un post de réseau social (page de site, annonce, email), mets `reseau: false` sur l'agent : l'aperçu n'affiche plus « J'aime / Commenter / Republier » ;
   - `sequence` : les relances, avec leurs délais modifiables ;
   - `chat` : une fenêtre de discussion avec des questions types (chatbot, agent vocal montré à l'écrit).
 - **Réglages** : cible, offre, ton, signature, règles, modifiables pendant la démo.
