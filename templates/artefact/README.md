@@ -1,19 +1,22 @@
-# Template · Page de démo avec Claude en direct
+# Template · La démo : le futur outil du client
 
-La page de démo de l'agent prioritaire, publiée en **artefact Claude**. Le client voit sa future semaine avec l'agent, puis tape un cas de son métier : **Claude répond en direct**, avec le compte Claude de la personne qui regarde, sans clé API.
+Une petite application, publiée en **artefact Claude**, qui montre au client à quoi ressemblera son outil : ses agents dans l'ordre où ils travaillent, ses outils connectés (Gmail, LinkedIn, Google Sheets…), ses réglages, et **un gros bouton par agent** qui fait apparaître le résultat à l'écran (des leads ligne par ligne, des emails qui s'écrivent, des posts…).
+
+Elle n'a pas besoin de fonctionner pour de vrai. Elle doit être simple, visible, et donner envie.
+
+## Ce qu'on y voit
+- **Tableau de bord** : les agents en chaîne, et « Lancer mes agents » qui les fait travailler l'un après l'autre.
+- **Un écran par agent**, selon sa vue :
+  - `table` : une liste qui se remplit ligne par ligne (leads, devis, rendez-vous) ;
+  - `inbox` : une boîte mail ou une messagerie où les messages arrivent, avec « Valider et envoyer », « Modifier », « Réécrire avec l'IA » ;
+  - `composer` : un générateur avec un bouton par type de contenu (posts LinkedIn, scripts…) et un aperçu réaliste ;
+  - `sequence` : les relances, avec leurs délais modifiables ;
+  - `chat` : une fenêtre de discussion avec des questions types (chatbot, agent vocal montré à l'écrit).
+- **Réglages** : cible, offre, ton, signature, règles, modifiables pendant la démo.
+- **Connexions** : ses outils, et ce que les agents en font.
 
 ## Personnaliser
-Claude Code modifie le bloc `DEMO` en haut du script :
-- `titre`, `soustitre`, `roi` (chiffres d'exemple marqués « (exemple) »), `etapes` (sa semaine avec l'agent) ;
-- `essai.mode` : `"essai"` (un cas → un résultat) ou `"conversation"` (une fenêtre de chat, pour un chatbot ou un agent vocal montré à l'écrit) ;
-- `essai.consigne` : les instructions de l'agent, écrites à partir de l'appel (métier, cible, ton, règles, format) ;
-- `essai.exemples` : 2 ou 3 cas avec leur résultat déjà écrit, qui servent de point de départ et de secours ;
-- `semaine` : ce que l'agent a fait « cette semaine » (exemples), ou `null` ;
-- les couleurs dans `:root` et le `<title>` (2 à 4 mots).
+Remplis seulement le bloc `DEMO` en bas de la page (voir l'étape 5 de `CLAUDE.md`). Tout le contenu est écrit à l'avance, pour que chaque bouton montre un résultat même sans Claude.
 
 ## Publier
-Avec l'outil **Artifact**, en déclarant `capabilities: {"sample": {}}`. Sans cette capacité, la page n'affiche que les exemples.
-
-## Montrer
-- **En appel** : ouvre l'artefact et partage ton écran. Fais un essai avant : la première fois, Claude te demande d'autoriser la page.
-- **Par lien** : partage l'artefact depuis le menu Partager.
+Avec l'outil **Artifact** et `capabilities: {"sample": {}}`. Dans ce cas, « Réécrire avec l'IA » et les générateurs font écrire Claude en direct, avec le compte Claude de la personne qui regarde (la première fois, Claude demande d'autoriser la page).
