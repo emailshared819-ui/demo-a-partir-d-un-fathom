@@ -6,6 +6,9 @@
 //
 // Écrit <dossier>/fathom.md (titre, date, résumé, transcription).
 // Par défaut le dossier est demos/<slug-du-titre>/.
+// Si le dossier contient déjà un appel (même client, autre appel), le script
+// n'écrase rien : il écrit fathom-2.md, fathom-3.md… Si ce lien est déjà
+// dans le dossier, il réécrit le même fichier.
 //
 // Pourquoi un vrai navigateur : une page Fathom est vide tant que son
 // JavaScript n'a pas tourné. Un simple fetch / curl / WebFetch ne récupère
@@ -13,7 +16,7 @@
 // Chromium (headless), attend le rendu, clique sur "Transcript" et lit le texte.
 
 import { chromium } from "playwright";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const url = process.argv[2];
@@ -153,9 +156,17 @@ try {
     transcript,
     "",
   ].join("\n");
-  const file = path.join(outDir, "fathom.md");
+  // Un dossier = un client. Plusieurs appels : fathom.md, fathom-2.md, fathom-3.md…
+  const existants = (await readdir(outDir)).filter((f) => /^fathom(-\d+)?\.md$/.test(f));
+  let nom = null;
+  for (const f of existants) {
+    const contenu = await readFile(path.join(outDir, f), "utf8");
+    if (contenu.includes(`Source : ${url}`)) nom = f; // même lien : on remplace
+  }
+  if (!nom) nom = existants.length === 0 ? "fathom.md" : `fathom-${existants.length + 1}.md`;
+  const file = path.join(outDir, nom);
   await writeFile(file, md, "utf8");
-  console.log(JSON.stringify({ title, file, dureeMin, summaryChars: summary.length, transcriptChars: transcript.length, avertissements }));
+  console.log(JSON.stringify({ title, file, appelsDansLeDossier: existants.includes(nom) ? existants.length : existants.length + 1, dureeMin, summaryChars: summary.length, transcriptChars: transcript.length, avertissements }));
 } finally {
   await browser.close();
 }
