@@ -7,11 +7,12 @@
   À personnaliser : tout le bloc DEMO ci-dessous + les couleurs dans :root.
 -->
 <title>Démo relances Marc</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
 <style>
-:root{--bg:#F5F6F8;--card:#fff;--fg:#16181D;--muted:#5F6673;--line:#DFE3EA;--accent:#2F5BEA;--accent-soft:#E8EDFF;--ok:#1F8A4C;--warn:#A15C00}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1115;--card:#181B21;--fg:#E9ECF1;--muted:#9AA2AF;--line:#2A2F38;--accent:#8EA6FF;--accent-soft:#1E2640;--ok:#5BC98B;--warn:#E0A75E;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F1115;--card:#181B21;--fg:#E9ECF1;--muted:#9AA2AF;--line:#2A2F38;--accent:#8EA6FF;--accent-soft:#1E2640;--ok:#5BC98B;--warn:#E0A75E;color-scheme:dark}
+:root{--bg:#F5F6F8;--card:#fff;--fg:#16181D;--muted:#5F6673;--line:#DFE3EA;--accent:#2F5BEA;--on-accent:#fff;--accent-soft:#E8EDFF;--ok:#1F8A4C;--warn:#A15C00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1115;--card:#181B21;--fg:#E9ECF1;--muted:#9AA2AF;--line:#2A2F38;--accent:#8EA6FF;--on-accent:#0F1115;--accent-soft:#1E2640;--ok:#5BC98B;--warn:#E0A75E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1115;--card:#181B21;--fg:#E9ECF1;--muted:#9AA2AF;--line:#2A2F38;--accent:#8EA6FF;--on-accent:#0F1115;--accent-soft:#1E2640;--ok:#5BC98B;--warn:#E0A75E;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:960px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left)) 64px}
@@ -36,7 +37,12 @@ textarea{width:100%;min-height:180px;margin-top:8px;padding:10px;border:1px soli
 .chips button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:4px 10px;font:inherit;font-size:.82rem;cursor:pointer}
 .chips button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 .row{display:flex;gap:8px;margin-top:12px}
-.go{flex:1;padding:12px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.go{flex:1;padding:12px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:600;cursor:pointer}
+.prospects{display:grid;gap:8px}
+.prospect{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.prospect b{display:block}
+.prospect span{color:var(--muted);font-size:.85rem}
+.prospect button{flex:none;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer}
 .go:disabled{opacity:.6;cursor:wait}
 .stop{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
 #out{white-space:pre-wrap;margin-top:8px;min-height:180px}
@@ -59,6 +65,11 @@ tr:last-child td{border-bottom:0}
   <h1 id="titre"></h1>
   <p class="sub" id="soustitre"></p>
   <div class="roi" id="roi"></div>
+
+  <div id="prospects-bloc" hidden>
+    <h2 id="prospects-titre"></h2>
+    <div class="prospects" id="prospects"></div>
+  </div>
 
   <h2>Comment ça marche</h2>
   <ol class="steps" id="etapes"></ol>
@@ -94,10 +105,11 @@ tr:last-child td{border-bottom:0}
 const DEMO = {
   titre: "Relances de devis de Marc",
   soustitre: "Chaque devis resté sans réponse est relancé au bon moment, dans ton ton. Tu valides, ça part.",
+  // Seulement des chiffres dits pendant l'appel, ou des repères sans montant. Jamais d'euros inventés. null pour masquer.
   roi: [
-    { valeur: "2", libelle: "devis signés en plus par mois (exemple)" },
-    { valeur: "4 800 €", libelle: "de chiffre d'affaires en plus (exemple)" },
-    { valeur: "0 min", libelle: "passée à relancer" }
+    { valeur: "7 jours", libelle: "après l'envoi, la première relance est prête" },
+    { valeur: "3", libelle: "relances par devis : email, SMS, appel" },
+    { valeur: "0", libelle: "envoi sans ta validation" }
   ],
   // La semaine du client avec son agent, en 3 à 5 étapes
   etapes: [
@@ -125,6 +137,10 @@ const DEMO = {
     ],
     tempsManuel: "20 min par devis à la main"
   },
+  // Optionnel, pour un agent de prospection : de vrais prospects de sa cible (informations publiques).
+  // Un clic sur « Écrire le message » met le prospect dans la zone d'essai. Mettre null pour masquer.
+  prospects: null,
+  // ex. prospects: { titre: "20 prospects trouvés pour toi", liste: [{ nom: "Plomberie Martin", detail: "Rouen · 4,8 sur Google · site sans prix", entree: "Plomberie Martin, Rouen, …" }] },
   // Optionnel : ce que l'agent a fait « cette semaine » (exemples). Mettre null pour masquer.
   semaine: {
     titre: "Cette semaine (exemple)",
@@ -146,7 +162,8 @@ const make = (tag, text) => txt(document.createElement(tag), text);
 txt($("titre"), DEMO.titre);
 txt($("soustitre"), DEMO.soustitre);
 txt($("pied"), DEMO.pied);
-for (const r of DEMO.roi) { const d = document.createElement("div"); d.append(make("b", r.valeur), make("span", r.libelle)); $("roi").append(d); }
+if (!DEMO.roi || !DEMO.roi.length) $("roi").hidden = true;
+for (const r of DEMO.roi || []) { const d = document.createElement("div"); d.append(make("b", r.valeur), make("span", r.libelle)); $("roi").append(d); }
 for (const e of DEMO.etapes) { const li = document.createElement("li"); li.append(make("b", e.titre), make("span", e.texte)); $("etapes").append(li); }
 
 const E = DEMO.essai;
@@ -188,7 +205,20 @@ $("stop").onclick = () => ctl?.abort();
 function montrerExemple(raison) {
   const ex = E.exemples[choisi] || E.exemples[0];
   txt($("out"), ex.sortie); txt($("mode"), "exemple");
-  const n = $("note"); txt(n, raison || ""); n.className = raison ? "note warn" : "note";
+  const different = $("in").value.trim() !== ex.entree.trim();
+  const msg = [raison, different ? `Exemple déjà écrit pour « ${ex.nom} », pas pour le texte tapé.` : ""].filter(Boolean).join(" ");
+  const n = $("note"); txt(n, msg); n.className = msg ? "note warn" : "note";
+}
+
+if (DEMO.prospects && DEMO.prospects.liste?.length) {
+  $("prospects-bloc").hidden = false; txt($("prospects-titre"), DEMO.prospects.titre);
+  for (const p of DEMO.prospects.liste) {
+    const row = document.createElement("div"); row.className = "prospect";
+    const info = document.createElement("div"); info.append(make("b", p.nom), make("span", p.detail || ""));
+    const b = make("button", "Écrire le message"); b.type = "button";
+    b.onclick = () => { $("in").value = p.entree || p.nom; puces.forEach((x) => x.setAttribute("aria-pressed", "false")); $("in").scrollIntoView({ behavior: "smooth", block: "center" }); };
+    row.append(info, b); $("prospects").append(row);
+  }
 }
 
 // Mode conversation : l'historique est gardé par la page, la consigne est le premier message
