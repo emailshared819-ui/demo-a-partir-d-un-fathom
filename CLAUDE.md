@@ -18,8 +18,8 @@ Ce qu'il faut garder en tête :
 | Artefact | Pour qui | Format |
 |---|---|---|
 | **Préparation de l'appel 2** : diagnostic, agents possibles, offre, déroulé de l'appel, objections, proposition | L'utilisateur seulement | Une page artefact (`templates/preparation/`) |
-| **L'audit** : où il en est, pourquoi ça bloque, ce qui marche chez les autres, son agent | Le client, en partage d'écran | Une présentation, type d'artefact **Slides** (`templates/audit/`) |
-| **La démo** de l'agent prioritaire | Le client, en partage d'écran ou par lien | Une page artefact où Claude répond **en direct** (`templates/artefact/`), ou un autre type selon l'agent (étape 5) |
+| **L'audit**, sous forme de présentation : où il en est, pourquoi ça bloque, ce qui marche chez les autres, son agent | Le client, en partage d'écran, au début de l'appel 2 | Une présentation, type d'artefact **Slides** (`templates/audit/`). L'audit et la présentation sont la même chose. |
+| **La démo** de l'agent prioritaire | Le client, en partage d'écran ou par lien | Son futur outil : une petite application avec ses agents, ses outils connectés et un gros bouton par agent qui fait apparaître le résultat (`templates/artefact/`) |
 
 Les fichiers de travail restent aussi dans `demos/<id>/`, sur l'ordinateur.
 
@@ -141,29 +141,52 @@ Supprime une diapositive qui n'a vraiment rien à dire plutôt que de la laisser
 
 ## Étape 5 · La démo, publiée en artefact
 
-La démo n'est **pas** le produit fini. C'est une **coquille vide** : l'interface, qui montre au client à quoi ressemblera sa semaine. La différence avec une maquette : **Claude répond en direct** dedans, avec le compte Claude de la personne qui la regarde, sans clé API. Le client doit se dire : « C'est exactement ce que je veux. »
+**Le client ne sait pas ce qu'est un agent IA.** La démo doit lui faire voir son futur outil, simplement, et lui donner envie. Elle n'a pas besoin de fonctionner pour de vrai : elle doit être **visible, compréhensible, et faire « waouh »**. Il doit se dire : « C'est exactement ce que je veux, et je comprends comment ça marche. »
 
-Choisis le format selon l'agent :
+Le modèle est `templates/artefact/index.html` : une petite application avec une barre latérale, ses agents, ses outils connectés et ses réglages. Elle a déjà toute la mise en forme : tu remplis seulement le bloc `DEMO`.
 
-| L'agent… | Artefact de démo |
-|---|---|
-| Rédige ou produit quelque chose : posts, emails de prospection, messages LinkedIn, relances, comptes rendus, devis | **Page avec Claude en direct** : `templates/artefact/index.html`, `DEMO.essai.mode: "essai"`. Le client colle un cas, Claude répond devant lui. |
-| Est un chatbot (site, WhatsApp) ou répond au téléphone | La même page en mode `"conversation"`, avec le premier message de l'agent dans `DEMO.essai.accueil`. Pour le téléphone, remplis aussi `templates/agent-vocal/agent.md`, prêt à coller sur ElevenLabs, Vapi ou Retell. |
-| Prospecte (email, LinkedIn, DM) | La page en mode `"essai"`, plus une **liste de 10 à 20 vrais prospects** de sa cible dans `DEMO.prospects`, trouvés sur le web (entreprises et informations publiques seulement, avec la source de chaque prospect, marquées « à revérifier ») : le client clique sur un prospect et Claude écrit le message en direct. Si sa zone n'est pas précise, choisis une ville et dis-le. Sans accès au web, des prospects d'exemple marqués comme tels. Vérifie les règles de prospection (CNIL pour l'email B2B, limites des plateformes) et mets-les dans la consigne : se présenter, lien ou phrase de désinscription. |
-| Sert surtout à suivre des chiffres (leads, rendez-vous, ventes) | Un tableau de bord : `action: "quickstart"`, `intent: "other"`, type **Data** s'il est proposé. Données d'exemple marquées comme telles. |
-| Est une interface ou un site (landing page, refonte, écrans d'un outil) | Des maquettes : `action: "quickstart"`, `intent: "design"` (type **Design**). |
-| Crée des vidéos | La page en mode `"essai"` (idées, accroches, scripts en direct) et, si un outil vidéo est branché à Claude Code (skill de montage, connecteur vidéo), une courte vidéo d'exemple. Sinon, ne promets pas de vidéo. |
-| Fait gagner du temps sur une tâche interne | La page en mode `"essai"` : il colle sa matière brute (un email, une note, un fichier copié), Claude produit le résultat. |
+### 1. Découpe son agent en 2 à 4 agents, dans l'ordre où ils travaillent
 
-Les types proposés dépendent du compte. Si `quickstart` ne propose pas le type voulu, fais une page artefact à la place.
+Chaque agent fait **une seule chose**, avec **un gros bouton** et **un résultat qu'on voit tout de suite**. Exemples :
 
-Pour la page (`templates/artefact/`) :
+| Son besoin | Agent 1 | Agent 2 | Agent 3 |
+|---|---|---|---|
+| Prospection par email | Trouver des leads (`table`, bouton « Chercher des leads ») | Préparer les emails (`inbox`, « Préparer les emails ») | Relancer (`sequence`, « Lancer les relances ») |
+| LinkedIn | Écrire mes posts (`composer`, un bouton par type de post) | Trouver des prospects (`table`) | Premier message (`inbox`, messages LinkedIn) |
+| Chatbot ou agent vocal | Répondre aux visiteurs (`chat`, avec des questions types en boutons) | Rendez-vous pris (`table`) | Relance des rendez-vous manqués (`sequence`) |
+| Relance des devis | Devis en attente (`table`) | Écrire les relances (`inbox`) | Suivi (`sequence`) |
+| Contenu, vidéos | Idées et accroches (`composer`) | Scripts (`composer`) | Planning de publication (`table`) |
+| Gagner du temps sur une tâche | La matière brute (`table`) | Le résultat préparé (`inbox` ou `composer`) | Ce qui est à valider (`table`) |
 
-1. Personnalise le bloc `DEMO` : son nom, ses mots, les étapes de sa semaine, ses couleurs dans `:root`, un `<title>` court (2 à 4 mots). **Tu ou vous comme dans l'appel.**
-2. `DEMO.roi` : seulement des chiffres de l'appel, ou des repères sans montant (« 0 envoi sans ta validation »). **Jamais de montant en euros inventé.** Mets `null` si tu n'as rien de solide.
-3. `DEMO.essai.consigne` : les instructions de l'agent, à partir de ce qu'il a dit (métier, cible, ton, règles, format). Ajoute : « N'invente aucun fait sur la personne ou l'entreprise à qui tu écris. » Les messages que l'agent écrit aux clients du client prennent le ton que **lui** a avec ses clients (souvent le vous), pas celui de l'appel.
-4. `DEMO.essai.exemples` : 2 ou 3 cas tirés de son métier, avec leur résultat écrit par toi. Ils servent de boutons de départ, et de secours si Claude n'est pas disponible.
-5. Publie avec l'outil **Artifact** et `capabilities: {"sample": {}}`. C'est ce qui permet à Claude de répondre en direct.
+Les vues possibles : `table` (une liste qui se remplit ligne par ligne), `inbox` (une boîte mail ou une messagerie où les messages arrivent), `composer` (un générateur avec un bouton par type de contenu), `sequence` (des relances avec leurs délais), `chat` (une fenêtre de discussion).
+
+### 2. Remplis le bloc `DEMO`
+
+- `app` : le nom de son activité, ses initiales, sa couleur (`accent`) si tu la connais, et `tu: true` ou `false` selon l'appel.
+- `accueil` : le grand bouton du tableau de bord, qui lance tous les agents l'un après l'autre.
+- `connexions` : **ses vrais outils** (Gmail, Outlook, LinkedIn, Google Sheets, son agenda, son CRM, son site…), avec à chaque fois ce que l'agent en fait. C'est ce qui lui fait comprendre comment ça se branche.
+- `reglages` : sa cible, son offre, son ton, sa signature, ses règles. Modifiables pendant la démo.
+- `activite` : 3 ou 4 lignes de « ce qui s'est passé », marquées « (exemple) » quand c'est inventé.
+- `agents` : pour chacun, `nom`, `role` (une phrase), `vue`, `outils`, `bouton`, `attente` (ce qui s'affiche pendant qu'il travaille, ex. « Recherche sur Google Maps »), `ctaTitre`, `ctaTexte`, `stat`, et **tout le contenu déjà écrit** :
+  - `table` : de **vraies lignes** quand c'est possible (pour la prospection, 10 à 15 vraies entreprises de sa cible trouvées sur le web, informations publiques, avec la source dans `infos`) ;
+  - `inbox` : 2 ou 3 messages **complets**, écrits par toi, dans son ton ;
+  - `composer` : un exemple complet pour **chaque** type de post ;
+  - `sequence` : les relances avec leurs délais et leurs textes ;
+  - `chat` : le premier message et 3 ou 4 questions types avec leur réponse.
+
+**Le résultat doit s'afficher même sans Claude.** Les textes que tu écris sont ceux qui apparaissent quand on clique (ils s'écrivent mot par mot à l'écran). Si la démo est publiée avec `capabilities: {"sample": {}}`, Claude réécrit en plus en direct quand on clique sur « Réécrire avec l'IA » ou sur le bouton d'un générateur : c'est un bonus.
+
+Règles :
+- Ses mots, son métier, ses vrais outils. Aucun jargon technique (pas de « API », « webhook », « prompt »).
+- Jamais de montant en euros inventé. Les chiffres inventés sont marqués « (exemple) ».
+- `consigne` de chaque agent qui écrit : métier, cible, ton, règles, format. Ajoute « N'invente aucun fait sur la personne ou l'entreprise à qui tu écris. » Les messages aux clients du client prennent le ton que lui a avec ses clients (souvent le vous). Pour la prospection, ajoute les règles (CNIL pour l'email B2B : se présenter, permettre de se désinscrire).
+- `<title>` court (2 à 4 mots), et `pied` qui dit que les chiffres et les statuts sont des exemples.
+
+### 3. Vérifie et publie
+
+Ouvre la page une fois (navigateur ou capture d'écran) : chaque bouton doit produire un résultat visible. Puis publie avec l'outil **Artifact** et `capabilities: {"sample": {}}`.
+
+**Autres formats, seulement si c'est vraiment ce qu'il veut voir** : un site ou une landing page → maquettes (`action: "quickstart"`, `intent: "design"`) ; un tableau de bord de chiffres → type Data (`intent: "other"`) ; une vidéo d'exemple si un outil vidéo est branché à Claude Code. Pour un agent qui répond au téléphone, remplis aussi `templates/agent-vocal/agent.md`.
 
 ## Étape 6 · Préparer le deuxième appel → `demos/<id>/appel-2.md`, puis l'artefact « Préparation »
 
@@ -173,7 +196,7 @@ Pour la page (`templates/artefact/`) :
 - **Le déroulé**, dans cet ordre. C'est l'utilisateur qui partage son écran :
   1. Recentrer : « Je te propose qu'on se concentre sur … Le reste, ce sera pour plus tard. »
   2. L'audit (la présentation).
-  3. La démo : son agent, étape par étape, en disant que c'est l'interface et pas le produit fini, avec un cas de son métier tapé en direct.
+  3. La démo : « Voilà à quoi va ressembler ton outil. » Clique sur « Lancer mes agents », puis ouvre chaque agent et clique sur son bouton : le client voit le résultat apparaître. Montre les outils connectés et les réglages. Dis que c'est l'interface, pas le produit fini.
   4. « J'ai beaucoup parlé. Tu as des questions ? » En général, la question, c'est le prix.
   5. Le prix, un seul, avec ce qu'il comprend (l'agent et 3 mois de coaching), le paiement en deux fois et le délai.
   6. La suite : les autres agents de sa liste.

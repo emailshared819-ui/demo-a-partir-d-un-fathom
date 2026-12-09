@@ -5,10 +5,10 @@ Tu as fait le premier appel avec un prospect (le **diagnostic** de la méthode D
 | Artefact | Pour qui | Ce qu'il y a dedans |
 |---|---|---|
 | **Préparation de l'appel 2** | Toi | Son vrai problème, comment il trouve ses clients, les agents possibles, l'agent prioritaire, l'offre, le message pour caler l'appel, le déroulé, les objections, la proposition à envoyer après |
-| **L'audit** (une présentation) | Le client, en partage d'écran | Où il en est, pourquoi ça ne marche pas, ce qui marche chez les autres, son agent, ce que ça peut lui rapporter |
-| **La démo** de l'agent prioritaire | Le client, en partage d'écran ou par lien | Son futur agent, avec Claude qui répond **en direct** : le client tape un cas de son métier et voit le résultat |
+| **L'audit**, sous forme de présentation | Le client, en partage d'écran, au début de l'appel 2 | Où il en est, pourquoi ça bloque, ce qui marche chez les autres, son agent, ce que ça peut lui rapporter |
+| **La démo** de l'agent prioritaire | Le client, en partage d'écran ou par lien | Son futur outil : une petite application avec ses agents (ex. trouver des leads, préparer les emails, relancer), ses outils connectés (Gmail, LinkedIn…) et un gros bouton par agent qui fait apparaître le résultat |
 
-Selon l'agent, la démo peut aussi être un tableau de bord de chiffres (artefact Data), des maquettes d'écrans ou de site (artefact Design), ou une fenêtre de discussion pour un chatbot.
+Au deuxième appel, tu montres au client **la présentation (l'audit), puis la démo**. La page de préparation est pour toi seulement.
 
 ## Utilisation en 1 message
 
@@ -38,8 +38,8 @@ Si tu as déjà le repo sur ton ordinateur, ouvre son dossier dans Claude Code e
 **Quelle clé API faut-il rentrer ?**
 Aucune. Ton abonnement Claude suffit : c'est lui qui lit l'appel, écrit le diagnostic et l'audit, et construit la démo. Même la démo où Claude répond en direct utilise ton compte Claude, pas une clé.
 
-**Comment Claude répond « en direct » dans la démo ?**
-La démo est publiée en artefact avec la capacité de demander à Claude. Quand quelqu'un clique sur le bouton, c'est son propre compte Claude qui répond. Pendant l'appel, c'est toi qui partages ton écran, donc c'est ton compte. La première fois, Claude te demande d'autoriser la page : fais un essai avant l'appel.
+**La démo fonctionne pour de vrai ?**
+Non, et ce n'est pas le but : elle montre à quoi ressemblera son outil. Chaque bouton fait apparaître un résultat déjà préparé pour lui. En bonus, la démo est publiée avec la capacité de demander à Claude : « Réécrire avec l'IA » et les générateurs font écrire Claude en direct, avec le compte Claude de la personne qui regarde. Pendant l'appel, c'est toi qui partages ton écran, donc c'est ton compte. La première fois, Claude te demande d'autoriser la page : fais un essai avant l'appel.
 
 **L'appel est trop court ou vide ?**
 Claude Code s'arrête après le diagnostic, sans inventer de client ni publier d'artefact, et te dit quoi faire.
@@ -65,7 +65,7 @@ Seulement après la signature, quand l'agent livré doit tourner tout seul, hors
 | `docs/methode-dddc.md` | La méthode DDDC : les 3 appels et le coaching |
 | `docs/cles-et-outils.md` | Quels artefacts, quels comptes et quelles clés pour quoi |
 | `docs/hebergement.md` | Où faire tourner l'agent une fois livré |
-| `templates/artefact/` | La page de démo, avec Claude en direct |
+| `templates/artefact/` | La démo : le futur outil du client, avec ses agents et un bouton par agent |
 | `templates/preparation/` | La page de préparation de l'appel 2 |
 | `templates/audit/` | La présentation de l'audit (artefact Slides) |
 | `templates/agent-vocal/` | Le texte d'un agent vocal, à coller sur la plateforme |
