@@ -38,7 +38,9 @@ Les fichiers de travail restent aussi dans `demos/<id>/`, sur l'ordinateur.
 node scripts/fetch-fathom.mjs "<lien-fathom>"
 ```
 
-Sans dossier, le script écrit dans `demos/<titre-de-l-appel>/fathom.md` et affiche le chemin. Une fois l'appel lu (étape 2), renomme ce dossier en `demos/<metier-prenom>/` (minuscules, sans accents, ex. `plombier-marc`). C'est `<id>` dans la suite.
+Sans dossier, le script écrit dans `demos/<titre-de-l-appel>/fathom.md` et affiche le chemin. Une fois l'appel lu (étape 2), renomme ce dossier en `demos/<metier-prenom>/` (minuscules, sans accents, ex. `plombier-marc` ; `inconnu-prenom` si le métier n'est pas dit). C'est `<id>` dans la suite.
+
+Pour remplir un template : copie-le dans `demos/<id>/`, lis la copie, puis modifie-la.
 
 Le script ouvre la page dans un vrai navigateur sans écran, attend le résumé, clique sur « Transcript », coupe le panneau latéral de Fathom et écrit la durée de l'appel. S'il affiche un **avertissement** (appel très court, transcription très courte), regarde l'étape 2.
 
@@ -53,13 +55,15 @@ Si le script échoue :
 
 Lis **toute** la transcription, pas seulement le résumé Fathom. Recoupe le résumé avec la transcription : il contient parfois des erreurs (dates, chiffres). Les noms des intervenants et certains mots sont souvent mal transcrits : corrige d'après le contexte, et marque `à confirmer` ce dont tu n'es pas sûr.
 
-**D'abord, vérifie qu'il y a assez de matière.** Si l'appel est vide, coupé, ou ne dit pas ce que le client vend : **arrête-toi là**. N'invente pas de client, ne publie aucun artefact. Écris `diagnostic.md` avec ce que tu sais et les questions à poser, puis envoie le message « appel sans matière » de l'étape 7. Cette règle passe avant « sans demander de confirmation ».
+**D'abord, vérifie qu'il y a assez de matière.** Si l'appel est vide, coupé, ou ne dit pas ce que le client vend : **arrête-toi là**. N'invente pas de client, ne publie aucun artefact, n'écris pas `agents.json`. Écris `diagnostic.md` avec ce que tu sais et les questions à poser, puis envoie le message « appel sans matière » de l'étape 7.
+
+Si l'appel n'est pas un vrai diagnostic (admission, découverte menée par un associé…) mais contient assez de matière, fais tout le workflow et adapte le recentrage et le message de l'étape 6. Cette règle passe avant « sans demander de confirmation ».
 
 Puis écris :
 
 1. **Le contexte de l'appel** :
    - Le type d'appel : diagnostic, appel d'admission ou de découverte, deuxième appel… Si ce n'est pas un vrai diagnostic, dis-le en haut et liste ce qui manque.
-   - Qui a mené l'appel, qui était là, et la date du deuxième appel s'il est déjà calé.
+   - Qui a mené l'appel, qui était là, et la date du deuxième appel s'il est déjà calé, avec ce qui a été annoncé pour cet appel (une démo, un audit à plusieurs…).
    - **Tu ou vous** : comment le client et l'interlocuteur se parlaient. Tout ce que le client verra reprend ce choix.
    - **Ce qui lui a été promis** pendant l'appel (une démo précise, un document, un délai).
    - Les liens qu'il a donnés ou promis d'envoyer.
@@ -120,7 +124,7 @@ Au deuxième appel, avant la démo, on montre au client **pourquoi ça ne marche
 - **Ce que ça lui coûte de ne rien changer**, avec ses chiffres à lui. Sinon, ce qu'on calculera ensemble.
 - **Les affirmations à vérifier** : si le client cite une loi, un chiffre de marché ou un prix de concurrent, vérifie-le sur le web et corrige avec la source.
 
-Recherches web : cherche librement les concurrents, la niche, les mots-clés, et les pages publiques du client (son site, son profil). N'envoie jamais à un moteur de recherche des informations privées tirées de l'appel (chiffres internes, problèmes, noms de ses clients).
+Recherches web : cherche librement les concurrents, la niche et les mots-clés. Pour le client lui-même, va seulement sur les liens qu'il a donnés, ou cherche le nom de son entreprise s'il l'a dit pendant l'appel. Ne tape pas son nom de personne dans un moteur de recherche, et n'y envoie jamais d'informations privées tirées de l'appel (chiffres internes, problèmes, noms de ses clients). S'il manque un lien, ajoute-le à « ce qu'il faut encore lui demander ».
 
 Puis crée la présentation à partir de `templates/audit/` (lis son README) : outil **Artifact**, `action: "quickstart"` avec `intent: "slides"`, et les instructions du type Slides. Si le type Slides n'est pas proposé, fais une page artefact avec une section par diapositive. 6 à 8 diapositives, peu de texte, ses mots à lui, **tu ou vous comme dans l'appel** :
 
@@ -145,7 +149,7 @@ Choisis le format selon l'agent :
 |---|---|
 | Rédige ou produit quelque chose : posts, emails de prospection, messages LinkedIn, relances, comptes rendus, devis | **Page avec Claude en direct** : `templates/artefact/index.html`, `DEMO.essai.mode: "essai"`. Le client colle un cas, Claude répond devant lui. |
 | Est un chatbot (site, WhatsApp) ou répond au téléphone | La même page en mode `"conversation"`, avec le premier message de l'agent dans `DEMO.essai.accueil`. Pour le téléphone, remplis aussi `templates/agent-vocal/agent.md`, prêt à coller sur ElevenLabs, Vapi ou Retell. |
-| Prospecte (email, LinkedIn, DM) | La page en mode `"essai"`, plus une **liste de 10 à 20 vrais prospects** de sa cible dans `DEMO.prospects`, trouvés sur le web (entreprises et informations publiques seulement) : le client clique sur un prospect et Claude écrit le message en direct. Sans accès au web, des prospects d'exemple marqués comme tels. |
+| Prospecte (email, LinkedIn, DM) | La page en mode `"essai"`, plus une **liste de 10 à 20 vrais prospects** de sa cible dans `DEMO.prospects`, trouvés sur le web (entreprises et informations publiques seulement, avec la source de chaque prospect, marquées « à revérifier ») : le client clique sur un prospect et Claude écrit le message en direct. Si sa zone n'est pas précise, choisis une ville et dis-le. Sans accès au web, des prospects d'exemple marqués comme tels. Vérifie les règles de prospection (CNIL pour l'email B2B, limites des plateformes) et mets-les dans la consigne : se présenter, lien ou phrase de désinscription. |
 | Sert surtout à suivre des chiffres (leads, rendez-vous, ventes) | Un tableau de bord : `action: "quickstart"`, `intent: "other"`, type **Data** s'il est proposé. Données d'exemple marquées comme telles. |
 | Est une interface ou un site (landing page, refonte, écrans d'un outil) | Des maquettes : `action: "quickstart"`, `intent: "design"` (type **Design**). |
 | Crée des vidéos | La page en mode `"essai"` (idées, accroches, scripts en direct) et, si un outil vidéo est branché à Claude Code (skill de montage, connecteur vidéo), une courte vidéo d'exemple. Sinon, ne promets pas de vidéo. |
@@ -157,7 +161,7 @@ Pour la page (`templates/artefact/`) :
 
 1. Personnalise le bloc `DEMO` : son nom, ses mots, les étapes de sa semaine, ses couleurs dans `:root`, un `<title>` court (2 à 4 mots). **Tu ou vous comme dans l'appel.**
 2. `DEMO.roi` : seulement des chiffres de l'appel, ou des repères sans montant (« 0 envoi sans ta validation »). **Jamais de montant en euros inventé.** Mets `null` si tu n'as rien de solide.
-3. `DEMO.essai.consigne` : les instructions de l'agent, à partir de ce qu'il a dit (métier, cible, ton, règles, format). Ajoute : « N'invente aucun fait sur la personne ou l'entreprise à qui tu écris. »
+3. `DEMO.essai.consigne` : les instructions de l'agent, à partir de ce qu'il a dit (métier, cible, ton, règles, format). Ajoute : « N'invente aucun fait sur la personne ou l'entreprise à qui tu écris. » Les messages que l'agent écrit aux clients du client prennent le ton que **lui** a avec ses clients (souvent le vous), pas celui de l'appel.
 4. `DEMO.essai.exemples` : 2 ou 3 cas tirés de son métier, avec leur résultat écrit par toi. Ils servent de boutons de départ, et de secours si Claude n'est pas disponible.
 5. Publie avec l'outil **Artifact** et `capabilities: {"sample": {}}`. C'est ce qui permet à Claude de répondre en direct.
 
@@ -165,7 +169,7 @@ Pour la page (`templates/artefact/`) :
 
 Écris dans `appel-2.md` :
 
-- **Le message pour caler l'appel** (WhatsApp ou email, 4 ou 5 lignes, naturel, tu ou vous comme dans l'appel). Si l'appel 2 est déjà calé, un message de confirmation à la place. Signe avec le prénom de l'utilisateur si tu le connais, sinon `[ton prénom]`.
+- **Le message pour caler l'appel** (WhatsApp ou email, 4 ou 5 lignes, naturel, tu ou vous comme dans l'appel). Si l'appel 2 est déjà calé, un message de confirmation à la place, qui annonce ce qu'on va montrer (surtout si l'appel avait été présenté autrement). Écris-le pour la personne qui a mené l'appel 1 et signe avec son prénom ; si tu ne le sais pas, `[ton prénom]`.
 - **Le déroulé**, dans cet ordre. C'est l'utilisateur qui partage son écran :
   1. Recentrer : « Je te propose qu'on se concentre sur … Le reste, ce sera pour plus tard. »
   2. L'audit (la présentation).
@@ -194,14 +198,18 @@ Puis publie la **page de préparation** : copie `templates/preparation/index.htm
 3. Ce que l'utilisateur doit faire avant l'appel (ex. regarder son profil, vérifier un concurrent marqué « à vérifier »).
 4. Le rappel : « Les artefacts sont privés. Pour envoyer un lien au client, ouvre l'artefact et partage-le depuis le menu Partager. Fais un essai de la démo avant l'appel : Claude te demandera de l'autoriser. »
 
-**Appel sans matière** : pas de lien. Dis en 3 lignes ce que contient l'appel (durée, ce qu'on entend), pourquoi tu t'es arrêté, et quoi faire : chercher un autre enregistrement, ou refaire le diagnostic avec Fathom allumé (les questions sont dans `diagnostic.md`).
+**Appel sans matière** : pas de lien. Utilise ce modèle :
+
+> Pas de lien cette fois : je me suis arrêté au diagnostic.
+> L'appel avec <prénom> dure <durée>. On y entend <ce qu'on entend>. Il ne dit pas <ce qui manque>, donc je n'ai rien inventé et je n'ai publié aucun artefact.
+> À faire : regarde dans Fathom s'il y a un autre enregistrement de cet appel. Sinon, refais le diagnostic avec Fathom allumé : les questions sont dans `demos/<id>/diagnostic.md`.
 
 ---
 
 ## Règles
 
 - **N'invente jamais** un chiffre, un outil, un fait ou un besoin que le client n'a pas évoqué. Une idée ajoutée est toujours marquée `[IDÉE AJOUTÉE]`. Un chiffre d'exemple n'est permis que dans la démo, toujours marqué « (exemple) », et jamais en euros.
-- Les chiffres publics (moyennes du marché, prix des concurrents) sont permis **avec leur source**, et jamais présentés comme une promesse.
+- Les chiffres publics (moyennes du marché, prix des concurrents) sont permis **avec leur source**, et jamais présentés comme une promesse. Si le client demande « combien ça va me rapporter » ou un taux de conversion : donne les moyennes publiques sourcées, en disant bien ce qu'elles mesurent (des réponses, pas des ventes), puis le calcul à faire avec ses chiffres.
 - **Aucune clé API pour la démo.** Les artefacts utilisent le compte Claude de l'utilisateur. Si une clé te semble vraiment nécessaire, **arrête-toi et demande** : quelle clé, pourquoi, où la créer, combien elle peut coûter. `docs/cles-et-outils.md` dit quelle clé sert à quoi.
 - L'utilisateur met lui-même ses clés dans `.env` (ignoré par git ; modèle dans `.env.example`). Ne lui demande jamais de coller une clé dans la conversation, et n'écris jamais de clé dans le code.
 - Les artefacts sont **privés** par défaut. Tu ne peux pas les partager : c'est l'utilisateur qui le fait depuis le menu Partager.
