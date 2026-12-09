@@ -1,0 +1,112 @@
+<!--
+  PRÉPARATION DE L'APPEL 2 : une page artefact pour l'utilisateur (pas pour le client).
+  Claude Code remplit le bloc PREP à partir de diagnostic.md, propositions.md et appel-2.md,
+  puis publie la page avec l'outil Artifact (aucune capacité particulière).
+-->
+<title>Préparation appel Marc</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#F5F6F8;--card:#fff;--fg:#16181D;--muted:#5F6673;--line:#DFE3EA;--accent:#2F5BEA;--accent-soft:#E8EDFF;--warn:#A15C00;--warn-soft:#FFF4E5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1115;--card:#181B21;--fg:#E9ECF1;--muted:#9AA2AF;--line:#2A2F38;--accent:#8EA6FF;--accent-soft:#1E2640;--warn:#E0A75E;--warn-soft:#2B2116;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1115;--card:#181B21;--fg:#E9ECF1;--muted:#9AA2AF;--line:#2A2F38;--accent:#8EA6FF;--accent-soft:#1E2640;--warn:#E0A75E;--warn-soft:#2B2116;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left)) 64px}
+h1{font-size:1.6rem;margin:0;line-height:1.2}
+h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--muted);margin:6px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:16px}
+.liens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:18px}
+.liens a{display:block;background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:12px 14px;text-decoration:none;font-weight:600}
+.liens a span{display:block;font-weight:400;font-size:.82rem;color:var(--fg)}
+.probleme{font-size:1.05rem}
+ul,ol{margin:0;padding-left:1.2em}
+li{margin:4px 0}
+.agent{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.agent:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.agent b{display:block}
+.tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;font-weight:600}
+.agent p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.prio{background:var(--warn-soft);border-color:transparent}
+.msg{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+dl{margin:0}
+dt{font-weight:600;margin-top:10px}
+dt:first-child{margin-top:0}
+dd{margin:2px 0 0;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <h1 id="titre"></h1>
+  <p class="sub" id="soustitre"></p>
+  <div class="liens" id="liens"></div>
+
+  <div class="card"><h2>Son vrai problème</h2><p class="probleme" id="probleme"></p></div>
+  <div class="card"><h2>Le client</h2><ul id="client"></ul></div>
+  <div class="card"><h2>Comment il trouve ses clients aujourd'hui</h2><ul id="canaux"></ul></div>
+  <div class="card prio"><h2>L'agent prioritaire</h2><p id="prioritaire"></p></div>
+  <div class="card"><h2>Les agents possibles</h2><div id="agents"></div></div>
+  <div class="card"><h2>L'offre</h2><p id="offre"></p></div>
+  <div class="card"><h2>Le message pour caler l'appel</h2><div class="msg" id="message"></div></div>
+  <div class="card"><h2>Le déroulé de l'appel</h2><ol id="deroule"></ol></div>
+  <div class="card"><h2>Les objections et les réponses</h2><dl id="objections"></dl></div>
+  <div class="card"><h2>Ce qu'il faut encore lui demander</h2><ul id="questions"></ul></div>
+  <div class="card"><h2>La proposition à envoyer après l'appel</h2><div class="msg" id="proposition"></div></div>
+</div>
+
+<script>
+// ===== À REMPLIR PAR CLAUDE CODE (exemple fictif ci-dessous) =====
+const PREP = {
+  titre: "Préparation de l'appel 2 · Marc",
+  soustitre: "Plombier-chauffagiste, 2 salariés. Page pour toi, pas pour le client.",
+  liens: [
+    { nom: "Audit à montrer", detail: "La présentation", url: "https://claude.ai/artifact/..." },
+    { nom: "Démo de l'agent", detail: "Claude répond en direct", url: "https://claude.ai/artifact/..." }
+  ],
+  probleme: "Il pense manquer de demandes. En vrai, il en a assez, mais il ne relance jamais ses devis.",
+  client: ["Vend : dépannage et rénovation (salle de bain, chauffage)", "Panier moyen : À demander", "IA aujourd'hui : ChatGPT pour ses emails"],
+  canaux: ["Fiche Google : la plupart des demandes, il ne sait pas combien", "Bouche-à-oreille", "Aucune relance des devis envoyés"],
+  prioritaire: "L'agent de relance des devis : il ramène des clients tout de suite, sans chercher de nouveaux contacts, et il se montre en 2 minutes.",
+  agents: [
+    { nom: "Relance des devis", type: "Ramène des clients", texte: "Relance chaque devis sans réponse par email, SMS et script d'appel.", phrase: "« Je ne relance jamais, je n'ai pas le temps »" },
+    { nom: "Réponse au téléphone", type: "Ramène des clients", texte: "Répond quand il est sur un chantier et prend le rendez-vous.", phrase: "[IDÉE AJOUTÉE]" }
+  ],
+  offre: "Un seul prix, sans abonnement : l'agent de relance livré en une semaine, et 3 mois de coaching. Prix : à fixer. 50 % à la commande, 50 % à la livraison.",
+  message: "Salut Marc, j'ai regardé tes devis et ce que font les autres plombiers du coin. J'ai une idée précise pour te faire signer plus de devis sans chercher de nouveaux clients. Je te montre en 30 minutes cette semaine ?",
+  deroule: ["Recentrer : on se concentre sur les devis, le reste plus tard", "L'audit (la présentation)", "La démo : un de ses devis, tapé en direct", "« J'ai beaucoup parlé. Tu as des questions ? »", "Le prix, le paiement en deux fois, le délai", "La suite : l'agent qui répond au téléphone"],
+  objections: [
+    { q: "Il y a un abonnement ?", r: "Non, c'est un seul prix. Tout est à son nom, ensuite il ne paie que ses outils." },
+    { q: "Je saurai m'en servir ?", r: "Oui, les 3 mois de coaching sont compris." },
+    { q: "Et si ça ne marche pas ?", r: "C'est pour ça qu'il voit la démo avant de payer." }
+  ],
+  questions: ["Combien de devis envoie-t-il par mois ?", "Quel est son panier moyen ?"],
+  proposition: "Ce qui est compris : …\nCe qui ne l'est pas : …\nPrix : à fixer, 50 % à la commande, 50 % à la livraison\nDélai : une semaine\nAccès nécessaires : …"
+};
+// ================================================================
+
+const $ = (id) => document.getElementById(id);
+const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text == null ? "" : String(text); return e; };
+const liste = (id, items) => { for (const i of items) $(id).append(make("li", i)); };
+
+$("titre").textContent = PREP.titre;
+$("soustitre").textContent = PREP.soustitre;
+for (const l of PREP.liens) {
+  if (!/^https:\/\//.test(l.url)) continue;
+  const a = make("a", l.nom); a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+  a.append(make("span", l.detail)); $("liens").append(a);
+}
+$("probleme").textContent = PREP.probleme;
+liste("client", PREP.client);
+liste("canaux", PREP.canaux);
+$("prioritaire").textContent = PREP.prioritaire;
+for (const a of PREP.agents) {
+  const d = document.createElement("div"); d.className = "agent";
+  const b = make("b", a.nom); b.append(make("span", a.type)); b.lastChild.className = "tag";
+  d.append(b, make("p", a.texte), make("p", a.phrase)); $("agents").append(d);
+}
+$("offre").textContent = PREP.offre;
+$("message").textContent = PREP.message;
+liste("deroule", PREP.deroule);
+for (const o of PREP.objections) $("objections").append(make("dt", o.q), make("dd", o.r));
+liste("questions", PREP.questions);
+$("proposition").textContent = PREP.proposition;
+</script>
