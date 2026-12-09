@@ -1,0 +1,112 @@
+<!--
+  DÉMO : une tâche, faite devant le client.
+  - Ouverte comme fichier ou publiée en artefact Claude : mode « exemple »
+    (résultats pré-générés dans DEMO.exemples).
+  - Servie par le template dashboard-vercel : appelle /api/run (vraie IA).
+  À personnaliser : tout le bloc DEMO ci-dessous + les couleurs dans :root.
+-->
+<title>Démo · Assistant de Marc</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#F5F6F8;--card:#fff;--fg:#16181D;--muted:#5F6673;--line:#DFE3EA;--accent:#2F5BEA;--accent-soft:#E8EDFF;--ok:#1F8A4C}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1115;--card:#181B21;--fg:#E9ECF1;--muted:#9AA2AF;--line:#2A2F38;--accent:#8EA6FF;--accent-soft:#1E2640;--ok:#5BC98B;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left))}
+h1{font-size:1.7rem;margin:0}
+.sub{color:var(--muted);margin:6px 0 20px}
+.roi{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.roi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.roi b{display:block;font-size:1.3rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.roi span{font-size:.8rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+label{font-weight:600;font-size:.9rem}
+textarea{width:100%;min-height:200px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:4px 10px;font:inherit;font-size:.82rem;cursor:pointer}
+.go{margin-top:12px;width:100%;padding:12px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+#out{white-space:pre-wrap;margin-top:8px;min-height:200px}
+.badge{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px}
+.ok{color:var(--ok);font-size:.85rem;margin-top:8px}
+</style>
+
+<div class="wrap">
+  <h1 id="titre"></h1>
+  <p class="sub" id="soustitre"></p>
+  <div class="roi" id="roi"></div>
+  <div class="grid">
+    <div class="card">
+      <label for="in" id="label-entree"></label>
+      <div class="chips" id="chips"></div>
+      <textarea id="in"></textarea>
+      <button class="go" id="go"></button>
+    </div>
+    <div class="card">
+      <label>Résultat <span class="badge" id="mode">exemple</span></label>
+      <div id="out"></div>
+      <div class="ok" id="temps"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== À PERSONNALISER PAR CLAUDE CODE POUR CHAQUE CLIENT =====
+const DEMO = {
+  titre: "Relances de devis de Marc",
+  soustitre: "Tu colles un devis resté sans réponse, l'assistant écrit les relances dans ton ton, prêtes à partir.",
+  entree: "Devis à relancer",
+  bouton: "Écrire les relances",
+  roi: [
+    { valeur: "2", libelle: "devis signés en plus par mois (exemple)" },
+    { valeur: "4 800 €", libelle: "de chiffre d'affaires en plus (exemple)" },
+    { valeur: "0 min", libelle: "passée à relancer" }
+  ],
+  // Cas d'exemple : cliquables, et résultat pré-généré affiché en mode exemple
+  exemples: [
+    { nom: "Salle de bain", entree: "Rénovation de salle de bain, Mme Durand, devis de 6 200 € envoyé il y a 8 jours, pas de réponse",
+      sortie: "RELANCE 1 (J+8, email)\nBonjour Madame Durand, je reviens vers vous pour votre projet de salle de bain. Avez-vous eu le temps de regarder le devis ? Je peux passer 10 minutes au téléphone pour répondre à vos questions.\n\nRELANCE 2 (J+15, SMS)\nBonjour Mme Durand, c'est Marc pour la salle de bain. Je peux encore caler le chantier en mars si vous me confirmez d'ici vendredi.\n\nRELANCE 3 (J+30, appel)\n…" },
+    { nom: "Chaudière", entree: "Remplacement de chaudière, M. Petit, devis de 4 100 € envoyé il y a 3 semaines, il hésitait sur le délai",
+      sortie: "RELANCE 1 (email)\nBonjour Monsieur Petit, vous m'aviez parlé du délai : j'ai une disponibilité la semaine du 12…\n…" }
+  ],
+  tempsManuel: "20 min par devis à la main"
+};
+// ===============================================================
+
+const $ = (id) => document.getElementById(id);
+$("titre").textContent = DEMO.titre;
+$("soustitre").textContent = DEMO.soustitre;
+$("label-entree").textContent = DEMO.entree;
+$("go").textContent = DEMO.bouton;
+$("roi").innerHTML = DEMO.roi.map(r => `<div><b>${r.valeur}</b><span>${r.libelle}</span></div>`).join("");
+DEMO.exemples.forEach((ex, i) => {
+  const b = document.createElement("button");
+  b.textContent = ex.nom;
+  b.onclick = () => { $("in").value = ex.entree; $("in").dataset.ex = i; };
+  $("chips").appendChild(b);
+});
+$("in").value = DEMO.exemples[0].entree; $("in").dataset.ex = 0;
+$("in").oninput = () => { delete $("in").dataset.ex; };
+
+$("go").onclick = async () => {
+  const entree = $("in").value.trim();
+  if (!entree) return;
+  $("go").disabled = true; $("out").textContent = "…"; $("temps").textContent = "";
+  const t0 = performance.now();
+  try {
+    const r = await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entree }) });
+    if (!r.ok) throw new Error();
+    const { sortie } = await r.json();
+    $("out").textContent = sortie; $("mode").textContent = "IA en direct";
+  } catch {
+    // Pas d'API (fichier local, artefact) : résultat pré-généré
+    const ex = DEMO.exemples[$("in").dataset.ex ?? 0] || DEMO.exemples[0];
+    $("out").textContent = ex.sortie; $("mode").textContent = "exemple";
+  }
+  const s = ((performance.now() - t0) / 1000).toFixed(1);
+  $("temps").textContent = `Fait en ${s} s · au lieu de ${DEMO.tempsManuel}`;
+  $("go").disabled = false;
+};
+</script>
