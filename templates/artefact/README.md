@@ -1,12 +1,19 @@
-# Template · Artefact Claude
+# Template · Page de démo avec Claude en direct
 
-Une page HTML en un seul fichier, **sans clé API ni serveur**. C'est le format par défaut des démos : Claude Code y met les écrans de l'agent et des résultats d'exemple qu'il a écrits lui-même.
+La page de démo de l'agent prioritaire, publiée en **artefact Claude**. Le client voit sa future semaine avec l'agent, puis tape un cas de son métier : **Claude répond en direct**, avec le compte Claude de la personne qui regarde, sans clé API.
 
 ## Personnaliser
-Claude Code modifie le bloc `DEMO` en haut du script (titre, ROI, cas d'exemple **avec leurs résultats pré-générés**) et les couleurs dans `:root`.
+Claude Code modifie le bloc `DEMO` en haut du script :
+- `titre`, `soustitre`, `roi` (chiffres d'exemple marqués « (exemple) »), `etapes` (sa semaine avec l'agent) ;
+- `essai.mode` : `"essai"` (un cas → un résultat) ou `"conversation"` (une fenêtre de chat, pour un chatbot ou un agent vocal montré à l'écrit) ;
+- `essai.consigne` : les instructions de l'agent, écrites à partir de l'appel (métier, cible, ton, règles, format) ;
+- `essai.exemples` : 2 ou 3 cas avec leur résultat déjà écrit, qui servent de point de départ et de secours ;
+- `semaine` : ce que l'agent a fait « cette semaine » (exemples), ou `null` ;
+- les couleurs dans `:root` et le `<title>` (2 à 4 mots).
+
+## Publier
+Avec l'outil **Artifact**, en déclarant `capabilities: {"sample": {}}`. Sans cette capacité, la page n'affiche que les exemples.
 
 ## Montrer
-- **En appel** : double-clique sur `index.html`, il s'ouvre dans ton navigateur, et montre-le en partage d'écran. Ça marche avec Claude Code comme avec Codex.
-- **Pour envoyer un lien** : dans l'app Claude, demande « publie cette page en artefact », puis partage le lien depuis le menu Share. Ou mets-la sur Vercel avec `npx vercel` (compte gratuit, pas de clé).
-
-Si le client doit taper ses propres cas et voir l'IA répondre en direct, utilise `../dashboard-vercel/`. C'est la même page, mais elle demande une clé Anthropic : voir `docs/cles-et-outils.md`.
+- **En appel** : ouvre l'artefact et partage ton écran. Fais un essai avant : la première fois, Claude te demande d'autoriser la page.
+- **Par lien** : partage l'artefact depuis le menu Partager.

@@ -1,112 +1,253 @@
 <!--
-  DÉMO : une tâche, faite devant le client.
-  - Ouverte comme fichier ou publiée en artefact Claude : mode « exemple »
-    (résultats pré-générés dans DEMO.exemples).
-  - Servie par le template dashboard-vercel : appelle /api/run (vraie IA).
+  DÉMO D'AGENT : une page artefact Claude, à publier avec capabilities: {sample: {}}.
+  - Publiée en artefact : le bouton fait répondre Claude EN DIRECT (avec le compte Claude
+    de la personne qui regarde la page, sans clé API). Au premier essai, Claude demande
+    d'autoriser la page : c'est normal.
+  - Ouverte comme simple fichier : la page montre les résultats d'exemple de DEMO.essai.exemples.
   À personnaliser : tout le bloc DEMO ci-dessous + les couleurs dans :root.
 -->
-<title>Démo · Assistant de Marc</title>
+<title>Démo relances Marc</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--bg:#F5F6F8;--card:#fff;--fg:#16181D;--muted:#5F6673;--line:#DFE3EA;--accent:#2F5BEA;--accent-soft:#E8EDFF;--ok:#1F8A4C}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1115;--card:#181B21;--fg:#E9ECF1;--muted:#9AA2AF;--line:#2A2F38;--accent:#8EA6FF;--accent-soft:#1E2640;--ok:#5BC98B;color-scheme:dark}}
+:root{--bg:#F5F6F8;--card:#fff;--fg:#16181D;--muted:#5F6673;--line:#DFE3EA;--accent:#2F5BEA;--accent-soft:#E8EDFF;--ok:#1F8A4C;--warn:#A15C00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1115;--card:#181B21;--fg:#E9ECF1;--muted:#9AA2AF;--line:#2A2F38;--accent:#8EA6FF;--accent-soft:#1E2640;--ok:#5BC98B;--warn:#E0A75E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1115;--card:#181B21;--fg:#E9ECF1;--muted:#9AA2AF;--line:#2A2F38;--accent:#8EA6FF;--accent-soft:#1E2640;--ok:#5BC98B;--warn:#E0A75E;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left))}
-h1{font-size:1.7rem;margin:0}
-.sub{color:var(--muted);margin:6px 0 20px}
-.roi{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.wrap{max-width:960px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left)) 64px}
+h1{font-size:1.7rem;margin:0;line-height:1.2}
+h2{font-size:1.05rem;margin:28px 0 10px}
+.sub{color:var(--muted);margin:6px 0 20px;max-width:65ch}
+.roi{display:flex;flex-wrap:wrap;gap:10px}
 .roi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .roi b{display:block;font-size:1.3rem;color:var(--accent);font-variant-numeric:tabular-nums}
 .roi span{font-size:.8rem;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.8rem;margin-bottom:6px}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:.85rem}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:720px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
 label{font-weight:600;font-size:.9rem}
-textarea{width:100%;min-height:200px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;resize:vertical}
+textarea{width:100%;min-height:180px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:4px 10px;font:inherit;font-size:.82rem;cursor:pointer}
-.go{margin-top:12px;width:100%;padding:12px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.row{display:flex;gap:8px;margin-top:12px}
+.go{flex:1;padding:12px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .go:disabled{opacity:.6;cursor:wait}
-#out{white-space:pre-wrap;margin-top:8px;min-height:200px}
-.badge{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px}
-.ok{color:var(--ok);font-size:.85rem;margin-top:8px}
+.stop{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+#out{white-space:pre-wrap;margin-top:8px;min-height:180px}
+#out.chat{max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.bulle{padding:8px 12px;border-radius:12px;max-width:85%;white-space:pre-wrap}
+.bulle.agent{background:var(--accent-soft);align-self:flex-start}
+.bulle.client{background:var(--bg);border:1px solid var(--line);align-self:flex-end}
+.badge{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;font-weight:600}
+.note{color:var(--muted);font-size:.85rem;margin-top:8px}
+.note.warn{color:var(--warn)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.foot{margin-top:28px;color:var(--muted);font-size:.8rem}
 </style>
 
 <div class="wrap">
   <h1 id="titre"></h1>
   <p class="sub" id="soustitre"></p>
   <div class="roi" id="roi"></div>
+
+  <h2>Comment ça marche</h2>
+  <ol class="steps" id="etapes"></ol>
+
+  <h2 id="essai-titre">Essayer</h2>
   <div class="grid">
     <div class="card">
       <label for="in" id="label-entree"></label>
       <div class="chips" id="chips"></div>
       <textarea id="in"></textarea>
-      <button class="go" id="go"></button>
+      <div class="row">
+        <button class="go" id="go"></button>
+        <button class="stop" id="stop" hidden>Stop</button>
+      </div>
     </div>
-    <div class="card">
+    <div class="card" aria-live="polite">
       <label>Résultat <span class="badge" id="mode">exemple</span></label>
       <div id="out"></div>
-      <div class="ok" id="temps"></div>
+      <div class="note" id="note"></div>
     </div>
   </div>
+
+  <div id="semaine-bloc" hidden>
+    <h2 id="semaine-titre"></h2>
+    <div class="tw"><table id="semaine"></table></div>
+  </div>
+
+  <p class="foot" id="pied"></p>
 </div>
 
 <script>
 // ===== À PERSONNALISER PAR CLAUDE CODE POUR CHAQUE CLIENT =====
 const DEMO = {
   titre: "Relances de devis de Marc",
-  soustitre: "Tu colles un devis resté sans réponse, l'assistant écrit les relances dans ton ton, prêtes à partir.",
-  entree: "Devis à relancer",
-  bouton: "Écrire les relances",
+  soustitre: "Chaque devis resté sans réponse est relancé au bon moment, dans ton ton. Tu valides, ça part.",
   roi: [
     { valeur: "2", libelle: "devis signés en plus par mois (exemple)" },
     { valeur: "4 800 €", libelle: "de chiffre d'affaires en plus (exemple)" },
     { valeur: "0 min", libelle: "passée à relancer" }
   ],
-  // Cas d'exemple : cliquables, et résultat pré-généré affiché en mode exemple
-  exemples: [
-    { nom: "Salle de bain", entree: "Rénovation de salle de bain, Mme Durand, devis de 6 200 € envoyé il y a 8 jours, pas de réponse",
-      sortie: "RELANCE 1 (J+8, email)\nBonjour Madame Durand, je reviens vers vous pour votre projet de salle de bain. Avez-vous eu le temps de regarder le devis ? Je peux passer 10 minutes au téléphone pour répondre à vos questions.\n\nRELANCE 2 (J+15, SMS)\nBonjour Mme Durand, c'est Marc pour la salle de bain. Je peux encore caler le chantier en mars si vous me confirmez d'ici vendredi.\n\nRELANCE 3 (J+30, appel)\n…" },
-    { nom: "Chaudière", entree: "Remplacement de chaudière, M. Petit, devis de 4 100 € envoyé il y a 3 semaines, il hésitait sur le délai",
-      sortie: "RELANCE 1 (email)\nBonjour Monsieur Petit, vous m'aviez parlé du délai : j'ai une disponibilité la semaine du 12…\n…" }
+  // La semaine du client avec son agent, en 3 à 5 étapes
+  etapes: [
+    { titre: "Tu envoies un devis", texte: "Comme d'habitude, depuis ton logiciel." },
+    { titre: "L'agent surveille", texte: "Pas de réponse au bout de 7 jours ? Il prépare les relances." },
+    { titre: "Tu valides", texte: "Un clic pour envoyer, ou tu modifies." },
+    { titre: "Tu vois les résultats", texte: "Qui a répondu, qui a signé, chaque lundi." }
   ],
-  tempsManuel: "20 min par devis à la main"
+  essai: {
+    // "essai" : un cas → un résultat (posts, emails, relances…). "conversation" : une fenêtre de chat (chatbot, agent vocal montré à l'écrit).
+    mode: "essai",
+    // En mode conversation seulement : le premier message de l'agent
+    accueil: "Bonjour, ici l'assistant de Marc. Vous avez une question sur un devis ou un dépannage ?",
+    titre: "Essaie avec un vrai devis",
+    label: "Le devis à relancer",
+    bouton: "Écrire les relances",
+    // Les instructions de l'agent, écrites à partir de l'appel : son métier, son ton, ses règles, le format.
+    consigne: "Tu es l'assistant de Marc, plombier-chauffagiste. À partir du devis ci-dessous, resté sans réponse, écris 3 relances : un email, un SMS et un script d'appel court. Vouvoiement, poli, direct, zéro pression. Rappelle le projet du client et propose une date concrète. Format :\nRELANCE 1 (email)\n…\n\nRELANCE 2 (SMS)\n…\n\nRELANCE 3 (appel)\n…",
+    // Résultats déjà écrits : affichés quand Claude n'est pas disponible (fichier ouvert hors artefact)
+    exemples: [
+      { nom: "Salle de bain", entree: "Rénovation de salle de bain, Mme Durand, devis de 6 200 € envoyé il y a 8 jours, pas de réponse",
+        sortie: "RELANCE 1 (email)\nBonjour Madame Durand, je reviens vers vous pour votre projet de salle de bain. Avez-vous eu le temps de regarder le devis ? Je peux vous appeler 10 minutes pour répondre à vos questions.\n\nRELANCE 2 (SMS)\nBonjour Mme Durand, c'est Marc pour la salle de bain. Je peux encore caler le chantier en mars si vous me confirmez d'ici vendredi.\n\nRELANCE 3 (appel)\n« Bonjour Madame Durand, Marc, le plombier. Je vous appelle pour le devis de la salle de bain : est-ce qu'il y a un point qui vous fait hésiter ? »" },
+      { nom: "Chaudière", entree: "Remplacement de chaudière, M. Petit, devis de 4 100 € envoyé il y a 3 semaines, il hésitait sur le délai",
+        sortie: "RELANCE 1 (email)\nBonjour Monsieur Petit, vous m'aviez parlé du délai : j'ai une disponibilité la semaine du 12. Je vous la garde jusqu'à jeudi si ça vous convient.\n\nRELANCE 2 (SMS)\nBonjour M. Petit, Marc pour la chaudière. Le créneau du 12 est toujours libre, je vous le réserve ?\n\nRELANCE 3 (appel)\n« Bonjour Monsieur Petit, c'est Marc. Je voulais savoir si le créneau du 12 vous arrangeait pour la chaudière. »" }
+    ],
+    tempsManuel: "20 min par devis à la main"
+  },
+  // Optionnel : ce que l'agent a fait « cette semaine » (exemples). Mettre null pour masquer.
+  semaine: {
+    titre: "Cette semaine (exemple)",
+    colonnes: ["Client", "Devis", "Relancé", "Statut"],
+    lignes: [
+      ["Mme Durand", "Salle de bain · 6 200 €", "Lundi", "A répondu, rendez-vous jeudi"],
+      ["M. Petit", "Chaudière · 4 100 €", "Mardi", "Signé"],
+      ["Mme Roux", "Cuisine · 2 300 €", "Mercredi", "En attente"]
+    ]
+  },
+  pied: "Démo préparée pour Marc. Les chiffres et les clients de cette page sont des exemples."
 };
 // ===============================================================
 
 const $ = (id) => document.getElementById(id);
-$("titre").textContent = DEMO.titre;
-$("soustitre").textContent = DEMO.soustitre;
-$("label-entree").textContent = DEMO.entree;
-$("go").textContent = DEMO.bouton;
-$("roi").innerHTML = DEMO.roi.map(r => `<div><b>${r.valeur}</b><span>${r.libelle}</span></div>`).join("");
-DEMO.exemples.forEach((ex, i) => {
-  const b = document.createElement("button");
-  b.textContent = ex.nom;
-  b.onclick = () => { $("in").value = ex.entree; $("in").dataset.ex = i; };
-  $("chips").appendChild(b);
+const txt = (el, v) => { el.textContent = v == null ? "" : String(v); return el; };
+const make = (tag, text) => txt(document.createElement(tag), text);
+
+txt($("titre"), DEMO.titre);
+txt($("soustitre"), DEMO.soustitre);
+txt($("pied"), DEMO.pied);
+for (const r of DEMO.roi) { const d = document.createElement("div"); d.append(make("b", r.valeur), make("span", r.libelle)); $("roi").append(d); }
+for (const e of DEMO.etapes) { const li = document.createElement("li"); li.append(make("b", e.titre), make("span", e.texte)); $("etapes").append(li); }
+
+const E = DEMO.essai;
+txt($("essai-titre"), E.titre); txt($("label-entree"), E.label); txt($("go"), E.bouton);
+let choisi = 0;
+const puces = E.exemples.map((ex, i) => {
+  const b = make("button", ex.nom); b.type = "button";
+  b.onclick = () => choisir(i); $("chips").append(b); return b;
 });
-$("in").value = DEMO.exemples[0].entree; $("in").dataset.ex = 0;
-$("in").oninput = () => { delete $("in").dataset.ex; };
+function choisir(i) {
+  choisi = i; $("in").value = E.exemples[i].entree;
+  puces.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+}
+choisir(0);
+txt($("out"), E.exemples[0].sortie);
+
+if (DEMO.semaine) {
+  $("semaine-bloc").hidden = false; txt($("semaine-titre"), DEMO.semaine.titre);
+  const t = $("semaine"), h = t.createTHead().insertRow();
+  for (const c of DEMO.semaine.colonnes) h.append(make("th", c));
+  const b = t.createTBody();
+  for (const l of DEMO.semaine.lignes) { const r = b.insertRow(); for (const c of l) r.append(make("td", c)); }
+}
+
+// Claude en direct : disponible seulement quand la page est publiée en artefact avec capabilities: {sample: {}}
+let sample = null;
+if (window.claude?.use) {
+  window.claude.use("sample").then((s) => { sample = s; if (s) txt($("mode"), "prêt, en direct"); }).catch(() => {});
+}
+
+const messages = {
+  not_granted: "Claude n'est pas autorisé sur cette page : voici un exemple.",
+  rate_limited: "Trop d'essais d'un coup : réessaie dans un moment.",
+  session_expired: "Reconnecte-toi à Claude, puis réessaie."
+};
+let ctl = null;
+$("stop").onclick = () => ctl?.abort();
+
+function montrerExemple(raison) {
+  const ex = E.exemples[choisi] || E.exemples[0];
+  txt($("out"), ex.sortie); txt($("mode"), "exemple");
+  const n = $("note"); txt(n, raison || ""); n.className = raison ? "note warn" : "note";
+}
+
+// Mode conversation : l'historique est gardé par la page, la consigne est le premier message
+const tours = [];
+function bulle(qui, texte) {
+  const d = document.createElement("div"); d.className = "bulle " + qui; txt(d, texte);
+  $("out").append(d); $("out").scrollTop = $("out").scrollHeight; return d;
+}
+if (E.mode === "conversation") {
+  $("chips").hidden = true; $("in").value = ""; $("in").placeholder = "Écris comme un client…";
+  $("in").style.minHeight = "90px"; txt($("label-entree"), E.label);
+  $("out").textContent = ""; $("out").classList.add("chat"); bulle("agent", E.accueil);
+  tours.push({ role: "assistant", content: E.accueil });
+}
+
+async function repondreConversation(message) {
+  bulle("client", message); $("in").value = "";
+  if (!sample) { bulle("agent", "(Exemple) " + (E.exemples[0]?.sortie || "")); txt($("mode"), "exemple"); return; }
+  const b = bulle("agent", "…");
+  const debut = [{ role: "user", content: E.consigne + "\n\nTu réponds maintenant au client, message par message. Réponses courtes." }];
+  const histo = tours.slice(-12);
+  ctl = new AbortController();
+  try {
+    const { text } = await sample([...debut, ...histo, { role: "user", content: message }], {
+      signal: ctl.signal, cache: false, onText: ({ text }) => { b.textContent = text; }
+    });
+    tours.push({ role: "user", content: message }, { role: "assistant", content: text });
+    txt($("mode"), "en direct");
+  } catch (e) {
+    b.textContent = e?.text || messages[e?.code] || "L'agent n'a pas pu répondre.";
+    if (e?.code === "not_granted" || e?.code === "sampling_disabled") sample = null;
+  }
+}
 
 $("go").onclick = async () => {
   const entree = $("in").value.trim();
   if (!entree) return;
-  $("go").disabled = true; $("out").textContent = "…"; $("temps").textContent = "";
+  if (E.mode === "conversation") {
+    $("go").disabled = true; $("stop").hidden = false;
+    try { await repondreConversation(entree); } finally { $("go").disabled = false; $("stop").hidden = true; }
+    return;
+  }
+  if (!sample) { montrerExemple(); return; }
+  $("go").disabled = true; $("stop").hidden = false;
+  txt($("out"), "Claude réfléchit…"); txt($("mode"), "en direct"); txt($("note"), "");
+  ctl = new AbortController();
   const t0 = performance.now();
   try {
-    const r = await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entree }) });
-    if (!r.ok) throw new Error();
-    const { sortie } = await r.json();
-    $("out").textContent = sortie; $("mode").textContent = "IA en direct";
-  } catch {
-    // Pas d'API (fichier local, artefact) : résultat pré-généré
-    const ex = DEMO.exemples[$("in").dataset.ex ?? 0] || DEMO.exemples[0];
-    $("out").textContent = ex.sortie; $("mode").textContent = "exemple";
+    await sample(E.consigne + "\n\nVoici la demande :\n" + entree, {
+      signal: ctl.signal, cache: false, onText: ({ text }) => { $("out").textContent = text; }
+    });
+    const s = ((performance.now() - t0) / 1000).toFixed(0);
+    txt($("note"), `Fait en ${s} s, au lieu de ${E.tempsManuel}.`);
+  } catch (e) {
+    if (e?.code === "cancelled") { txt($("note"), "Arrêté."); }
+    else if (e?.text) { $("out").textContent = e.text; txt($("note"), messages[e.code] || "Interrompu : relance si besoin."); }
+    else { if (e?.code === "not_granted" || e?.code === "sampling_disabled") sample = null; montrerExemple(messages[e?.code] || "Claude n'a pas pu répondre : voici un exemple."); }
+  } finally {
+    $("go").disabled = false; $("stop").hidden = true;
   }
-  const s = ((performance.now() - t0) / 1000).toFixed(1);
-  $("temps").textContent = `Fait en ${s} s · au lieu de ${DEMO.tempsManuel}`;
-  $("go").disabled = false;
 };
 </script>
