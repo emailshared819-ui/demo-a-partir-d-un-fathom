@@ -121,7 +121,7 @@ Présente-le comme une courte présentation (un artefact Slides de Claude), pas 
 
 ### La démo de l'agent prioritaire
 
-Pas le produit fini : **une coquille vide**. L'interface avec ses boutons, le parcours, et quelques exemples de résultats tirés de son métier. Le client doit se dire : « C'est exactement ce que je veux. »
+Pas le produit fini : **une coquille vide**. Ton client ne sait pas ce qu'est un agent IA : montre-lui son futur outil. Une petite application avec ses agents dans l'ordre où ils travaillent (par exemple : 1. trouver des leads, 2. préparer les emails, 3. relancer), ses outils connectés (Gmail, LinkedIn, Google Sheets…), et un gros bouton par agent qui fait apparaître le résultat à l'écran. Le client doit se dire : « C'est exactement ce que je veux, et je comprends comment ça marche. »
 
 Publie-la en **artefact Claude** : dedans, Claude peut répondre en direct, avec ton compte, sans clé API. Le client tape un cas de son métier et voit le résultat s'écrire devant lui. Avec Claude Code, ça te prend quelques heures, et le repo du module le fait pour toi.
 
