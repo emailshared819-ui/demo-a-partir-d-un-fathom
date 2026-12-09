@@ -158,21 +158,26 @@ Chaque agent fait **une seule chose**, avec **un gros bouton** et **un résultat
 | Contenu, vidéos | Idées et accroches (`composer`) | Scripts (`composer`) | Planning de publication (`table`) |
 | Gagner du temps sur une tâche | La matière brute (`table`) | Le résultat préparé (`inbox` ou `composer`) | Ce qui est à valider (`table`) |
 
-Les vues possibles : `table` (une liste qui se remplit ligne par ligne), `inbox` (une boîte mail ou une messagerie où les messages arrivent), `composer` (un générateur avec un bouton par type de contenu), `sequence` (des relances avec leurs délais), `chat` (une fenêtre de discussion).
+Les vues possibles : `table` (une liste qui se remplit ligne par ligne), `inbox` (une boîte mail ou une messagerie où les messages arrivent), `composer` (un générateur avec un bouton par type de contenu), `sequence` (des relances avec leurs délais), `chat` (une fenêtre de discussion), `stats` (des chiffres et des barres : tableau de bord, bilan, publicités, référencement).
+
+Si on lui a promis quelque chose de précis pendant l'appel (un tableau de bord, des publicités…), un des agents doit le montrer.
 
 ### 2. Remplis le bloc `DEMO`
 
 - `app` : le nom de son activité, ses initiales, sa couleur (`accent`) si tu la connais, et `tu: true` ou `false` selon l'appel.
 - `accueil` : le grand bouton du tableau de bord, qui lance tous les agents l'un après l'autre.
-- `connexions` : **ses vrais outils** (Gmail, Outlook, LinkedIn, Google Sheets, son agenda, son CRM, son site…), avec à chaque fois ce que l'agent en fait. C'est ce qui lui fait comprendre comment ça se branche.
+- `connexions` : **ses vrais outils** (Gmail, Outlook, LinkedIn, Google Sheets, son agenda, son CRM, son site…), avec à chaque fois ce que l'agent en fait. C'est ce qui lui fait comprendre comment ça se branche. Un outil qu'il n'a pas encore mais qu'on branchera : `etat: "à brancher"`. N'invente pas un outil qu'il utilise.
 - `reglages` : sa cible, son offre, son ton, sa signature, ses règles. Modifiables pendant la démo.
 - `activite` : 3 ou 4 lignes de « ce qui s'est passé », marquées « (exemple) » quand c'est inventé.
 - `agents` : pour chacun, `nom`, `role` (une phrase), `vue`, `outils`, `bouton`, `attente` (ce qui s'affiche pendant qu'il travaille, ex. « Recherche sur Google Maps »), `ctaTitre`, `ctaTexte`, `stat`, et **tout le contenu déjà écrit** :
-  - `table` : de **vraies lignes** quand c'est possible (pour la prospection, 10 à 15 vraies entreprises de sa cible trouvées sur le web, informations publiques, avec la source dans `infos`) ;
-  - `inbox` : 2 ou 3 messages **complets**, écrits par toi, dans son ton ;
+  - `table` : de **vraies lignes** quand c'est possible (pour la prospection, 10 à 15 vraies entreprises de sa cible trouvées sur le web, informations publiques, avec la source dans `infos`). Des entreprises, jamais des personnes nommées. Pour LinkedIn, rappelle les limites d'envoi par jour dans les réglages ;
+  - `stats` : `cartes` (chiffres), `barres` (un petit graphique), `decisions` (ce qu'il valide), tout marqué « (exemple) » sauf ses vrais chiffres ;
+  - `inbox` : un message **complet** pour chaque ligne de la `table` qui mène à cet agent (au minimum 3), écrit par toi, dans son ton. Pour LinkedIn, mets `expediteur` (son profil) et un libellé de bouton adapté (`action.libelle`, `libelleValider`) ;
   - `composer` : un exemple complet pour **chaque** type de post ;
   - `sequence` : les relances avec leurs délais et leurs textes ;
   - `chat` : le premier message et 3 ou 4 questions types avec leur réponse.
+
+**Pour l'effet « waouh »** : montre ses vraies choses dès que tu les as (ses vrais concurrents, de vraies entreprises de sa ville, son vrai produit, ses mots). C'est ce qui le fait réagir, plus que l'interface.
 
 **Le résultat doit s'afficher même sans Claude.** Les textes que tu écris sont ceux qui apparaissent quand on clique (ils s'écrivent mot par mot à l'écran). Si la démo est publiée avec `capabilities: {"sample": {}}`, Claude réécrit en plus en direct quand on clique sur « Réécrire avec l'IA » ou sur le bouton d'un générateur : c'est un bonus.
 
@@ -184,7 +189,7 @@ Règles :
 
 ### 3. Vérifie et publie
 
-Ouvre la page une fois (navigateur ou capture d'écran) : chaque bouton doit produire un résultat visible. Puis publie avec l'outil **Artifact** et `capabilities: {"sample": {}}`.
+Ouvre la page une fois (navigateur ou capture d'écran) : « Lancer mes agents », puis chaque agent et son bouton, doivent produire un résultat visible. Puis publie avec l'outil **Artifact** et `capabilities: {"sample": {}}`.
 
 **Autres formats, seulement si c'est vraiment ce qu'il veut voir** : un site ou une landing page → maquettes (`action: "quickstart"`, `intent: "design"`) ; un tableau de bord de chiffres → type Data (`intent: "other"`) ; une vidéo d'exemple si un outil vidéo est branché à Claude Code. Pour un agent qui répond au téléphone, remplis aussi `templates/agent-vocal/agent.md`.
 
@@ -219,7 +224,7 @@ Puis publie la **page de préparation** : copie `templates/preparation/index.htm
    - Démo de <nom de l'agent> : <lien>
 2. En 3 lignes : son vrai problème, l'agent choisi et pourquoi, ce qu'il faut encore lui demander.
 3. Ce que l'utilisateur doit faire avant l'appel (ex. regarder son profil, vérifier un concurrent marqué « à vérifier »).
-4. Le rappel : « Les artefacts sont privés. Pour envoyer un lien au client, ouvre l'artefact et partage-le depuis le menu Partager. Fais un essai de la démo avant l'appel : Claude te demandera de l'autoriser. »
+4. Le rappel : « Les artefacts sont privés. Pour envoyer un lien au client, ouvre l'artefact et partage-le depuis le menu Partager. Avant l'appel, ouvre la démo et clique une fois sur « Réécrire avec l'IA » : Claude te demandera de l'autoriser, et ensuite il écrira vraiment en direct devant le client. »
 
 **Appel sans matière** : pas de lien. Utilise ce modèle :
 
