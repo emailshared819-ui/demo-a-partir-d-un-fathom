@@ -1,0 +1,21 @@
+{
+  "_lisezmoi": "Modèle. Claude Code crée entreprise.local.json (jamais envoyé sur GitHub) avec TES infos, en te les demandant la première fois. Ne mets jamais tes vraies infos dans ce fichier-ci.",
+  "nom": "Ta Société SAS",
+  "marque": "Nom commercial (facultatif)",
+  "adresse": ["12 rue de l'Exemple", "75000 Paris, France"],
+  "identifiantLabel": "SIRET",
+  "identifiant": "000 000 000 00000",
+  "regimeTva": "fr20",
+  "mentionTva": "",
+  "contact": "Prénom Nom",
+  "email": "",
+  "telephone": "",
+  "signatureMessage": "Prénom",
+  "defauts": {
+    "base": "TTC",
+    "delai": "2 semaines",
+    "paiement": "50 % à la signature, 50 % à la livraison",
+    "suivi": "3 mois de coaching et de maintenance",
+    "validiteJours": 30
+  }
+}

@@ -1,31 +1,47 @@
 <title>Atelier Martin · Agents</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap">
 <!--
-  DÉMO « APPLI » : le futur outil du client, écran par écran, avec ses agents, ses outils branchés
-  et Claude qui écrit en direct. Publier avec capabilities: {"sample": {}}.
+  DÉMO « APPLI » : le futur outil du client, écran par écran. Chaque agent est un petit employé animé, avec sa fiche
+  Input · Contexte · Output, ce qu'il coûte, et un gros bouton qui fait apparaître le résultat. Onglet Crédits : ce que
+  le client paie, outil par outil. Publier avec capabilities: {"sample": {}}.
+  À personnaliser : 1) le bloc « CHARTE DU CLIENT » ci-dessous (couleurs, typo, prises sur son LinkedIn ou son site),
+  2) la police dans le <link> Google Fonts juste au-dessus, 3) le bloc DEMO en bas de la page.
   Tout se personnalise dans le bloc DEMO (en bas). Vues possibles par agent :
   "table" (liste de leads), "inbox" (boîte mail ou messagerie), "composer" (générateur de posts),
   "sequence" (relances), "chat" (chatbot ou agent vocal montré à l'écrit), "stats" (chiffres et barres).
 -->
 <style>
 /* Mise en page : appli à barre latérale (agents + connexions), zone de travail à droite */
+/* ===== CHARTE DU CLIENT : à adapter à son LinkedIn ou à son site (couleurs, typo de titres) =====
+   --accent : couleur principale (boutons, éléments actifs) · --gold : couleur d'accent (mot-clé de la bannière, filets)
+   --serif : police des titres (chargée dans le <link> Google Fonts) · --ban-* : bannière · --vis-* : images des posts
+   Exemple ci-dessous : papier ivoire, bleu nuit, doré. Garde les 3 blocs (clair, sombre auto, sombre forcé). */
 :root{
-  --bg:#F4F5F8; --panel:#FFFFFF; --sunk:#EEF0F4; --fg:#161A23; --muted:#5D6575; --line:#DDE1E8;
-  --accent:#2F5BEA; --accent-soft:#E7ECFD; --on-accent:#FFFFFF;
-  --ok:#1C8A4E; --ok-soft:#E3F4EA; --warn:#A35F00; --warn-soft:#FDF1DF; --idle:#8A93A3;
+  --bg:#F3EEE4; --panel:#FDFBF6; --sunk:#F2ECE0; --fg:#1A2233; --muted:#6B6558; --line:#E2D9C8;
+  --accent:#1E3A5F; --accent-soft:#E7EAF0; --on-accent:#FFFFFF;
+  --gold:#A8803A; --gold-soft:#F5ECDA;
+  --ok:#2F7A4F; --ok-soft:#E4F1E7; --warn:#A35F00; --warn-soft:#FBEFDC; --idle:#A39C8E;
+  --violet:#6B4FA3; --violet-soft:#EEE7F8;
+  --ban-bg1:#F6F0E4; --ban-bg2:#E6DCC8; --ban-ink:#16243A; --ban-muted:#4E5566; --ban-decor:#C9BA9D;
+  --vis-bg1:#F7F1E5; --vis-bg2:#E7DCC7; --vis-ink:#16243A; --vis-muted:#6B6558; --vis-decor:#CFC1A6;
+  --crayon:var(--crayon);
   --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
   --radius:10px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F1218; --panel:#171B23; --sunk:#12151C; --fg:#E7EAF0; --muted:#98A1B2; --line:#283040;
-  --accent:#8BA4FF; --accent-soft:#1C2542; --on-accent:#0F1218;
-  --ok:#5FCB8E; --ok-soft:#14291D; --warn:#E6AE62; --warn-soft:#2B2114; --idle:#6B7486; color-scheme:dark}}
+  --bg:#10151D; --panel:#18202B; --sunk:#141A23; --fg:#ECE6DA; --muted:#A39C8E; --line:#2A3442;
+  --accent:#D4B06A; --accent-soft:#2A2518; --on-accent:#10151D;
+  --gold:#D4B06A; --gold-soft:#2A2518;
+  --ok:#6CC995; --ok-soft:#15291D; --warn:#E6AE62; --warn-soft:#2B2114; --idle:#6B7486; --violet:#B9A2EA; --violet-soft:#251D38; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0F1218; --panel:#171B23; --sunk:#12151C; --fg:#E7EAF0; --muted:#98A1B2; --line:#283040;
-  --accent:#8BA4FF; --accent-soft:#1C2542; --on-accent:#0F1218;
-  --ok:#5FCB8E; --ok-soft:#14291D; --warn:#E6AE62; --warn-soft:#2B2114; --idle:#6B7486; color-scheme:dark}
+  --bg:#10151D; --panel:#18202B; --sunk:#141A23; --fg:#ECE6DA; --muted:#A39C8E; --line:#2A3442;
+  --accent:#D4B06A; --accent-soft:#2A2518; --on-accent:#10151D;
+  --gold:#D4B06A; --gold-soft:#2A2518;
+  --ok:#6CC995; --ok-soft:#15291D; --warn:#E6AE62; --warn-soft:#2B2114; --idle:#6B7486; --violet:#B9A2EA; --violet-soft:#251D38; color-scheme:dark}
+/* ===== fin de la charte ===== */
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--font)}
@@ -198,6 +214,181 @@ label.f textarea{min-height:84px;resize:vertical}
 @keyframes entrer{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .vide{padding:40px 20px;color:var(--muted);text-align:center}
 
+/* Fiche de l'agent : input · contexte · output */
+.fiche{display:grid;grid-template-columns:1fr 1.2fr 1fr}
+.fiche > div{padding:14px 16px;border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column;gap:10px}
+.fiche > div:last-child{border-right:0}
+.fiche h3{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.fiche h3 i{font-style:normal;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px}
+.f-in h3{color:var(--accent)} .f-in h3 i{background:var(--accent-soft)}
+.f-ctx h3{color:var(--violet)} .f-ctx h3 i{background:var(--violet-soft)}
+.f-out h3{color:var(--ok)} .f-out h3 i{background:var(--ok-soft)}
+.fiche .lbl2{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fiche ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.fiche p{margin:0}
+.k{font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;letter-spacing:.03em}
+.k.fixe{background:var(--violet-soft);color:var(--violet)}
+.k.var{background:var(--warn-soft);color:var(--warn)}
+.valid{border-radius:8px;padding:9px 11px;font-size:13px}
+.valid.oui{background:var(--warn-soft);color:var(--warn)}
+.valid.non{background:var(--ok-soft);color:var(--ok)}
+.valid b{display:block;margin-bottom:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tag.auto{background:var(--accent-soft);color:var(--accent)}
+.tag.oui{background:var(--warn-soft);color:var(--warn)}
+.tag.non{background:var(--ok-soft);color:var(--ok)}
+.resume td{font-size:13px}
+.resume td b{display:block}
+
+/* Titres à empattements, comme sa bannière */
+.top h1,.cta h2,.panel > header h2,.brand b,.kpi .stat,.step .stat,.o-prix,.recharge .stat{font-family:var(--serif);letter-spacing:.01em}
+.top h1{font-size:24px;font-weight:600}
+.cta h2{font-size:23px;font-weight:600}
+.panel > header h2{font-size:19px;font-weight:600}
+.brand b{font-size:17px}
+.kpi .stat,.step .stat{font-size:28px}
+.logo{background:var(--accent);color:var(--gold);font-family:var(--serif);font-size:16px}
+:root:not([data-theme="light"]) .logo{color:var(--on-accent)}
+.cta{background:var(--gold-soft)}
+.step{background:var(--panel)}
+.step:hover{border-color:var(--gold)}
+
+/* Bannière façon profil LinkedIn du client (couleurs : --ban-*, --gold) */
+.banniere{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(100deg,var(--ban-bg1) 0%,var(--ban-bg2) 100%);color:var(--ban-ink)}
+.banniere svg.decor{position:absolute;right:0;bottom:0;width:62%;height:100%;pointer-events:none}
+.ban-haut{position:relative;padding:22px 26px 8px;max-width:640px}
+.ban-titre{font-family:var(--serif);font-size:clamp(26px,3.6vw,40px);line-height:1.05;font-weight:600;margin:0;color:var(--ban-ink);text-wrap:balance}
+.ban-titre em{font-style:normal;color:var(--gold)}
+.ban-filet{height:1px;width:min(420px,80%);background:linear-gradient(90deg,var(--gold),transparent);margin:12px 0 10px}
+.ban-piliers{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--serif);font-size:15px;color:var(--ban-ink);opacity:.85}
+.ban-piliers span::before{content:"•";color:var(--gold);margin-right:8px}
+.ban-piliers span:first-child::before{content:none}
+.ban-bas{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 26px 18px}
+.ban-photo{width:64px;height:64px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-family:var(--serif);font-size:24px;font-weight:700;border:3px solid var(--panel);flex:none}
+.ban-id b{display:block;font-size:17px}
+.ban-id span{display:block;font-size:12.5px;color:var(--ban-muted);max-width:520px}
+.ban-bas .pill{margin-left:auto}
+.citation{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .banniere{filter:brightness(.92)}}
+
+.aiguille-boussole{animation:boussole 6s ease-in-out infinite}
+@keyframes boussole{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(18deg)}}
+/* Petits employés animés */
+.emp{display:flex;align-items:center;gap:10px;min-width:0}
+.emp-av{width:52px;height:52px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;flex:none;position:relative}
+.emp.grand .emp-av{width:72px;height:72px;border-radius:18px}
+.emp-av svg{width:80%;height:80%;overflow:visible}
+.emp.fini .emp-av::after{content:"✓";position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;animation:pop .35s ease-out both}
+.emp-txt{min-width:0;display:flex;flex-direction:column;gap:3px}
+.emp-nom{display:flex;align-items:center;gap:8px;font-size:13px}
+.enligne{font-size:10.5px;color:var(--ok);display:inline-flex;align-items:center;gap:4px}
+.enligne::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);animation:clignote 2s infinite}
+.emp-bulle{font-size:12px;color:var(--muted);background:var(--sunk);border-radius:10px 10px 10px 3px;padding:4px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emp.travail .emp-bulle{color:var(--accent);background:var(--accent-soft);font-weight:600}
+.emp.fini .emp-bulle{color:var(--ok);background:var(--ok-soft);font-weight:600}
+.emp.grand .emp-bulle{white-space:normal;font-size:13px}
+.cta .emp.grand{flex:0 1 270px}
+.step .emp{margin-bottom:2px}
+.step .emp-bulle{white-space:normal}
+.pulse{width:7px;height:7px;border-radius:50%;background:currentColor;animation:clignote 1.6s infinite}
+.feed li.nouveau span{font-weight:500}
+@keyframes clignote{50%{opacity:.25}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+/* dessins : couleurs */
+.emp-av svg .papier{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.emp-av svg .ligne{stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:28;stroke-dashoffset:28}
+.emp-av svg .bois{fill:var(--crayon)}.emp-av svg .mine{fill:#3A3A3A}.emp-av svg .gomme{fill:#E8907E}
+.emp-av svg .cab{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.emp-av svg .verre{fill:rgba(255,255,255,.35);stroke:var(--fg);stroke-width:3}.emp-av svg .manche{stroke:var(--fg);stroke-width:4;stroke-linecap:round}
+.emp-av svg .trace{stroke:var(--accent);stroke-width:2;stroke-dasharray:3 5;opacity:.5}
+.emp-av svg .enveloppe{fill:var(--panel);stroke:var(--accent);stroke-width:2}.emp-av svg .rabat{fill:none;stroke:var(--accent);stroke-width:2}
+.emp-av svg .boite{fill:var(--ok);opacity:.8}
+.emp-av svg .cadran{fill:var(--panel);stroke:var(--fg);stroke-width:2.5}
+.emp-av svg .aiguille{stroke:var(--accent);stroke-width:3;stroke-linecap:round}.emp-av svg .petite{stroke:var(--fg);stroke-width:3;stroke-linecap:round}
+.emp-av svg .onde{fill:none;stroke:var(--accent);stroke-width:2;opacity:0}
+.emp-av svg .cloche path{fill:var(--crayon)}
+.emp-av svg .b1{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.emp-av svg .b2{fill:var(--accent)}.emp-av svg .dot{fill:var(--on-accent)}
+.emp .dot{animation:tape 1.2s ease-in-out infinite}.emp .d2{animation-delay:.2s}.emp .d3{animation-delay:.4s}
+@keyframes tape{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+.emp-av svg .axe{stroke:var(--line);stroke-width:2}
+.emp-av svg .barre{fill:var(--accent);transform-box:fill-box;transform-origin:bottom;transform:scaleY(.35)}
+.emp-av svg .courbe{fill:none;stroke:var(--crayon);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+/* dessins : mouvements (au repos lents, au travail rapides) */
+.emp .crayon{animation:crayon 3.6s ease-in-out infinite}
+.emp .l1{animation:trait1 3.6s ease-in-out infinite}.emp .l2{animation:trait2 3.6s ease-in-out infinite}.emp .l3{animation:trait3 3.6s ease-in-out infinite}
+@keyframes crayon{0%{transform:translate(16px,18px)}25%{transform:translate(42px,18px)}30%{transform:translate(16px,28px)}55%{transform:translate(40px,28px)}60%{transform:translate(16px,38px)}80%{transform:translate(33px,38px)}100%{transform:translate(16px,18px)}}
+@keyframes trait1{0%{stroke-dashoffset:28}25%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:28}}
+@keyframes trait2{0%,30%{stroke-dashoffset:28}55%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:28}}
+@keyframes trait3{0%,60%{stroke-dashoffset:28}80%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:28}}
+.emp .loupe{animation:loupe 3.2s ease-in-out infinite}
+@keyframes loupe{0%{transform:translate(16px,16px)}25%{transform:translate(48px,16px)}50%{transform:translate(48px,48px)}75%{transform:translate(16px,48px)}100%{transform:translate(16px,16px)}}
+.emp .cab{animation:allume 2.4s ease-in-out infinite}
+@keyframes allume{0%,70%,100%{fill:var(--panel)}80%{fill:var(--accent)}}
+.emp .lettre{animation:vol 2.4s ease-in infinite}
+@keyframes vol{0%{transform:translate(8px,44px) scale(.9);opacity:0}15%{opacity:1}80%{transform:translate(50px,20px) scale(.6) rotate(-20deg);opacity:1}100%{transform:translate(54px,18px) scale(.2);opacity:0}}
+.emp .boite{animation:recu 2.4s ease-in infinite}
+@keyframes recu{0%,85%{transform:scale(1)}92%{transform:scale(1.4)}100%{transform:scale(1)}}
+.emp .aiguille{transform-origin:32px 34px;animation:tourne 3s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.emp .cloche{transform-origin:32px 8px;animation:sonne 3s ease-in-out infinite}
+@keyframes sonne{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(14deg)}80%{transform:rotate(-14deg)}85%{transform:rotate(10deg)}90%{transform:rotate(-6deg)}}
+.emp .onde{transform-origin:32px 34px;animation:onde 3s ease-out infinite}.emp .o2{animation-delay:.4s}
+@keyframes onde{0%,70%{transform:scale(.9);opacity:0}75%{opacity:.6}100%{transform:scale(1.35);opacity:0}}
+.emp .barre{animation:monte 2.2s ease-in-out infinite alternate}
+@keyframes monte{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.emp .courbe{animation:courbe 3s ease-in-out infinite}
+@keyframes courbe{0%{stroke-dashoffset:60}60%,100%{stroke-dashoffset:0}}
+.emp.repos svg *,.emp.fini svg *{animation-duration:9s!important}
+.emp.repos .barre,.emp.fini .barre{animation-duration:4s!important}
+.emp.travail .emp-av{box-shadow:0 0 0 3px var(--accent-soft),0 0 0 5px var(--accent);animation:respire 1.2s ease-in-out infinite}
+@keyframes respire{50%{box-shadow:0 0 0 3px var(--accent-soft),0 0 0 8px transparent}}
+/* La Plume écrit dans l'aperçu du post */
+.plume-live{display:none;align-items:center;gap:8px;padding:0 16px 12px;font-size:12px;color:var(--accent);font-weight:600}
+.post.en-ecriture .plume-live{display:flex}
+.mini-crayon{width:18px;height:6px;border-radius:2px;background:var(--crayon);position:relative;transform:rotate(-35deg);animation:griffonne .5s ease-in-out infinite alternate}
+.mini-crayon::before{content:"";position:absolute;left:-5px;top:0;border:3px solid transparent;border-right:5px solid #3A3A3A}
+@keyframes griffonne{from{transform:translateX(-4px) rotate(-35deg)}to{transform:translateX(6px) rotate(-30deg)}}
+@media (prefers-reduced-motion:reduce){.emp svg .ligne{stroke-dashoffset:0}.emp svg .barre{transform:scaleY(.7)}.emp svg .courbe{stroke-dashoffset:0}}
+
+/* Crédits */
+.cout{font-size:12.5px;border:1px dashed var(--line);border-radius:8px;padding:8px 10px;color:var(--muted)}
+.cout b{display:block;color:var(--fg);font-size:12px;margin-bottom:2px}
+.kpi.panel{background:var(--panel)}
+.outils{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;padding:16px}
+.outil{border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.outil p{margin:0}
+.o-tete{display:flex;align-items:center;gap:10px}
+.o-tete i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--sunk);border:1px solid var(--line);flex:none}
+.o-nom{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:1;min-width:0}
+.o-prix{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.o-sert{font-weight:500}
+.o-dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:12.5px}
+.o-dl dt{color:var(--muted);font-weight:600}.o-dl dd{margin:0}
+table.credits td{vertical-align:top}
+.row-tool{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.row-tool i{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:11px;background:var(--sunk);border:1px solid var(--line)}
+td.prix{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.total td{background:var(--sunk)}
+.recharge{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:20px;align-items:start}
+.recharge .stat{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.jauge{height:8px;border-radius:6px;background:var(--sunk);overflow:hidden;margin:6px 0}
+.jauge span{display:block;height:100%;background:var(--ok);transition:width .6s ease-out}
+.jauge span.bas{background:var(--warn)}
+.rc-actions{display:flex;flex-direction:column;gap:10px}
+.toggle{display:flex;gap:8px;align-items:center;font-size:13px}
+a{color:var(--accent)}
+@media (max-width:820px){.recharge{grid-template-columns:1fr}}
+
+/* Image du post, à la charte du client (couleurs : --vis-*, --gold) */
+.visuel{position:relative;margin:0 16px 14px;aspect-ratio:1.4/1;max-width:100%;border-radius:8px;background:linear-gradient(170deg,var(--vis-bg1),var(--vis-bg2));color:var(--vis-ink);border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.visuel .sur{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;position:relative}
+.visuel .tt{font-family:var(--serif);font-size:clamp(20px,3vw,28px);font-weight:600;line-height:1.1;text-wrap:balance;position:relative;max-width:85%}
+.visuel svg{width:100%;height:46px}
+.visuel .sig{display:flex;justify-content:space-between;font-size:11px;color:var(--vis-muted);position:relative;font-family:var(--serif);font-style:italic}
+.visuel .monts{position:absolute;left:0;right:0;bottom:0;height:55%;width:100%}
+.visuel svg:not(.monts){position:relative}
+
 @media (max-width:820px){
   .app{grid-template-columns:1fr}
   .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
@@ -206,7 +397,8 @@ label.f textarea{min-height:84px;resize:vertical}
   .nav .meta{display:none}
   .tools,.side .foot,.navlabel.tl{display:none}
   .top,.content{padding-left:max(16px,env(safe-area-inset-left,0px))}
-  .inbox,.compose{grid-template-columns:1fr}
+  .inbox,.compose,.fiche{grid-template-columns:1fr}
+  .fiche > div{border-right:0;border-bottom:1px solid var(--line)}
   .mlist{max-height:240px;border-right:0;border-bottom:1px solid var(--line)}
   .compose .form{border-right:0;border-bottom:1px solid var(--line)}
 }
@@ -223,6 +415,7 @@ label.f textarea{min-height:84px;resize:vertical}
   <main class="main">
     <div class="top">
       <div class="grow"><h1 id="vue-titre"></h1><p id="vue-sous"></p></div>
+      <span class="pill live" id="equipe"><span class="pulse"></span><span id="nb-agents"></span></span>
       <span class="pill" id="mode">Démo</span>
     </div>
     <div class="content" id="vue"></div>
@@ -231,79 +424,246 @@ label.f textarea{min-height:84px;resize:vertical}
 
 <script>
 // ===== À PERSONNALISER PAR CLAUDE CODE POUR CHAQUE CLIENT =====
-// Tout ce qui est marqué « exemple » doit rester marqué comme tel. Jamais de montant en euros inventé.
+// Exemple FICTIF (Atelier Martin). Tout ce qui est inventé reste marqué « (exemple) ». Jamais de montant en euros inventé
+// pour le client ; les prix des outils (onglet Crédits) viennent des pages de tarifs officielles, avec leur date.
+// La charte (couleurs, typo) se règle dans le bloc « CHARTE DU CLIENT » du <style>, en haut de la page.
 const DEMO = {
-  app: { nom: "Atelier Martin", sousTitre: "Prospection automatique", initiales: "AM", accent: "", tu: true },
-  pied: "Démo préparée pour Atelier Martin. Les entreprises et les chiffres sont des exemples.",
-  // Le grand bouton du tableau de bord : il lance tous les agents l'un après l'autre
-  accueil: { titre: "Lance ta journée de prospection", texte: "Un clic : l'agent 1 trouve les entreprises, l'agent 2 écrit les emails, l'agent 3 prépare les relances.", bouton: "Lancer mes agents" },
-  // Les outils du client que les agents utilisent
+  app: { nom: "Atelier Martin", sousTitre: "Prospection automatique · Marc", initiales: "AM", accent: "", tu: true },
+  client: { prenom: "Marc" },
+  pied: "Démo préparée pour Atelier Martin. Les entreprises, les chiffres, les statuts et les réponses sont des exemples. Les prix des outils sont publics (onglet Crédits).",
+
+  // Bannière façon profil LinkedIn / site du client : reprend son accroche, ses mots-clés et son style
+  banniere: {
+    titreAvant: "Remplir ton carnet de",
+    motCle: "chantiers",
+    titreApres: "avec les pros de Lyon",
+    piliers: ["Réalisations", "Leads", "Emails", "Relances", "Bilan"],
+    initiales: "MM",
+    nom: "Marc Martin",
+    titrePro: "Cuisiniste · Cuisines sur mesure, pose comprise · Lyon",
+    citation: "« Du sur-mesure, posé dans les temps. » (exemple)",
+    decor: "courbe" // "courbe" (graphique + boussole), "montagnes", "vagues" ou "aucun"
+  },
+
+  accueil: { titre: "Lance ta semaine de prospection", texte: "Un clic : l'agent 1 publie tes réalisations, l'agent 2 trouve des entreprises, l'agent 3 écrit les emails, l'agent 4 relance, l'agent 5 fait le bilan. Toi, tu valides et tu réponds.", bouton: "Lancer mes agents" },
+
+  // Les outils : ce que les agents en font, et ce que ça coûte (détail dans l'onglet Crédits)
   connexions: [
-    { nom: "Gmail", initiale: "G", compte: "contact@atelier-martin.fr", role: "Les emails partent de ta boîte, dans « Envoyés »." },
-    { nom: "Google Sheets", initiale: "S", compte: "Fichier « Prospects 2027 »", role: "La liste des leads et leur statut." },
-    { nom: "Google Maps", initiale: "M", compte: "Recherche publique", role: "Trouve les entreprises de ta zone." }
-    // etat: "à brancher" pour un outil que le client n'a pas encore (affiché en orange)
+    { nom: "Gmail", initiale: "G", compte: "contact@atelier-martin.fr (exemple)", role: "Les emails partent de ta boîte, dans « Envoyés ». Les réponses arrivent chez toi.", cout: "Déjà payé" },
+    { nom: "Google Sheets", initiale: "S", compte: "Fichier « Prospects 2027 »", role: "La liste des entreprises et leur statut, mise à jour par les agents.", cout: "Gratuit" },
+    { nom: "Buffer", initiale: "B", compte: "Publication programmée", role: "Publie tes réalisations sur Instagram et LinkedIn à l'heure prévue.", cout: "Gratuit" },
+    { nom: "OpenRouter", initiale: "O", compte: "L'IA qui écrit", role: "Écrit les posts, les emails, les relances et le bilan.", cout: "Crédits (exemple)" },
+    { nom: "Trigger.dev", initiale: "T", compte: "Le réveil des agents", role: "Lance chaque agent à son heure, tout seul.", cout: "Gratuit" },
+    { nom: "Google Maps", initiale: "M", compte: "Recherche publique", role: "Trouve les entreprises de ta zone.", cout: "À chiffrer", etat: "à brancher" }
   ],
-  // Les réglages : ils sont envoyés à Claude à chaque génération, donc modifiables en direct pendant la démo
+
   reglages: [
     { id: "cible", label: "Ta cible", valeur: "Architectes d'intérieur et agences immobilières, Lyon et alentours" },
     { id: "offre", label: "Ce que tu proposes", valeur: "Cuisines sur mesure, pose comprise, devis en 48 h" },
     { id: "ton", label: "Ton des messages", valeur: "Vouvoiement, simple, chaleureux, 6 lignes maximum, pas de jargon" },
     { id: "signature", label: "Signature", valeur: "Marc Martin, Atelier Martin" },
-    { id: "regles", label: "Règles", valeur: "Rien ne part sans ma validation. Toujours proposer de se désinscrire. Ne jamais inventer un fait sur l'entreprise." }
+    { id: "regles", label: "Règles", valeur: "Rien ne part sans ma validation au début. Toujours proposer de se désinscrire. Ne jamais inventer un fait sur l'entreprise. 2 relances maximum." }
   ],
+
   activite: [
-    { quand: "Aujourd'hui 8:00", texte: "Agent 1 a trouvé 12 nouveaux leads (exemple)" },
-    { quand: "Aujourd'hui 8:05", texte: "Agent 2 a préparé 12 brouillons dans Gmail, en attente de ta validation" },
-    { quand: "Hier 17:40", texte: "Studio Lumen a répondu : rendez-vous jeudi (exemple)" },
-    { quand: "Hier 9:00", texte: "Agent 3 a relancé 5 prospects sans réponse depuis 3 jours" }
+    { quand: "Lundi 8:00", texte: "Agent 2 a trouvé 12 nouvelles entreprises (exemple)" },
+    { quand: "Lundi 8:05", texte: "Agent 3 a préparé 12 brouillons dans Gmail, en attente de ta validation (exemple)" },
+    { quand: "Mardi 17:40", texte: "Studio Lumen a répondu : rendez-vous jeudi (exemple)" },
+    { quand: "Mercredi 9:00", texte: "Agent 4 a relancé 5 prospects sans réponse depuis 3 jours (exemple)" }
   ],
+  // Petits événements qui arrivent « en direct » sur le tableau de bord (toujours marqués exemple)
+  enDirect: [
+    "Le Facteur a envoyé un email à une agence de Villeurbanne (exemple)",
+    "Le Relanceur a vu une réponse : relances arrêtées pour ce prospect (exemple)",
+    "La Plume a programmé ta réalisation de jeudi 18 h sur Buffer (exemple)",
+    "Le Détective a écarté une entreprise déjà dans ton fichier (exemple)",
+    "L'Analyste a noté : les emails qui citent un projet récent ont deux fois plus de réponses (exemple)"
+  ],
+
   agents: [
     {
+      id: "posts", nom: "Publier mes réalisations", vue: "composer", actif: true,
+      role: "Écrit tes posts à partir de tes photos de chantier, dans ton ton, avec l'image à ta charte.",
+      outils: ["OpenRouter", "Buffer"], stat: { valeur: "2", libelle: "posts prêts à valider (exemple)" },
+      // Le petit employé animé : anim = plume | loupe | facteur | relance | analyste | bulle
+      equipe: { surnom: "La Plume", anim: "plume", repos: "En pause · prochain post lundi 7 h", travail: ["Je regarde tes photos de chantier…", "Je cherche l'accroche…", "J'écris dans ton style…", "Je prépare l'image…"], fini: "2 posts et leurs images t'attendent" },
+      attente: "Rédaction du post et de son image",
+      ctaTitre: "Tes réalisations publiées sans y passer tes soirées", ctaTexte: "Choisis un type de post, clique : le texte s'écrit dans ton ton et l'image arrive à ta charte. Tu modifies si besoin, puis tu programmes.",
+      titreZone: "Nouveau post", bouton: "Écrire le post", libelleProgrammer: "Valider et programmer", prochainCreneau: "Jeudi 18:00",
+      profil: { nom: "Marc Martin", titre: "Cuisiniste · Atelier Martin", initiales: "MM" },
+      types: [
+        { nom: "Avant / après", aide: "Un chantier terminé, raconté en 5 lignes.", consigne: "Raconte un chantier avant/après, concret, avec un détail technique." },
+        { nom: "Conseil", aide: "Un conseil utile aux architectes et aux agences.", consigne: "Donne un conseil pratique sur l'aménagement d'une cuisine." }
+      ],
+      champs: [{ id: "idee", label: "Le chantier ou l'idée du moment", valeur: "", long: true }],
+      visuels: {
+        "Avant / après": { sur: "Avant / après", titre: "Une cuisine des années 80, transformée en 6 jours.", haut: true },
+        "Conseil": { sur: "Le conseil du cuisiniste", titre: "L'îlot central : 3 erreurs à éviter.", haut: false }
+      },
+      exemples: {
+        "Avant / après": "Une cuisine des années 80, fermée et sombre. Six jours plus tard : ouverte sur le séjour, plan en chêne massif, rangements jusqu'au plafond.\n\nLe détail qui a tout changé : décaler l'évier de 40 cm pour libérer la vue sur le jardin.\n\nMerci à l'agence qui nous a fait confiance sur ce chantier à Caluire (exemple).\n\nVous avez un bien à rénover ? On en parle.",
+        "Conseil": "L'îlot central fait rêver. Mais trois erreurs reviennent souvent :\n\n→ moins de 90 cm de passage autour : on se croise mal ;\n→ une plaque sans hotte adaptée : l'odeur envahit le séjour ;\n→ aucune prise prévue : on tire des rallonges.\n\nUn îlot se dessine avant de se commander.\n\nArchitectes, agences : quel est le piège que vous voyez le plus ?"
+      },
+      consigne: "Tu écris un post pour Marc Martin, cuisiniste à Lyon. Ton simple et concret, vouvoiement, 80 à 150 mots, une accroche en première ligne, une question à la fin. Pas d'emojis en série, pas de tournures typiques d'IA. N'invente aucun fait sur une personne ou une entreprise.",
+      planning: [{ quand: "Mardi 18:00", titre: "Avant / après · Cuisine ouverte à Caluire (exemple)" }],
+      fiche: {
+        lancement: "Automatique + manuel",
+        quand: "Automatique le lundi à 7 h (2 posts par semaine). Ou manuel quand tu veux : tu choisis un type de post et tu cliques.",
+        recoit: ["Le type de post (avant/après, conseil)", "Facultatif : le chantier ou l'idée du moment"],
+        fixe: ["Tes anciens posts et ton site : ton style, tes mots", "Ta charte (couleurs, logo) pour l'image", "Ta cible, ton offre, tes règles (onglet Réglages)"],
+        variable: ["Les photos du chantier de la semaine", "Les sujets déjà publiés, pour ne pas te répéter", "Les posts qui ont le mieux marché (donnés par l'agent 5)"],
+        rend: ["Un post complet : accroche, texte, question finale", "Son image à ta charte", "Une place dans ton planning, publiée par Buffer"],
+        cout: "Quelques centimes par post (crédits OpenRouter, exemple). Publication par Buffer : gratuit.",
+        validation: true,
+        validationTexte: "À valider par toi avant publication. Rien ne part sans toi."
+      }
+    },
+    {
       id: "leads", nom: "Trouver des leads", vue: "table", actif: true,
-      // Le grand bouton de l'écran, et ce qui s'affiche pendant qu'il travaille
-      bouton: "Chercher des leads", attente: "Recherche sur Google Maps", ctaTitre: "Trouve tes prochains clients", ctaTexte: "L'agent cherche les entreprises de ta cible à Lyon et les range dans ton Google Sheets.", apres: "Terminé. Clique sur « Préparer l'email » pour voir l'agent 2 écrire.", libelleLignes: "entreprises trouvées",
-      role: "Cherche chaque matin les entreprises de ta cible et les range dans ton Google Sheets.",
-      outils: ["Google Maps", "Google Sheets"], stat: { valeur: "12", libelle: "leads cette semaine (exemple)" },
+      role: "Cherche chaque semaine les entreprises de ta cible et les range dans ton Google Sheets.",
+      outils: ["Google Maps", "Google Sheets"], stat: { valeur: "12", libelle: "entreprises trouvées cette semaine (exemple)" },
+      equipe: { surnom: "Le Détective", anim: "loupe", repos: "En veille · prochain lot lundi 8 h", travail: ["Je fouille Google Maps…", "Je lis les sites des agences…", "Je vérifie ton fichier…", "J'écarte les doublons…"], fini: "12 entreprises trouvées" },
+      bouton: "Chercher des leads", attente: "Recherche sur Google Maps", ctaTitre: "Trouve tes prochains clients", ctaTexte: "L'agent cherche les entreprises de ta cible à Lyon, écarte celles que tu as déjà contactées et te dit pourquoi chacune.", apres: "Terminé. Clique sur « Préparer l'email » pour voir l'agent 3 écrire.", libelleLignes: "entreprises trouvées",
       colonnes: ["Entreprise", "Ville", "Pourquoi elle", "Statut"],
       lignes: [
-        { cells: ["Studio Lumen", "Lyon 6e", "Agence d'archi d'intérieur, 3 projets cuisine sur son site", "Email prêt"], statut: "ok" },
-        { cells: ["Maison Rive Droite", "Villeurbanne", "Agence immobilière, biens à rénover en vitrine", "Nouveau"], statut: "new" },
-        { cells: ["Atelier Ocre", "Lyon 2e", "Architecte, publie des avant/après", "Nouveau"], statut: "new" },
-        { cells: ["Immo Saône", "Caluire", "Agence, beaucoup d'appartements anciens", "Relancé"], statut: "warn" }
+        { cells: ["Studio Lumen", "Lyon 6e", "Agence d'archi d'intérieur, 3 projets cuisine sur son site (exemple)", "Email prêt"], statut: "ok" },
+        { cells: ["Maison Rive Droite", "Villeurbanne", "Agence immobilière, biens à rénover en vitrine (exemple)", "Nouveau"], statut: "new" },
+        { cells: ["Atelier Ocre", "Lyon 2e", "Architecte, publie des avant/après (exemple)", "Nouveau"], statut: "new" },
+        { cells: ["Immo Saône", "Caluire", "Agence, beaucoup d'appartements anciens (exemple)", "Relancé"], statut: "warn" }
       ],
-      action: { libelle: "Préparer l'email", vers: "emails" }
+      note: "Exemple fictif. Pour un vrai client : 10 à 15 vraies entreprises de sa cible, trouvées sur des sources publiques, avec la source.",
+      action: { libelle: "Préparer l'email", vers: "emails" },
+      fiche: {
+        lancement: "Automatique + manuel",
+        quand: "Automatique chaque lundi à 8 h. Ou manuel : « Chercher des leads » quand tu veux un nouveau lot.",
+        recoit: ["Tes critères : zone, type d'entreprise", "Le nombre d'entreprises voulu"],
+        fixe: ["La description de ta cible (onglet Réglages)", "Ton fichier : les entreprises déjà contactées sont écartées"],
+        variable: ["Les résultats Google Maps du jour", "Le site de chaque entreprise (projets récents, actualité)"],
+        rend: ["Une liste d'entreprises avec la raison du choix", "Le statut de chacune, mis à jour au fil des agents"],
+        cout: "Recherche : à chiffrer selon l'outil. Tri : quelques centimes par entreprise (crédits OpenRouter, exemple).",
+        validation: false,
+        validationTexte: "Pas de validation obligatoire. Tu peux retirer une ligne ; sinon le lot passe à l'agent 3."
+      }
     },
     {
       id: "emails", nom: "Préparer les emails", vue: "inbox", actif: true,
+      role: "Écrit un email personnalisé pour chaque entreprise. Il attend ta validation dans tes brouillons Gmail.",
+      outils: ["Gmail", "OpenRouter"], stat: { valeur: "12", libelle: "brouillons à valider (exemple)" },
+      equipe: { surnom: "Le Facteur", anim: "facteur", repos: "Prêt · tournée chaque jour à 9 h", travail: ["Je lis le site de l'entreprise…", "J'écris l'email…", "Je vérifie le ton…", "Je range dans tes brouillons…"], fini: "Emails prêts à valider" },
       bouton: "Préparer les emails", attente: "Rédaction", ctaTitre: "Un email personnalisé pour chaque entreprise", ctaTexte: "Ils arrivent dans tes brouillons Gmail. Tu lis, tu corriges si besoin, tu valides.",
-      role: "Écrit un email personnalisé pour chaque lead. Il attend ta validation dans tes brouillons Gmail.",
-      outils: ["Gmail"], stat: { valeur: "12", libelle: "brouillons à valider" },
-      boite: "Brouillons · contact@atelier-martin.fr",
-      consigne: "Écris un premier email de prospection pour l'entreprise ci-dessous. Objet court. 6 lignes maximum. Une phrase qui montre que tu connais l'entreprise (seulement à partir des infos données), puis l'offre, puis une question simple pour un échange de 10 minutes. Termine par la signature et une phrase pour se désinscrire.",
+      boite: "Brouillons · contact@atelier-martin.fr (exemple)",
+      consigne: "Écris un premier email de prospection pour l'entreprise ci-dessous. Objet court. 6 lignes maximum. Une phrase qui montre que tu connais l'entreprise (seulement à partir des infos données), puis l'offre, puis une question simple pour un échange de 10 minutes. Termine par la signature et une phrase pour se désinscrire. N'invente aucun fait sur la personne ou l'entreprise à qui tu écris.",
+      modele: "Bonjour,\n\nJe me permets de vous écrire car {nom} travaille sur des projets où la cuisine compte.\n\nNous fabriquons et posons des cuisines sur mesure à Lyon, avec un devis en 48 h.\n\nUn échange de 10 minutes la semaine prochaine ?\n\nMarc Martin, Atelier Martin\nPour ne plus recevoir de message de notre part, répondez simplement « stop ».",
+      objetModele: "Vos projets cuisine · {nom}",
       messages: [
-        { a: "Studio Lumen", email: "contact@studio-lumen.fr", objet: "Vos projets cuisine à Lyon 6e", statut: "À valider",
-          corps: "Bonjour,\n\nJ'ai vu les trois projets cuisine présentés sur votre site, en particulier la rénovation du quai Saint-Antoine.\n\nNous fabriquons et posons des cuisines sur mesure à Lyon, avec un devis en 48 h. Si vous cherchez un artisan fiable pour vos prochains chantiers, je serais ravi d'en parler 10 minutes.\n\nUn créneau la semaine prochaine vous irait ?\n\nMarc Martin, Atelier Martin\nPour ne plus recevoir de message de notre part, répondez simplement « stop »." },
-        { a: "Maison Rive Droite", email: "agence@maisonrivedroite.fr", objet: "Biens à rénover : une cuisine qui fait vendre", statut: "À valider",
-          corps: "Bonjour,\n\nPlusieurs biens de votre vitrine sont à rafraîchir, et la cuisine est souvent ce qui fait hésiter les acheteurs.\n\nNous proposons des cuisines sur mesure, posées, avec un devis en 48 h, pour vos clients vendeurs comme pour les acquéreurs.\n\nOn en parle 10 minutes cette semaine ?\n\nMarc Martin, Atelier Martin\nPour ne plus recevoir de message de notre part, répondez simplement « stop »." }
-      ]
+        { a: "Studio Lumen", email: "contact@studio-lumen.fr (exemple)", objet: "Vos projets cuisine à Lyon 6e", statut: "À valider",
+          corps: "Bonjour,\n\nJ'ai vu les trois projets cuisine présentés sur votre site.\n\nNous fabriquons et posons des cuisines sur mesure à Lyon, avec un devis en 48 h. Si vous cherchez un artisan fiable pour vos prochains chantiers, je serais ravi d'en parler 10 minutes.\n\nUn créneau la semaine prochaine vous irait ?\n\nMarc Martin, Atelier Martin\nPour ne plus recevoir de message de notre part, répondez simplement « stop »." },
+        { a: "Maison Rive Droite", email: "agence@maisonrivedroite.fr (exemple)", objet: "Biens à rénover : une cuisine qui fait vendre", statut: "À valider",
+          corps: "Bonjour,\n\nPlusieurs biens de votre vitrine sont à rafraîchir, et la cuisine est souvent ce qui fait hésiter les acheteurs.\n\nNous proposons des cuisines sur mesure, posées, avec un devis en 48 h, pour vos clients vendeurs comme pour les acquéreurs.\n\nOn en parle 10 minutes cette semaine ?\n\nMarc Martin, Atelier Martin\nPour ne plus recevoir de message de notre part, répondez simplement « stop »." },
+        { a: "Atelier Ocre", email: "bonjour@atelier-ocre.fr (exemple)", objet: "Vos avant/après et nos cuisines", statut: "À valider",
+          corps: "Bonjour,\n\nVos publications avant/après montrent des rénovations très soignées.\n\nQuand un projet comprend une cuisine, nous pouvons la fabriquer et la poser sur mesure, avec un devis en 48 h.\n\nÇa vous dit d'en parler 10 minutes ?\n\nMarc Martin, Atelier Martin\nPour ne plus recevoir de message de notre part, répondez simplement « stop »." }
+      ],
+      fiche: {
+        lancement: "Automatique",
+        quand: "Automatique chaque jour ouvré à 9 h, pour les nouvelles entreprises trouvées par l'agent 2.",
+        recoit: ["Les entreprises trouvées par l'agent 2"],
+        fixe: ["Ton offre, ton ton, ta signature, tes règles", "Les règles CNIL de l'email B2B : se présenter, permettre de se désinscrire"],
+        variable: ["Le site et les projets récents de l'entreprise"],
+        rend: ["Un email personnalisé dans tes brouillons Gmail", "Le statut mis à jour dans ton Google Sheets"],
+        cout: "Envoi depuis ta boîte : rien de plus. Rédaction : quelques centimes par email (crédits OpenRouter, exemple).",
+        validation: true,
+        validationTexte: "Le premier lot est à valider par toi. Ensuite, tu peux laisser l'agent envoyer seul. Les réponses, c'est toujours toi."
+      }
     },
     {
       id: "relances", nom: "Relancer", vue: "sequence", actif: true,
-      bouton: "Lancer les relances", attente: "Relance", ctaTitre: "Personne n'est oublié", ctaTexte: "Les prospects sans réponse sont relancés au bon moment. Tout s'arrête dès qu'ils répondent.",
       role: "Relance les prospects qui n'ont pas répondu, et s'arrête dès qu'ils répondent.",
-      outils: ["Gmail"], stat: { valeur: "5", libelle: "relances cette semaine (exemple)" },
+      outils: ["Gmail", "OpenRouter"], stat: { valeur: "5", libelle: "relances cette semaine (exemple)" },
+      equipe: { surnom: "Le Relanceur", anim: "relance", repos: "Surveille les réponses · passage à 10 h", travail: ["Je regarde qui n'a pas répondu…", "J'attends le bon délai…", "J'écris une relance légère…", "Quelqu'un a répondu : je m'arrête…"], fini: "1 prospect a répondu, à toi de jouer" },
+      bouton: "Lancer les relances", attente: "Relance", ctaTitre: "Personne n'est oublié", ctaTexte: "Les prospects sans réponse sont relancés au bon moment. Tout s'arrête dès qu'ils répondent.",
       etapes: [
-        { delai: "3", canal: "Email", modele: "Petite relance : avez-vous pu lire mon message ? Je reste disponible pour un échange de 10 minutes." },
-        { delai: "7", canal: "Email", modele: "Je vous partage un exemple de cuisine posée le mois dernier, au cas où ça parle à un de vos clients." },
-        { delai: "14", canal: "Email", modele: "Dernier message de ma part : si le sujet revient, je reste joignable." }
+        { titre: "Relance 1", delai: "3", canal: "Email", modele: "Petite relance : avez-vous pu lire mon message ? Je reste disponible pour un échange de 10 minutes." },
+        { titre: "Relance 2", delai: "7", canal: "Email", modele: "Je vous partage un exemple de cuisine posée le mois dernier, au cas où ça parle à un de vos clients." }
       ],
       suivis: [
-        { nom: "Immo Saône", etape: "Relance 1 envoyée", statut: "warn" },
-        { nom: "Studio Lumen", etape: "A répondu, relances arrêtées", statut: "ok" }
-      ]
+        { nom: "Immo Saône", etape: "Relance 1 envoyée (exemple)", statut: "warn" },
+        { nom: "Studio Lumen", etape: "A répondu, relances arrêtées (exemple)", statut: "ok" }
+      ],
+      fiche: {
+        lancement: "Automatique",
+        quand: "Automatique chaque jour à 10 h, pour les prospects sans réponse à J+3 puis J+7.",
+        recoit: ["Les emails restés sans réponse"],
+        fixe: ["Tes règles : 2 relances maximum, ton léger"],
+        variable: ["L'historique de l'échange avec ce prospect", "Ta dernière réalisation publiée, comme prétexte de relance"],
+        rend: ["Une relance courte, envoyée au bon moment", "Une alerte pour toi dès qu'un prospect répond (et l'agent s'arrête)"],
+        cout: "Envoi depuis ta boîte : rien de plus. Rédaction : moins d'un centime par relance (crédits OpenRouter, exemple).",
+        validation: false,
+        validationTexte: "Pas de validation : les textes et les délais sont fixés une fois, ici. Tu peux les modifier à tout moment."
+      }
+    },
+    {
+      id: "bilan", nom: "Suivre les résultats", vue: "stats", actif: true,
+      role: "Te montre chaque semaine ce que l'outil te rapporte, jusqu'aux rendez-vous obtenus, et propose des ajustements.",
+      outils: ["Google Sheets", "OpenRouter"], stat: { valeur: "3", libelle: "rendez-vous ce mois (exemple)" },
+      equipe: { surnom: "L'Analyste", anim: "analyste", repos: "Prochain bilan vendredi 17 h", travail: ["Je compte les emails envoyés…", "Je mesure les réponses…", "Je compare avec la semaine dernière…", "Je prépare mes conseils…"], fini: "Bilan prêt (exemple)" },
+      bouton: "Faire le bilan", attente: "Calcul des résultats", ctaTitre: "Tu vois ce que ça te rapporte", ctaTexte: "Chaque semaine : les emails envoyés, les réponses et les rendez-vous obtenus.", apres: "Bilan à jour.",
+      titreZone: "Cette semaine", titreGraph: "De l'email au rendez-vous (exemple)",
+      cartes: [
+        { valeur: "48", libelle: "emails envoyés (exemple)" },
+        { valeur: "9", libelle: "réponses (exemple)" },
+        { valeur: "3", libelle: "rendez-vous obtenus (exemple)" }
+      ],
+      barres: [
+        { label: "Emails envoyés", valeur: 48 },
+        { label: "Réponses", valeur: 9 },
+        { label: "Rendez-vous", valeur: 3 }
+      ],
+      decisions: [
+        "Les emails qui citent un projet récent ont deux fois plus de réponses : l'appliquer partout ? (exemple)",
+        "Les agences de Villeurbanne répondent le plus : augmenter leur part ? (exemple)"
+      ],
+      note: "Tous les chiffres de cet écran sont des exemples.",
+      fiche: {
+        lancement: "Automatique + manuel",
+        quand: "Automatique chaque vendredi à 17 h. Ou manuel : « Faire le bilan » quand tu veux.",
+        recoit: ["Les emails envoyés, les réponses, les rendez-vous obtenus"],
+        fixe: ["Ton objectif : des rendez-vous avec des architectes et des agences", "Les bilans des semaines précédentes"],
+        variable: ["Les emails qui ont eu des réponses, et ceux qui n'en ont pas eu"],
+        rend: ["Un bilan de la semaine en chiffres", "Des ajustements proposés pour les autres agents"],
+        cout: "Quelques centimes par bilan (crédits OpenRouter, exemple).",
+        validation: true,
+        validationTexte: "Les ajustements sont à valider par toi avant d'être appliqués aux autres agents."
+      }
     }
-  ]
+  ],
+
+  // Onglet Crédits : ce que le client paie, outil par outil.
+  // Prix VÉRIFIÉS sur les pages de tarifs officielles le jour de la génération (lien dans source), coûts par action = estimations.
+  credits: {
+    maj: "EXEMPLE : prix à vérifier sur les pages officielles le jour de la génération. Les volumes et les coûts par action sont des estimations.",
+    resume: [
+      { valeur: "0 €", libelle: "d'abonnement fixe (outils déjà payés ou gratuits) (exemple)" },
+      { valeur: "≈ 5 $", libelle: "par mois de crédits IA à recharger (estimation, exemple)" },
+      { valeur: "À chiffrer", libelle: "recherche d'entreprises sur Google Maps" }
+    ],
+    outils: [
+      { nom: "OpenRouter", initiale: "O", type: "Crédits à recharger", classe: "new", prix: "≈ 5 $/mois (exemple)", sert: "L'IA qui écrit les posts, les emails, les relances et le bilan.", agents: "Tous", detail: "Pas d'abonnement : tu achètes des crédits à l'avance et chaque action en consomme un peu. Des frais s'appliquent à chaque achat de crédits (voir la page officielle).", afaire: "Compte à ton nom, première recharge, recharge automatique conseillée.", source: "https://openrouter.ai/models" },
+      { nom: "Buffer", initiale: "B", type: "Gratuit", classe: "ok", prix: "0 € (exemple)", sert: "Publie tes posts validés à l'heure prévue.", agents: "Agent 1", detail: "L'offre gratuite suffit pour quelques posts par semaine (limites à vérifier sur la page officielle).", afaire: "Compte gratuit, connexion de tes réseaux.", source: "https://buffer.com/pricing" },
+      { nom: "Trigger.dev", initiale: "T", type: "Gratuit", classe: "ok", prix: "0 € (exemple)", sert: "Lance chaque agent à son heure, tout seul.", agents: "Tous", detail: "L'offre gratuite inclut un petit crédit d'usage chaque mois (à vérifier sur la page officielle).", afaire: "Rien : on le crée à ton nom à la livraison.", source: "https://trigger.dev/pricing" },
+      { nom: "Gmail · Google Sheets", initiale: "G", type: "Déjà payé", classe: "", prix: "Inchangé", sert: "Ta boîte mail et ton fichier de prospects.", agents: "Agents 2 à 5", detail: "Rien à ajouter.", afaire: "Donner l'accès aux agents à la livraison.", source: "" }
+    ],
+    actions: [
+      { action: "Écrire un post", agent: "Agent 1", unitaire: "≈ 0,05 $ (exemple)", volume: "8 posts", total: "≈ 0,40 $" },
+      { action: "Trier une entreprise trouvée", agent: "Agent 2", unitaire: "≈ 0,01 $ (exemple)", volume: "50", total: "≈ 0,50 $" },
+      { action: "Écrire un email", agent: "Agent 3", unitaire: "≈ 0,01 $ (exemple)", volume: "200", total: "≈ 2,00 $" },
+      { action: "Écrire une relance", agent: "Agent 4", unitaire: "≈ 0,005 $ (exemple)", volume: "150", total: "≈ 0,75 $" },
+      { action: "Faire le bilan", agent: "Agent 5", unitaire: "≈ 0,10 $ (exemple)", volume: "4", total: "≈ 0,40 $" }
+    ],
+    totalLigne: "≈ 4 $",
+    totalActions: "≈ 4 $ par mois. On compte 5 $ avec la marge (exemple).",
+    baseCalcul: "Base de calcul : le prix du modèle d'écriture sur OpenRouter (par million de « tokens », des morceaux de mots, lus et écrits), multiplié par ce que lit et écrit chaque action. L'envoi depuis la boîte du client ne coûte rien de plus.",
+    recharge: { solde: 9.4, seuil: 3, montant: 10, frais: 0.055, consoMois: 4 }
+  }
 };
 // ===============================================================
 
@@ -352,19 +712,20 @@ async function generer(prompt, el, secours) {
 // --- Barre latérale ---
 $("#logo").textContent = DEMO.app.initiales; $("#app-nom").textContent = DEMO.app.nom; $("#app-sous").textContent = DEMO.app.sousTitre;
 $("#foot").textContent = DEMO.pied;
-const pages = [{ id: "accueil", nom: "Tableau de bord" }, ...DEMO.agents.map((a, i) => ({ ...a, n: i + 1, agent: a })), { id: "reglages", nom: "Réglages" }, { id: "connexions", nom: "Connexions" }];
+$("#nb-agents").textContent = `${DEMO.agents.length} agents en ligne`;
+const pages = [{ id: "accueil", nom: "Tableau de bord" }, ...DEMO.agents.map((a, i) => ({ ...a, n: i + 1, agent: a })), { id: "reglages", nom: "Réglages" }, { id: "connexions", nom: "Connexions" }, { id: "credits", nom: "Crédits" }];
 let courant = "accueil";
 function nav() {
   const n = $("#nav"); n.textContent = "";
   for (const p of pages) {
     n.append(h("button", { type: "button", "aria-current": p.id === courant ? "page" : false, onclick: () => aller(p.id) },
-      h("span", { class: "num", text: p.n || (p.id === "accueil" ? "·" : p.id === "reglages" ? "⚙" : "↔") }),
+      h("span", { class: "num", text: p.n || (p.id === "accueil" ? "·" : p.id === "reglages" ? "⚙" : p.id === "credits" ? "€" : "↔") }),
       h("span", { text: p.n ? `Agent ${p.n} · ${p.nom}` : p.nom }),
       p.n ? h("span", { class: "meta" }, h("span", { class: "dot" + (p.actif ? " on" : "") })) : null));
   }
 }
 const brancher = (c) => c.etat === "à brancher";
-for (const c of DEMO.connexions) $("#tools").append(h("div", { class: "tool" }, h("i", { text: c.initiale }), h("span", { text: c.nom }), h("small", { class: brancher(c) ? "todo" : "", text: brancher(c) ? "à brancher" : "connecté" })));
+for (const c of DEMO.connexions) $("#tools").append(h("div", { class: "tool" }, h("i", { text: c.initiale }), h("span", { text: c.nom }), h("small", { class: brancher(c) ? "todo" : "", text: brancher(c) ? "à brancher" : (c.cout && c.cout !== "—" ? c.cout : "connecté") })));
 
 function aller(id, apres) {
   courant = id; nav();
@@ -373,7 +734,13 @@ function aller(id, apres) {
   if (id === "accueil") vueAccueil(v);
   else if (id === "reglages") vueReglages(v);
   else if (id === "connexions") vueConnexions(v);
-  else ({ table: vueTable, inbox: vueInbox, composer: vueComposer, sequence: vueSequence, chat: vueChat, stats: vueStats }[p.vue] || vueTable)(v, p.agent, p.n);
+  else if (id === "credits") vueCredits(v);
+  else {
+    agentCourant = p.agent;
+    ({ table: vueTable, inbox: vueInbox, composer: vueComposer, sequence: vueSequence, chat: vueChat, stats: vueStats }[p.vue] || vueTable)(v, p.agent, p.n);
+    agentCourant = null;
+    const f = fiche(p.agent); if (f) { const c = v.querySelector(".cta"); c ? c.after(f) : v.prepend(f); }
+  }
   if (apres) apres();
   window.scrollTo({ top: 0 });
 }
@@ -383,40 +750,142 @@ const outilsChips = (a) => h("div", { class: "uses" }, (a.outils || []).map((o) 
 function cta(titre, texte, libelle, action) {
   const b = h("button", { class: "btn primary big", type: "button", text: libelle });
   const etat = h("p", { class: "cta-etat", "aria-live": "polite" });
-  b.onclick = async () => { b.disabled = true; await action(etat, b); b.disabled = false; };
-  return { el: h("section", { class: "cta" }, h("div", {}, h("h2", { text: titre }), h("p", { text: texte })), h("div", { class: "cta-go" }, b, etat)), bouton: b, etat };
+  const emp = agentCourant ? employe(agentCourant, { grand: true }) : null;
+  b.onclick = async () => { b.disabled = true; emp?.travailler(); await action(etat, b); emp?.finir(); b.disabled = false; };
+  return { el: h("section", { class: "cta" }, emp ? emp.el : null, h("div", {}, h("h2", { text: titre }), h("p", { text: texte })), h("div", { class: "cta-go" }, b, etat)), bouton: b, etat };
+}
+
+// --- Les petits employés animés ---
+const DESSINS = {
+  plume: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="papier" x="9" y="7" width="40" height="50" rx="5"/><line class="ligne l1" x1="16" y1="20" x2="42" y2="20"/><line class="ligne l2" x1="16" y1="30" x2="40" y2="30"/><line class="ligne l3" x1="16" y1="40" x2="33" y2="40"/><g class="crayon"><g transform="rotate(-45)"><rect x="0" y="-3" width="20" height="6" rx="1.5" class="bois"/><path d="M0 -3 L-6 0 L0 3 Z" class="mine"/><rect x="17" y="-3" width="4" height="6" rx="1" class="gomme"/></g></g></svg>`,
+  loupe: `<svg viewBox="0 0 64 64" aria-hidden="true">${[0,1,2].map((r)=>[0,1,2].map((c)=>`<rect class="cab" style="animation-delay:${(r*3+c)*0.27}s" x="${10+c*16}" y="${10+r*16}" width="12" height="12" rx="2"/>`).join("")).join("")}<g class="loupe"><circle cx="0" cy="0" r="8" class="verre"/><line x1="6" y1="6" x2="13" y2="13" class="manche"/></g></svg>`,
+  facteur: `<svg viewBox="0 0 64 64" aria-hidden="true"><line class="trace" x1="6" y1="44" x2="58" y2="20"/><g class="lettre"><rect x="-11" y="-7" width="22" height="14" rx="2" class="enveloppe"/><path d="M-11 -7 L0 2 L11 -7" class="rabat"/></g><circle class="boite" cx="54" cy="18" r="5"/></svg>`,
+  relance: `<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="onde o1" cx="32" cy="34" r="20"/><circle class="onde o2" cx="32" cy="34" r="20"/><circle class="cadran" cx="32" cy="34" r="17"/><line class="aiguille" x1="32" y1="34" x2="32" y2="22"/><line class="petite" x1="32" y1="34" x2="40" y2="34"/><g class="cloche"><path d="M26 12 Q32 2 38 12 L39 15 L25 15 Z"/></g></svg>`,
+  bulle: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="b1" x="6" y="10" width="34" height="20" rx="8"/><rect class="b2" x="24" y="34" width="34" height="20" rx="8"/><circle class="dot d1" cx="35" cy="44" r="2.6"/><circle class="dot d2" cx="41" cy="44" r="2.6"/><circle class="dot d3" cx="47" cy="44" r="2.6"/></svg>`,
+  analyste: `<svg viewBox="0 0 64 64" aria-hidden="true"><line class="axe" x1="8" y1="54" x2="58" y2="54"/>${[0,1,2,3].map((i)=>`<rect class="barre" style="animation-delay:${i*0.25}s" x="${12+i*12}" y="${18}" width="8" height="36" rx="2"/>`).join("")}<polyline class="courbe" points="12,40 24,34 36,28 48,16"/></svg>`
+};
+function employe(a, opts = {}) {
+  const parVue = { composer: "plume", table: "loupe", inbox: "facteur", sequence: "relance", stats: "analyste", chat: "bulle" };
+  const e = a.equipe || DEMO.equipe?.[a.id] || { surnom: a.nom, anim: parVue[a.vue] || "loupe", repos: "Prêt", travail: [(a.attente || "Je travaille") + "…"], fini: "Terminé" };
+  e.anim = e.anim || parVue[a.vue] || "loupe";
+  const av = h("div", { class: "emp-av" }); av.innerHTML = DESSINS[e.anim] || "";
+  const bulle = h("div", { class: "emp-bulle", "aria-live": "polite", text: a.fait ? e.fini : e.repos });
+  const el = h("div", { class: "emp " + (a.fait ? "fini" : "repos") + (opts.grand ? " grand" : "") },
+    av, h("div", { class: "emp-txt" }, h("div", { class: "emp-nom" }, h("b", { text: e.surnom }), h("span", { class: "enligne", text: "en ligne" })), bulle));
+  let t = null;
+  return {
+    el,
+    travailler() { clearInterval(t); el.className = "emp travail" + (opts.grand ? " grand" : ""); let i = 0; bulle.textContent = e.travail[0]; t = setInterval(() => { i = (i + 1) % e.travail.length; bulle.textContent = e.travail[i]; }, calme ? 2000 : 900); },
+    attendre() { clearInterval(t); el.className = "emp repos" + (opts.grand ? " grand" : ""); bulle.textContent = "J'attends mon tour…"; },
+    finir() { clearInterval(t); el.className = "emp fini" + (opts.grand ? " grand" : ""); bulle.textContent = "✓ " + e.fini; }
+  };
+}
+let agentCourant = null;
+
+// --- Fiche de l'agent : quand il se lance, ce qu'il reçoit, ce qu'il sait, ce qu'il rend ---
+const liste = (xs) => h("ul", {}, (xs || []).map((x) => h("li", { text: x })));
+const tagsAgent = (f) => h("div", { class: "tags" },
+  h("span", { class: "tag auto", text: "⚙ " + f.lancement }),
+  h("span", { class: "tag " + (f.validation ? "oui" : "non"), text: f.validation ? "✔ Validation par " + T("toi", "vous") : "→ Sans validation" }));
+function fiche(a) {
+  const f = a.fiche; if (!f) return null;
+  return h("section", { class: "panel" },
+    h("header", {}, h("h2", { text: "Comment travaille cet agent" }), h("span", { class: "grow" }), tagsAgent(f)),
+    h("div", { class: "fiche" },
+      h("div", { class: "f-in" }, h("h3", {}, h("i", { text: "↘" }), "Input"),
+        h("div", { class: "lbl2", text: "Quand il se lance" }), h("p", { text: f.quand }),
+        h("div", { class: "lbl2", text: "Ce qu'il reçoit" }), liste(f.recoit)),
+      h("div", { class: "f-ctx" }, h("h3", {}, h("i", { text: "◎" }), "Contexte · ce à quoi il a accès"),
+        h("div", { class: "lbl2" }, h("span", { class: "k fixe", text: "FIXE" }), "toujours le même"), liste(f.fixe),
+        h("div", { class: "lbl2" }, h("span", { class: "k var", text: "VARIABLE" }), "change à chaque tâche"), liste(f.variable)),
+      h("div", { class: "f-out" }, h("h3", {}, h("i", { text: "↗" }), "Output"),
+        h("div", { class: "lbl2", text: "Ce qu'il rend" }), liste(f.rend),
+        f.cout ? h("div", { class: "cout" }, h("b", { text: "Ce que ça coûte" }), f.cout) : null,
+        h("div", { class: "valid " + (f.validation ? "oui" : "non") }, h("b", { text: f.validation ? "Validation avant publication" : "Pas de validation obligatoire" }), f.validationTexte))));
+}
+function resumeAgents() {
+  const tb = h("tbody", {}, DEMO.agents.map((a, i) => { const f = a.fiche || {}; return h("tr", {},
+    h("td", {}, h("b", { text: `${i + 1}. ${a.nom}` }), h("span", { class: "small muted", text: a.role })),
+    h("td", { text: f.quand || "" }),
+    h("td", { text: (f.recoit || []).join(" · ") }),
+    h("td", { text: (f.rend || []).join(" · ") }),
+    h("td", {}, h("span", { class: "status " + (f.validation ? "warn" : "ok"), text: f.validation ? "À valider" : "Automatique" }))); }));
+  return h("section", { class: "panel" }, h("header", {}, h("h2", { text: T("Tes agents en un coup d'œil", "Vos agents en un coup d'œil") }), h("span", { class: "grow" }), h("span", { class: "small muted", text: T("Clique sur un agent pour voir son contexte en détail.", "Cliquez sur un agent pour voir son contexte en détail.") })),
+    h("div", { class: "tw resume" }, h("table", {}, h("thead", {}, h("tr", {}, ["Agent", "Quand il se lance (input)", "Ce qu'il reçoit", "Ce qu'il rend (output)", "Avant publication"].map((c) => h("th", { text: c })))), tb)));
+}
+
+// --- Bannière inspirée du profil LinkedIn (ou du site) du client : données dans DEMO.banniere ---
+const DECORS = {
+  courbe: `<path d="M0 220 L0 160 Q120 130 240 150 T600 130 L600 220Z" fill="var(--ban-decor)" opacity=".45"/>
+    <polyline points="120,150 170,138 210,142 250,118 290,124 330,96 370,104 410,78 450,86 490,60 540,66 590,40" fill="none" stroke="var(--gold)" stroke-width="1.6" opacity=".85"/>
+    ${[[250,118],[330,96],[410,78],[490,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="var(--gold)"/>`).join("")}
+    <g transform="translate(520 120)" opacity=".75" stroke="var(--gold)" fill="none"><circle r="44" stroke-width="1"/><circle r="36" stroke-width=".6"/>
+      <path d="M0 -40 L6 0 L0 40 L-6 0Z" fill="var(--gold)" stroke="none" opacity=".8"/><path d="M-40 0 L0 5 L40 0 L0 -5Z" fill="var(--gold)" stroke="none" opacity=".45"/>
+      <g class="aiguille-boussole"><path d="M0 -30 L4 0 L0 30 L-4 0Z" fill="var(--ban-ink)" stroke="none"/></g></g>`,
+  montagnes: `<path d="M0 220 L0 150 Q80 110 150 135 T300 115 T450 95 T600 120 L600 220Z" fill="var(--ban-decor)" opacity=".45"/>
+    <path d="M0 220 L0 175 Q120 140 220 165 T420 140 T600 160 L600 220Z" fill="var(--ban-decor)" opacity=".65"/>
+    <path d="M60 220 L60 195 Q200 170 330 190 T600 185 L600 220Z" fill="var(--ban-decor)" opacity=".85"/>`,
+  vagues: `<path d="M0 220 L0 170 Q75 140 150 170 T300 170 T450 170 T600 170 L600 220Z" fill="var(--ban-decor)" opacity=".45"/>
+    <path d="M0 220 L0 190 Q75 165 150 190 T300 190 T450 190 T600 190 L600 220Z" fill="var(--gold)" opacity=".25"/>`
+};
+function banniere() {
+  const B = DEMO.banniere; if (!B) return null;
+  const b = h("section", { class: "banniere" });
+  if (B.decor && DECORS[B.decor]) b.innerHTML = `<svg class="decor" viewBox="0 0 600 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${DECORS[B.decor]}</svg>`;
+  b.append(
+    h("div", { class: "ban-haut" },
+      h("h2", { class: "ban-titre" }, B.titreAvant ? B.titreAvant + " " : "", B.motCle ? h("em", { text: B.motCle }) : null, B.titreApres ? h("br") : null, B.titreApres || ""),
+      h("div", { class: "ban-filet" }),
+      h("div", { class: "ban-piliers" }, (B.piliers || []).map((t) => h("span", { text: t })))),
+    h("div", { class: "ban-bas" },
+      h("div", { class: "ban-photo", text: B.initiales || DEMO.app.initiales }),
+      h("div", { class: "ban-id" }, h("b", { text: B.nom || DEMO.app.nom }), B.titrePro ? h("span", { text: B.titrePro }) : null, B.citation ? h("span", { class: "citation", text: B.citation }) : null),
+      h("span", { class: "pill live" }, h("span", { class: "pulse" }), T("Ton équipe est au travail", "Votre équipe est au travail"))));
+  return b;
 }
 
 // --- Tableau de bord : un bouton lance toute la chaîne ---
 let journee = false;
 function vueAccueil(v) {
-  entete("Tableau de bord", T("Tes agents travaillent dans cet ordre. Clique sur un agent pour voir son écran.", "Vos agents travaillent dans cet ordre. Cliquez sur un agent pour voir son écran."));
+  const nb = DEMO.agents.length;
+  entete(DEMO.client?.prenom ? `Bonjour ${DEMO.client.prenom}` : "Tableau de bord", T(`Ton équipe de ${nb} agents travaille pour ${DEMO.app.nom}. Clique sur un agent pour voir son poste de travail.`, `Votre équipe de ${nb} agents travaille pour ${DEMO.app.nom}. Cliquez sur un agent pour voir son poste de travail.`));
   const cartes = DEMO.agents.map((a, i) => {
     const barre = h("div", { class: "bar" }, h("span"));
     const statut = h("span", { class: "status " + (journee ? "ok" : ""), text: journee ? "Terminé" : "Prêt" });
+    const emp = employe(a);
     const c = h("button", { class: "step", type: "button", onclick: () => aller(a.id) },
+      emp ? emp.el : null,
       h("div", { class: "row" }, h("span", { class: "num", text: i + 1 }), h("b", { text: a.nom }), statut),
       a.stat ? h("div", {}, h("div", { class: "stat", text: journee ? a.stat.valeur : "–" }), h("div", { class: "small muted", text: a.stat.libelle })) : null,
-      h("div", { class: "small muted", text: a.role }), outilsChips(a), barre);
-    return { a, c, barre, statut };
+      h("div", { class: "small muted", text: a.role }), a.fiche ? tagsAgent(a.fiche) : null, outilsChips(a), barre);
+    return { a, c, barre, statut, emp };
   });
   const feed = h("ul", { class: "feed" });
   const remplirFeed = (anim) => DEMO.activite.forEach((x) => feed.append(h("li", { class: anim ? "fade" : "" }, h("time", { text: x.quand }), h("span", { text: x.texte }))));
   const { el } = cta(DEMO.accueil?.titre || T("Lance ta journée", "Lancez votre journée"), DEMO.accueil?.texte || T("Un clic, et tes agents font leur travail l'un après l'autre.", "Un clic, et vos agents font leur travail l'un après l'autre."), DEMO.accueil?.bouton || "Lancer mes agents", async (etat) => {
     feed.textContent = "";
+    cartes.forEach((k) => { k.emp?.attendre(); k.barre.className = "bar"; k.statut.className = "status"; k.statut.textContent = "Prêt"; });
     for (const k of cartes) {
-      k.statut.className = "status warn"; k.statut.textContent = "En cours";
+      k.statut.className = "status warn"; k.statut.textContent = "En cours"; k.emp?.travailler();
       etat.textContent = `Agent ${cartes.indexOf(k) + 1} : ${k.a.attente || k.a.nom}…`;
-      k.barre.classList.add("run"); await pause(1300); k.barre.classList.remove("run"); k.barre.classList.add("done");
+      k.barre.classList.add("run"); await pause(2600); k.barre.classList.remove("run"); k.barre.classList.add("done"); k.emp?.finir();
       k.statut.className = "status ok"; k.statut.textContent = "Terminé";
       const s = k.c.querySelector(".stat"); if (s) s.textContent = k.a.stat.valeur;
     }
     remplirFeed(true); journee = true; DEMO.agents.forEach((a) => (a.fait = true));
     etat.textContent = T("C'est fait. Clique sur un agent pour voir ce qu'il a produit.", "C'est fait. Cliquez sur un agent pour voir ce qu'il a produit.");
   });
-  v.append(el, h("div", { class: "flow" }, cartes.map((k) => k.c)));
+  v.append(...[banniere()].filter(Boolean), el, h("div", { class: "flow" }, cartes.map((k) => k.c)), resumeAgents());
   if (journee) { cartes.forEach((k) => k.barre.classList.add("done")); remplirFeed(false); }
-  v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: "Ce qui s'est passé" })), feed));
+  v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: "Ce qui s'est passé" }), h("span", { class: "grow" }), h("span", { class: "pill live" }, h("span", { class: "pulse" }), "En direct")), feed));
+  // Fil en direct : un petit événement de temps en temps, pour sentir l'équipe au travail
+  clearInterval(window.__direct); let j = 0;
+  window.__direct = setInterval(() => {
+    if (!feed.isConnected) { clearInterval(window.__direct); return; }
+    const x = DEMO.enDirect[j++ % DEMO.enDirect.length];
+    const now = new Date(); feed.prepend(h("li", { class: "fade nouveau" }, h("time", { text: "À l'instant · " + now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) }), h("span", { text: x })));
+    while (feed.children.length > 8) feed.lastChild.remove();
+  }, calme ? 20000 : 7000);
 }
 
 // --- Table : « Chercher des leads » ---
@@ -503,18 +972,26 @@ function vueComposer(v, a, n) {
   const texte = h("div", { class: "pt muted", text: T("Choisis un type de post, puis clique sur le bouton.", "Choisissez un type de post, puis cliquez sur le bouton.") });
   const note = h("p", { class: "note" });
   const go = h("button", { class: "btn primary big", type: "button", text: a.bouton || "Créer le post", onclick: async () => {
-    go.disabled = true; texte.classList.remove("muted");
+    go.disabled = true; texte.classList.remove("muted"); empC?.travailler(); post.classList.add("en-ecriture");
     const infos = champs.map(({ c, inp }) => `${c.label} : ${inp.value}`).join("\n");
+    if (visuel) visuel.hidden = true;
     await generer(`${a.consigne}\n\nType de post : ${type.nom}. ${type.consigne || ""}\n${infos}`, texte, a.exemples?.[type.nom] || Object.values(a.exemples || {})[0]);
+    post.classList.remove("en-ecriture"); empC?.finir();
+    dessinerVisuel(); if (visuel) note.textContent = T("Image créée à ta charte graphique.", "Image créée à votre charte graphique.");
     go.disabled = false;
   } });
   const editer = h("button", { class: "btn", type: "button", text: "Modifier", onclick: () => { const on = texte.getAttribute("contenteditable") === "true"; texte.setAttribute("contenteditable", on ? "false" : "true"); editer.textContent = on ? "Modifier" : "Terminer"; } });
   const q = h("ul", { class: "queue" }, (a.planning || []).map((x) => h("li", {}, h("time", { text: x.quand }), h("span", { text: x.titre }))));
   const planifier = h("button", { class: "btn", type: "button", text: a.libelleProgrammer || "Programmer", onclick: () => { q.prepend(h("li", { class: "fade" }, h("time", { text: a.prochainCreneau || "Demain 8:30" }), h("span", { text: `${type.nom} · ${texte.textContent.split("\n")[0].slice(0, 70)}` }))); note.textContent = T("Programmé. En vrai, il part tout seul à l'heure prévue.", "Programmé. En vrai, il part tout seul à l'heure prévue."); } });
   const p = a.profil || {};
-  const post = h("div", { class: "post" }, h("div", { class: "ph" }, h("div", { class: "avatar", text: p.initiales || DEMO.app.initiales }), h("div", {}, h("b", { text: p.nom || DEMO.app.nom }), h("span", { text: p.titre || "" }))), texte, a.reseau === false ? null : h("div", { class: "pf" }, h("span", { text: "J'aime" }), h("span", { text: "Commenter" }), h("span", { text: "Republier" })));
+  const visuel = a.visuels ? h("div", { class: "visuel", hidden: true }) : null;
+  const courbe = (haut) => `<svg viewBox="0 0 200 46" preserveAspectRatio="none"><polyline fill="none" stroke="var(--gold)" stroke-width="2" points="${haut ? "0,40 30,34 55,37 85,24 115,27 145,14 175,17 200,5" : "0,6 30,12 55,9 85,22 115,19 145,32 175,29 200,41"}"/><line x1="0" y1="${haut ? 30 : 20}" x2="200" y2="${haut ? 30 : 20}" stroke="var(--vis-muted)" stroke-opacity=".3" stroke-dasharray="4 4"/></svg>`;
+  const monts = `<svg class="monts" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 L0 60 Q50 35 100 55 T200 40 T300 50 L300 100Z" fill="var(--vis-decor)" opacity=".55"/><path d="M0 100 L0 80 Q80 60 160 78 T300 72 L300 100Z" fill="var(--vis-decor)" opacity=".8"/></svg>`;
+  const dessinerVisuel = () => { if (!visuel) return; const d = a.visuels[type.nom]; if (!d) { visuel.hidden = true; return; } visuel.innerHTML = monts; visuel.append(h("div", { class: "sur", text: d.sur }), h("div", { class: "tt", text: d.titre })); visuel.insertAdjacentHTML("beforeend", courbe(d.haut)); visuel.append(h("div", { class: "sig" }, h("span", { text: p.nom || DEMO.app.nom }), h("span", { text: DEMO.app.nom }))); visuel.hidden = false; visuel.classList.remove("fade"); void visuel.offsetWidth; visuel.classList.add("fade"); };
+  const post = h("div", { class: "post" }, h("div", { class: "ph" }, h("div", { class: "avatar", text: p.initiales || DEMO.app.initiales }), h("div", {}, h("b", { text: p.nom || DEMO.app.nom }), h("span", { text: p.titre || "" }))), texte, h("div", { class: "plume-live", "aria-hidden": "true" }, h("span", { class: "mini-crayon" }), h("span", { text: "La Plume écrit…" })), visuel, a.reseau === false ? null : h("div", { class: "pf" }, h("span", { text: "J'aime" }), h("span", { text: "Commenter" }), h("span", { text: "Republier" })));
   majTypes();
-  if (a.ctaTitre) v.append(h("section", { class: "cta" }, h("div", {}, h("h2", { text: a.ctaTitre }), h("p", { text: a.ctaTexte || a.role }))));
+  const empC = employe(a, { grand: true });
+  if (a.ctaTitre) v.append(h("section", { class: "cta" }, empC ? empC.el : null, h("div", {}, h("h2", { text: a.ctaTitre }), h("p", { text: a.ctaTexte || a.role }))));
   v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: a.titreZone || "Nouveau post" }), h("span", { class: "grow" }), outilsChips(a)),
     h("div", { class: "compose" }, h("div", { class: "form" }, h("div", { class: "small muted", text: "1. Le type de post" }), types, aide, champs.length ? h("div", { class: "small muted", text: T("2. Ton idée (facultatif)", "2. Votre idée (facultatif)") }) : null, champs.map((x) => x.el), go),
       h("div", { class: "preview" }, post, h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, planifier, editer), note))));
@@ -599,9 +1076,48 @@ function vueReglages(v) {
 function vueConnexions(v) {
   entete("Connexions", T("Les outils que tes agents utilisent. Tout est à ton nom.", "Les outils que vos agents utilisent. Tout est à votre nom."));
   const g = h("div", { class: "grid2" });
-  for (const c of DEMO.connexions) g.append(h("div", { class: "conn" }, h("div", { class: "row" }, h("i", { text: c.initiale }), h("div", {}, h("b", { text: c.nom }), h("div", { class: "small muted", text: c.compte }))), h("span", { class: "status " + (brancher(c) ? "warn" : "ok"), text: brancher(c) ? "À brancher à la livraison" : "Connecté" }), h("div", { class: "note", text: c.role })));
+  for (const c of DEMO.connexions) g.append(h("div", { class: "conn" }, h("div", { class: "row" }, h("i", { text: c.initiale }), h("div", {}, h("b", { text: c.nom }), h("div", { class: "small muted", text: c.compte }))), h("div", { class: "tags" }, h("span", { class: "status " + (brancher(c) ? "warn" : "ok"), text: brancher(c) ? "À brancher à la livraison" : "Connecté" }), c.cout && c.cout !== "—" ? h("span", { class: "status", text: c.cout }) : null), h("div", { class: "note", text: c.role })));
   v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: "Outils connectés" })), g));
-  v.append(h("p", { class: "note", text: T("Démo : aucune connexion réelle. Les accès se branchent avec toi le jour de la livraison.", "Démo : aucune connexion réelle. Les accès se branchent avec vous le jour de la livraison.") }));
+  v.append(h("p", { class: "note" }, T("Démo : aucune connexion réelle. Les accès se branchent avec toi le jour de la livraison, sur des comptes à ton nom. ", "Démo : aucune connexion réelle. Les accès se branchent avec vous le jour de la livraison. "), h("button", { class: "btn", type: "button", text: "Voir ce que coûte chaque outil →", onclick: () => aller("credits") })));
+}
+
+// --- Crédits : ce que le client paie, outil par outil ---
+function vueCredits(v) {
+  const C = DEMO.credits;
+  entete("Crédits", T("Ce que tu paies pour faire tourner tes agents : abonnements, crédits à recharger, outils gratuits.", "Ce que vous payez pour faire tourner vos agents."));
+  v.append(h("div", { class: "kpis" }, C.resume.map((r) => h("div", { class: "kpi panel" }, h("div", { class: "stat", text: r.valeur }), h("div", { class: "small muted", text: r.libelle })))));
+  // Outil par outil : une carte par outil
+  const cartes = h("div", { class: "outils" }, C.outils.map((o) => h("article", { class: "outil" },
+    h("div", { class: "o-tete" }, h("i", { text: o.initiale }), h("div", { class: "o-nom" }, h("b", { text: o.nom }), h("span", { class: "status " + o.classe, text: o.type })), h("div", { class: "o-prix", text: o.prix })),
+    h("p", { class: "o-sert", text: o.sert }),
+    h("p", { class: "small muted", text: o.detail }),
+    h("dl", { class: "o-dl" }, h("dt", { text: "Agents" }), h("dd", { text: o.agents }), h("dt", { text: "À faire" }), h("dd", { text: o.afaire })),
+    o.source ? h("a", { class: "small", href: o.source, target: "_blank", rel: "noopener", text: "Voir les tarifs officiels ↗" }) : null)));
+  v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: T("Ce que tu paies, outil par outil", "Ce que vous payez, outil par outil") }), h("span", { class: "grow" }), h("span", { class: "small muted", text: T("Tous les comptes sont à ton nom.", "Tous les comptes sont à votre nom.") })), cartes));
+  // Crédits OpenRouter : solde et recharge
+  const r = C.recharge;
+  const soldeEl = h("div", { class: "stat" });
+  const jauge = h("span");
+  const info = h("p", { class: "note" });
+  const majSolde = () => { soldeEl.textContent = r.solde.toFixed(2).replace(".", ",") + " $"; jauge.style.width = Math.min(100, (r.solde / 30) * 100) + "%"; jauge.className = r.solde < r.seuil ? "bas" : ""; };
+  const auto = h("input", { type: "checkbox", id: "auto-recharge", checked: true });
+  const frais = (r.montant * r.frais).toFixed(2).replace(".", ",");
+  const recharger = h("button", { class: "btn primary", type: "button", text: `Recharger ${r.montant} $`, onclick: () => { r.solde += r.montant; majSolde(); info.textContent = `Rechargé : +${r.montant} $ de crédits (${frais} $ de frais OpenRouter). En vrai, le paiement se fait sur ton compte OpenRouter, par carte. (démo)`; } });
+  const conso = h("button", { class: "btn", type: "button", text: "Simuler un mois d'utilisation", onclick: () => { r.solde = Math.max(0, r.solde - (r.consoMois || 9)); majSolde(); info.textContent = r.solde < r.seuil ? (auto.checked ? `Solde sous ${r.seuil} $ : la recharge automatique ajoute ${r.montant} $. (démo)` : `Solde sous ${r.seuil} $ : tu reçois un email pour recharger. Sans crédits, les agents s'arrêtent, rien n'est perdu. (démo)`) : `Un mois d'utilisation : environ ${r.consoMois || 9} $ consommés. (démo)`; if (r.solde < r.seuil && auto.checked) { r.solde += r.montant; setTimeout(majSolde, 700); } } });
+  majSolde();
+  v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: C.titreRecharge || "Crédits IA (OpenRouter)" }), h("span", { class: "grow" }), h("span", { class: "status new", text: "Solde de démo" })),
+    h("div", { class: "pad recharge" },
+      h("div", {}, h("div", { class: "small muted", text: "Solde actuel (exemple)" }), soldeEl, h("div", { class: "jauge" }, jauge), h("div", { class: "small muted", text: `Environ ${r.consoMois || 9} $ par mois (estimation). Une recharge de ${r.montant} $ tient à peu près 2 mois.` })),
+      h("div", { class: "rc-actions" },
+        h("label", { class: "toggle", for: "auto-recharge" }, auto, ` Recharge automatique de ${r.montant} $ quand le solde passe sous ${r.seuil} $`),
+        h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, recharger, conso), info))));
+  // Coût par action
+  const tb2 = h("tbody", {}, C.actions.map((a) => h("tr", {}, h("td", { text: a.action }), h("td", { class: "small", text: a.agent }), h("td", { class: "prix", text: a.unitaire }), h("td", { text: a.volume }), h("td", { class: "prix", text: a.total }))),
+    h("tr", { class: "total" }, h("td", { colspan: "4" }, h("b", { text: "Total crédits IA par mois (estimation)" })), h("td", { class: "prix" }, h("b", { text: C.totalLigne || "" }))));
+  v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: "Combien coûte chaque action (estimation, pour un mois)" })),
+    h("div", { class: "tw" }, h("table", {}, h("thead", {}, h("tr", {}, ["Action", "Agent", "Coût par action", "Volume par mois", "Total"].map((c) => h("th", { text: c })))), tb2)),
+    h("p", { class: "note pad", text: C.totalActions + " " + C.baseCalcul })));
+  v.append(h("p", { class: "note", text: C.maj }));
 }
 
 aller("accueil");

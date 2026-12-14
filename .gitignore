@@ -7,3 +7,5 @@ demos/
 .vercel/
 .trigger/
 .DS_Store
+# Tes infos d'entreprise (devis) : restent sur ton ordinateur
+entreprise.local.json

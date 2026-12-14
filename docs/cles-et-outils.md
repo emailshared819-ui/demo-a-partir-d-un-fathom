@@ -10,9 +10,10 @@ Tout ce que Claude Code produit pour le deuxième appel est un **artefact Claude
 
 | Artefact | Type | À quoi il sert |
 |---|---|---|
-| Préparation de l'appel 2 | Page (`templates/preparation/`) | Pour toi : diagnostic, agents, offre, déroulé, objections, proposition |
-| Audit | **Slides** (présentation) | À montrer au client au début de l'appel 2 |
-| Démo d'un agent qui écrit ou répond (prospection, relances, posts, chatbot, agent vocal montré à l'écrit) | Page avec **Claude en direct** (`templates/artefact/`, publiée avec la capacité `sample`) | Le client tape un cas, Claude répond devant lui |
+| **Démo** | Page avec **Claude en direct** (`templates/artefact/`, publiée avec la capacité `sample`) | Le futur outil du client : agents animés, fiches Input · Contexte · Output, onglet Crédits |
+| **Devis** | Page (`templates/devis/`) | Le prix, la TVA, le délai, le paiement, la signature |
+| Préparation de l'appel (option) | Page (`templates/preparation/`) | Pour toi : diagnostic, déroulé, objections |
+| Audit (option) | **Slides** (présentation) | Où il en est, pourquoi ça bloque, ce qui marche ailleurs |
 | Démo d'un tableau de bord de chiffres | **Data** | Leads, rendez-vous, ventes, coût par client, avec des données d'exemple |
 | Démo d'un site ou d'écrans | **Design** (maquettes) | Une landing page, une refonte, les écrans de son futur outil |
 
@@ -35,6 +36,21 @@ Les artefacts sont **privés**. Claude Code ne peut pas les partager à ta place
 |---|---|---|
 | Vrai test d'un agent vocal au téléphone | Un compte ElevenLabs, Vapi ou Retell. Tu crées l'agent sur leur site en collant `agent.md`. | Non. Leur clé seulement si tu veux que Claude Code crée l'agent à ta place. |
 | Vidéo d'exemple pour un agent de contenu | Un outil vidéo branché à Claude Code (une skill de montage ou un connecteur vidéo) | Selon l'outil |
+
+## Les outils des agents, et ce qu'ils coûtent (onglet Crédits de la démo)
+
+Ce sont les outils qu'on branche le plus souvent. **Les prix changent : Claude Code les vérifie sur la page officielle le jour de la génération**, et écrit la date et le lien dans la démo. Les repères ci-dessous servent seulement à savoir quoi chercher.
+
+| Besoin | Outil habituel | Type | Repère de prix (à revérifier) | Page officielle |
+|---|---|---|---|---|
+| Invitations, messages, relances et recherche sur LinkedIn | Unipile | Abonnement | Un minimum mensuel couvre jusqu'à 10 comptes connectés, sans coût par message (vu à 49 €/mois en décembre 2026) | https://www.unipile.com/pricing/ |
+| Publier les posts à l'heure prévue | Buffer | Gratuit au départ | Offre gratuite : 3 réseaux, 10 posts programmés par réseau ; offre payante par réseau au-delà | https://buffer.com/pricing |
+| L'IA qui écrit (posts, messages, relances, bilans) et crée les images | OpenRouter | Crédits à recharger | Prix par million de tokens selon le modèle, plus des frais à chaque achat de crédits (5,5 % en décembre 2026) | https://openrouter.ai/models |
+| Lancer les agents à heure fixe | Trigger.dev | Gratuit au départ | Offre gratuite avec un petit crédit d'usage mensuel ; offre payante ensuite | https://trigger.dev/pricing |
+| Envoyer des emails depuis sa boîte | Gmail, Outlook | Déjà payé | Rien à ajouter | — |
+| Fichier de prospects | Google Sheets, Excel | Déjà payé ou gratuit | Rien à ajouter | — |
+
+Comment calculer les crédits IA d'un agent : (tokens lus × prix d'entrée + tokens écrits × prix de sortie) ÷ 1 000 000, par action, multiplié par le volume du mois. Un post qui s'appuie sur des extraits de livres lit plus qu'une relance de trois lignes. Écris toujours la base de calcul et marque le résultat « estimation ».
 
 ## Après la signature (production)
 

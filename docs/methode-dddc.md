@@ -39,7 +39,8 @@ Les premiers se vendent le mieux, parce que le client comprend tout de suite ce 
 Tu la présentes dès le premier appel, sous forme de question : « Dans un monde idéal, tu voudrais quelqu'un qui crée tes agents sur mesure, te les livre, et t'apprend à t'en servir ? »
 
 - **Un seul prix, sans abonnement.** Le montant dépend du client : en B2B, chaque projet est différent. Tiens compte de ce qu'il t'a dit de son budget.
-- **Dedans** : l'agent, livré en une semaine environ, et 3 mois de coaching.
+- **Dedans** : les agents, livrés en 2 semaines maximum après l'acompte, et 3 mois de coaching.
+- **Le prix, c'est toi qui le fixes.** Le repo te le demande avant de générer le devis, avec la TVA, le délai et un éventuel geste commercial. Il n'invente jamais de prix.
 - **Le paiement** : 50 % à la commande, 50 % à la livraison.
 - **Un seul agent pour commencer.** Tout livrer d'un coup serait trop cher et trop long. Les autres agents de sa liste, il te les achète ensuite.
 
@@ -106,11 +107,11 @@ Puis laisse-le se présenter. S'il part loin, coupe-le gentiment : « Excuse-moi
 
 ---
 
-## Entre les deux appels : l'audit et la démo
+## Entre les deux appels : la démo et le devis
 
-Compte 3 à 5 jours. Tu prépares deux choses.
+Le repo te les prépare en une fois, après t'avoir posé ses questions (prix, délai, TVA, ce qui reste flou). Tu peux aussi lui demander l'audit en présentation, si tu veux le montrer.
 
-### L'audit, à montrer au début du deuxième appel
+### L'audit (optionnel), à montrer au début du deuxième appel
 
 Présente-le comme une courte présentation (un artefact Slides de Claude), pas comme un document.
 
@@ -122,6 +123,13 @@ Présente-le comme une courte présentation (un artefact Slides de Claude), pas 
 ### La démo de l'agent prioritaire
 
 Pas le produit fini : **une coquille vide**. Ton client ne sait pas ce qu'est un agent IA : montre-lui son futur outil. Une petite application avec ses agents dans l'ordre où ils travaillent (par exemple : 1. trouver des leads, 2. préparer les emails, 3. relancer), ses outils connectés (Gmail, LinkedIn, Google Sheets…), et un gros bouton par agent qui fait apparaître le résultat à l'écran. Le client doit se dire : « C'est exactement ce que je veux, et je comprends comment ça marche. »
+
+Ce qui fait la différence :
+
+- **Ses agents sont de petits employés animés** (un crayon qui écrit, une loupe qui cherche, une enveloppe qui part). Quand il clique sur « Lancer mes agents », il les voit attendre leur tour, travailler, puis cocher « terminé ». Il comprend que l'outil tourne pour lui.
+- **Chaque agent a sa fiche Input · Contexte · Output** : quand il se lance (automatique ou manuel) et ce qu'il reçoit ; ce qu'il sait toujours (ses livres, sa charte, sa cible) et ce qui change à chaque tâche (le profil du prospect, l'actu) ; ce qu'il rend, et s'il faut valider avant publication.
+- **L'onglet Crédits** dit ce qu'il paiera chaque mois : les abonnements, les crédits à recharger, les outils gratuits, avec les vrais prix publics et le coût de chaque action. Plus de surprise après la signature.
+- **Elle est à ses couleurs** : la bannière, la typo et les images de posts reprennent son LinkedIn ou son site, et les textes reprennent sa façon d'écrire.
 
 Publie-la en **artefact Claude** : dedans, Claude peut répondre en direct, avec ton compte, sans clé API. Le client tape un cas de son métier et voit le résultat s'écrire devant lui. Avec Claude Code, ça te prend quelques heures, et le repo du module le fait pour toi.
 
@@ -135,7 +143,7 @@ Ce que tu peux montrer selon l'agent :
 - **Relances** : il colle un devis ou un rendez-vous manqué, Claude écrit les relances en direct, et un tableau montre qui a été relancé et qui a répondu.
 - **Tableau de bord** : s'il veut suivre ses chiffres (leads, rendez-vous, ventes), un tableau de bord avec des données d'exemple.
 
-Prépare aussi un message court pour caler l'appel : « J'ai regardé ton activité et tes concurrents, j'ai une idée précise. Je te montre ? »
+Le repo te prépare aussi le message d'envoi (WhatsApp ou email), avec le lien de la démo et du devis. Tu peux envoyer les deux directement, ou les montrer pendant un deuxième appel.
 
 ---
 
@@ -159,11 +167,12 @@ Prépare aussi un message court pour caler l'appel : « J'ai regardé ton activi
 
 ### Après l'appel, le jour même
 
-Envoie une proposition écrite par email, avec :
+Envoie le devis (l'artefact préparé par le repo), avec :
 
 - ce qui est compris, et ce qui ne l'est pas ;
-- le prix, le paiement en deux fois, le lien de paiement ;
-- le délai de livraison ;
+- le prix, le paiement en deux fois (le travail démarre à réception de l'acompte) ;
+- le délai de livraison, bien visible ;
+- ce qu'il paiera chaque mois pour ses outils (onglet Crédits de la démo) ;
 - les accès dont tu as besoin.
 
 Sois très clair sur ce qu'il achète. Un client qui n'a pas compris ce qu'il a acheté sera déçu, même si le travail est bien fait.
@@ -219,7 +228,7 @@ Tes clients veulent posséder leurs agents et savoir s'en servir. Un client l'a 
 
 Le coaching répond aussi aux deux questions qu'on te posera presque à chaque fois :
 
-- **« Il y a un abonnement ? »** Non. C'est un seul prix, tout est à son nom, et ensuite il ne paie que ses outils.
+- **« Il y a un abonnement ? »** Non. C'est un seul prix, tout est à son nom, et ensuite il ne paie que ses outils : l'onglet Crédits de la démo lui montre lesquels et combien.
 - **« Je saurai m'en servir ? »** Oui, c'est exactement le rôle des 3 mois de coaching.
 
 ### Ce que vous faites pendant ces 3 mois

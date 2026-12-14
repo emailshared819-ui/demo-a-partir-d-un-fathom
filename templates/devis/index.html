@@ -1,0 +1,203 @@
+<title>Devis Atelier Martin</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<!--
+  DEVIS : une page artefact, envoyée au client avec la démo. Tout se remplit dans le bloc DEVIS (en bas).
+  Les infos de l'émetteur viennent de entreprise.local.json (jamais sur GitHub). Le prix, la TVA, le délai et le
+  paiement viennent des réponses de l'utilisateur. Un champ vide s'affiche surligné « à compléter ».
+  Publier avec l'outil Artifact, sans capacité particulière.
+-->
+<style>
+/* Mise en page : une feuille centrée, bandeau, lignes de la prestation, totaux, délai, paiement, déroulé, signature */
+:root{
+  --ground:#eef0f2; --sheet:#ffffff; --ink:#15212e; --muted:#5f6b78; --line:#e1e4e8;
+  --navy:#0f2a44; --gold:#b8913a; --gold-soft:#f5ecd6; --flag:#fff4d6; --flag-ink:#7a5a00; --ok:#1c7a4a;
+  --display:"Fraunces",Georgia,serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#0d141c; --sheet:#151f2b; --ink:#e7ecf1; --muted:#9aa7b5; --line:#263444;
+  --navy:#1d4166; --gold:#d6b25e; --gold-soft:#2b2617; --flag:#3a3015; --flag-ink:#f0d48a; --ok:#6cc995; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0d141c; --sheet:#151f2b; --ink:#e7ecf1; --muted:#9aa7b5; --line:#263444;
+  --navy:#1d4166; --gold:#d6b25e; --gold-soft:#2b2617; --flag:#3a3015; --flag-ink:#f0d48a; --ok:#6cc995; color-scheme:dark}
+body{background:var(--ground);color:var(--ink);font:15px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px}
+.sheet{max-width:860px;margin:0 auto;background:var(--sheet);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.band{background:var(--navy);color:#fff;padding:28px 36px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.band h1{font:600 30px/1.1 var(--display);margin:0;text-wrap:balance}
+.band .sub{color:#c4d1df;font-size:14px;margin-top:6px}
+.band .ref{text-align:right;font-size:13.5px;color:#dce5ee;font-variant-numeric:tabular-nums;display:flex;flex-direction:column}
+.band .ref b{color:#fff}
+.inner{padding:30px 36px;display:grid;gap:28px}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.party{min-width:0}
+.party p{margin:0}
+.lab{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.flag{background:var(--flag);color:var(--flag-ink);border-radius:4px;padding:0 5px;font-size:13px}
+h2{font:600 19px var(--display);margin:0 0 10px}
+.intro p{margin:0;max-width:68ch}
+.delai{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border:2px solid var(--gold);border-radius:8px;padding:16px 20px;background:var(--gold-soft)}
+.delai-chiffre{font:600 30px/1 var(--display);white-space:nowrap}
+.delai-chiffre small{display:block;font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.delai p{margin:0;flex:1;min-width:220px;max-width:60ch}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:2px solid var(--ink)}
+td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{color:var(--muted);font-variant-numeric:tabular-nums;width:34px}
+td small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+th.r,td.r{text-align:right;white-space:nowrap}
+.incl{font-size:12.5px;color:var(--muted)}
+.totals{margin-left:auto;width:min(380px,100%);display:grid;font-variant-numeric:tabular-nums}
+.totals div{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.totals .barre span:last-child{text-decoration:line-through;color:var(--muted)}
+.totals .geste{color:var(--ok);font-weight:600}
+.totals .ttc{background:var(--navy);color:#fff;border:0;border-radius:4px;margin-top:6px;padding:12px;font-weight:700;font-size:17px}
+.totals .mention{display:block;border:0;font-size:12.5px;color:var(--muted);padding:8px 12px 0}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pay > div{border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.pay .amt{font:600 22px var(--display);font-variant-numeric:tabular-nums}
+.pay .when{color:var(--muted);font-size:13.5px}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;counter-increment:s}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-weight:700;font-size:13px;display:grid;place-items:center}
+.box{background:var(--gold-soft);border-radius:6px;padding:16px 18px}
+.box p{margin:0}
+ul.terms{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px}
+ul.terms li{margin:4px 0}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sign > div{border:1px dashed var(--line);border-radius:6px;padding:14px 16px;min-height:120px}
+.sign p{margin:0;font-size:13.5px;color:var(--muted)}
+footer{padding:16px 36px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media (max-width:640px){
+  .band,.inner,footer{padding-left:20px;padding-right:20px}
+  .band .ref{text-align:left}
+  .parties,.sign{grid-template-columns:1fr}
+}
+</style>
+
+<div class="sheet" id="devis"></div>
+
+<script>
+// ===== À REMPLIR PAR CLAUDE CODE POUR CHAQUE CLIENT =====
+// Exemple FICTIF. emetteur = entreprise.local.json ; prix, TVA, délai, paiement = réponses de l'utilisateur.
+// Un champ laissé vide ("") s'affiche surligné « à compléter » : n'invente jamais une adresse ou un numéro.
+const DEVIS = {
+  vous: true, // true = vouvoiement (comme dans l'appel), false = tutoiement
+  numero: "DEV-2027-001",
+  date: "14 janvier 2027",
+  validite: "13 février 2027",
+  titre: "Devis · Agents de prospection",
+  sousTitre: "Atelier Martin · prospection des architectes et agences de Lyon",
+  emetteur: {
+    nom: "Ta Société SAS (exemple)", marque: "",
+    adresse: ["12 rue de l'Exemple", "75000 Paris, France"],
+    identifiantLabel: "SIRET", identifiant: "",
+    contact: "Prénom Nom", email: "", telephone: ""
+  },
+  client: { nom: "Marc Martin", entreprise: "Atelier Martin", adresse: [] },
+  objet: "Mise en place d'agents IA qui prennent en charge la prospection d'Atelier Martin : publication des réalisations, recherche des entreprises, emails personnalisés, relances et suivi des résultats. Vous gardez la main sur la validation et sur toutes les réponses aux prospects.",
+  lignes: [
+    { titre: "Agent « Publier mes réalisations »", detail: "Posts écrits dans votre ton à partir de vos chantiers, avec l'image à votre charte. Validation par vous avant publication." },
+    { titre: "Agent « Trouver des leads »", detail: "Recherche hebdomadaire des entreprises de votre cible, sans doublon avec votre fichier." },
+    { titre: "Agent « Préparer les emails »", detail: "Un email personnalisé par entreprise, dans vos brouillons, avec la mention de désinscription." },
+    { titre: "Agent « Relancer »", detail: "Deux relances maximum, arrêt automatique dès qu'un prospect répond." },
+    { titre: "Agent « Suivre les résultats »", detail: "Bilan hebdomadaire et ajustements proposés, soumis à votre validation." },
+    { titre: "Tableau de bord", detail: "Réglages, fiches des agents (input, contexte, output), validation, suivi, crédits." },
+    { titre: "Onboarding et coaching", detail: "Appels de prise en main et de coaching pour que vous sachiez faire évoluer vos agents vous-même." },
+    { titre: "Maintenance", detail: "Corrections et ajustements pendant 3 mois après la livraison." }
+  ],
+  prix: {
+    montant: 2500,          // le prix demandé à l'utilisateur, jamais inventé
+    base: "TTC",            // "TTC" ou "HT" : comme l'utilisateur l'a donné
+    tva: "fr20",            // "fr20" (TVA 20 %), "franchise" (art. 293 B), "hors_ue" (prestataire hors UE), "aucune"
+    mentionTva: "",         // texte libre si besoin, remplace la mention par défaut
+    prixHabituel: 3000      // facultatif : prix habituel, affiché barré avec le geste commercial. null sinon
+  },
+  paiement: [
+    { label: "Acompte · 50 %", part: 0.5, quand: "À la signature du devis : le travail démarre à réception." },
+    { label: "Solde · 50 %", part: 0.5, quand: "À la livraison, une fois les agents en marche sur votre compte." }
+  ],
+  delai: { valeur: "2 semaines", sous: "maximum", texte: "Votre outil est livré en 2 semaines maximum à compter de la réception de l'acompte : les agents tournent sur vos comptes, et la prise en main est faite avec vous." },
+  deroule: [
+    "Signature et acompte · le travail démarre à réception de l'acompte. Vous nous transmettez vos accès et vos contenus (textes, photos, fichier de prospects).",
+    "Construction et paramétrage · 2 semaines maximum, avec un premier lot soumis à votre validation.",
+    "Livraison et prise en main · appels d'onboarding, puis solde.",
+    "Suivi · coaching et maintenance pendant 3 mois."
+  ],
+  mesure: "Le tableau de bord affiche chaque semaine les emails envoyés, les réponses et les rendez-vous obtenus. Vous voyez concrètement ce que l'outil vous rapporte.",
+  conditions: [
+    "Devis valable 30 jours à compter de sa date d'émission.",
+    "Les abonnements et crédits des outils (détaillés dans l'onglet Crédits de la démo) restent à la charge du client, sur des comptes à son nom.",
+    "Les contenus publiés restent sous la responsabilité éditoriale du client, qui valide chaque publication.",
+    "Paiement par virement à réception de facture."
+  ]
+};
+// ===============================================================
+
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else if (v != null && v !== false) e.setAttribute(k, v); }
+  for (const k of kids.flat()) if (k != null && k !== "") e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return e;
+};
+const V = (vous, tu) => (DEVIS.vous === false ? tu : vous);
+const manque = (label) => h("span", { class: "flag", text: label + " à compléter" });
+const val = (x, label) => (x && String(x).trim() ? x : manque(label));
+const euros = (n) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+
+// Totaux selon la TVA
+const P = DEVIS.prix;
+const taux = P.tva === "fr20" ? 0.2 : 0;
+const ht = P.base === "HT" || !taux ? P.montant : Math.round((P.montant / (1 + taux)) * 100) / 100;
+const ttc = P.base === "TTC" || !taux ? P.montant : Math.round(P.montant * (1 + taux) * 100) / 100;
+const tvaMontant = Math.round((ttc - ht) * 100) / 100;
+const mentions = {
+  fr20: "",
+  franchise: "TVA non applicable, article 293 B du CGI.",
+  hors_ue: "TVA non facturée : prestataire établi hors de l'Union européenne. Si le client est assujetti à la TVA en France, il l'autoliquide (article 283-2 du CGI).",
+  aucune: ""
+};
+const mention = P.mentionTva || mentions[P.tva] || "";
+
+const E = DEVIS.emetteur, C = DEVIS.client;
+const root = document.getElementById("devis");
+root.append(
+  h("div", { class: "band" },
+    h("div", {}, h("h1", { text: DEVIS.titre }), h("div", { class: "sub", text: DEVIS.sousTitre })),
+    h("div", { class: "ref" }, h("b", { text: "N° " + DEVIS.numero }), h("span", { text: "Émis le " + DEVIS.date }), h("span", { text: "Valable jusqu'au " + DEVIS.validite }), h("b", { text: "Livraison : " + DEVIS.delai.valeur + " " + (DEVIS.delai.sous || "") }))),
+  h("div", { class: "inner" },
+    h("div", { class: "parties" },
+      h("div", { class: "party" }, h("div", { class: "lab", text: "Émetteur" }),
+        h("p", {}, h("b", {}, val(E.nom, "Nom de la société")), E.marque ? " · " + E.marque : ""),
+        ...(E.adresse?.length ? E.adresse.map((l) => h("p", { text: l })) : [h("p", {}, manque("Adresse"))]),
+        h("p", {}, (E.identifiantLabel || "Identifiant") + " : ", val(E.identifiant, "Numéro")),
+        E.contact ? h("p", { text: "Contact : " + E.contact }) : null,
+        E.email ? h("p", { text: E.email }) : null, E.telephone ? h("p", { text: E.telephone }) : null),
+      h("div", { class: "party" }, h("div", { class: "lab", text: "Client" }),
+        h("p", {}, h("b", {}, val(C.nom, "Nom du client"))), C.entreprise ? h("p", { text: C.entreprise }) : null,
+        ...(C.adresse?.length ? C.adresse.map((l) => h("p", { text: l })) : [h("p", {}, manque("Adresse du client"))]))),
+    h("div", { class: "intro" }, h("h2", { text: "Objet" }), h("p", { text: DEVIS.objet })),
+    h("div", { class: "delai" }, h("div", { class: "delai-chiffre" }, DEVIS.delai.valeur, h("small", { text: DEVIS.delai.sous || "" })), h("p", { text: DEVIS.delai.texte })),
+    h("div", {}, h("h2", { text: "Détail de la prestation" }),
+      h("div", { class: "tbl" }, h("table", {},
+        h("thead", {}, h("tr", {}, h("th", { text: "" }), h("th", { text: "Désignation" }), h("th", { class: "r", text: "Montant" }))),
+        h("tbody", {}, DEVIS.lignes.map((l, i) => h("tr", {}, h("td", { class: "n", text: i + 1 }), h("td", {}, h("b", { text: l.titre }), h("small", { text: l.detail })), h("td", { class: "r incl", text: "inclus" }))),
+          h("tr", {}, h("td"), h("td", {}, h("b", { text: "Forfait global" })), h("td", { class: "r" }, h("b", { text: euros(taux ? ht : P.montant) + (taux ? " HT" : "") }))))))),
+    h("div", { class: "totals" },
+      P.prixHabituel ? h("div", { class: "barre" }, h("span", { text: "Prix habituel" }), h("span", { text: euros(P.prixHabituel) })) : null,
+      P.prixHabituel ? h("div", { class: "geste" }, h("span", { text: "Geste commercial" }), h("span", { text: "− " + euros(P.prixHabituel - P.montant) })) : null,
+      h("div", {}, h("span", { text: "Total HT" }), h("span", { text: euros(ht) })),
+      h("div", {}, h("span", { text: taux ? "TVA 20 %" : "TVA" }), h("span", { text: taux ? euros(tvaMontant) : (P.tva === "aucune" ? "—" : "non applicable*") })),
+      h("div", { class: "ttc" }, h("span", { text: taux ? "Total TTC" : "Total à payer" }), h("span", { text: euros(ttc) })),
+      mention ? h("span", { class: "mention", text: (taux ? "" : "* ") + mention }) : null),
+    h("div", {}, h("h2", { text: "Paiement" }),
+      h("div", { class: "pay" }, DEVIS.paiement.map((p) => h("div", {}, h("div", { class: "lab", text: p.label }), h("div", { class: "amt", text: euros(Math.round(ttc * p.part * 100) / 100) }), h("div", { class: "when", text: p.quand }))))),
+    h("div", {}, h("h2", { text: "Déroulé" }), h("ol", { class: "steps" }, DEVIS.deroule.map((d) => { const [t, ...r] = d.split(" · "); return h("li", {}, h("span", {}, h("b", { text: t }), r.length ? " · " + r.join(" · ") : "")); }))),
+    DEVIS.mesure ? h("div", { class: "box" }, h("p", {}, h("b", { text: V("Ce que vous pourrez mesurer. ", "Ce que tu pourras mesurer. ") }), DEVIS.mesure)) : null,
+    h("div", {}, h("div", { class: "lab", text: "Conditions" }), h("ul", { class: "terms" }, DEVIS.conditions.map((c) => h("li", { text: c })))),
+    h("div", { class: "sign" },
+      h("div", {}, h("div", { class: "lab", text: "Pour " + (E.nom || "l'émetteur") }), h("p", { text: "Date et signature" })),
+      h("div", {}, h("div", { class: "lab", text: "Bon pour accord · " + (C.nom || "le client") }), h("p", { text: "Date, signature précédée de la mention « Bon pour accord »" })))),
+  h("footer", { text: [E.nom, ...(E.adresse || [])].filter(Boolean).join(" · ") + " · Devis " + DEVIS.numero })
+);
+</script>
