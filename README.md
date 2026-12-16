@@ -6,7 +6,7 @@ Tu as eu un ou plusieurs appels avec un prospect, enregistrés sur Fathom. Tu co
 |---|---|
 | **La démo** | Le futur outil du client, à **ses couleurs** (reprises de son LinkedIn ou de son site). Ses agents sont de **petits employés animés** qui travaillent l'un après l'autre. Chaque agent a sa fiche **Input · Contexte · Output** (quand il se lance, ce qu'il reçoit, ce qu'il sait, ce qu'il rend, s'il faut valider) et ce qu'il coûte. Un **onglet Crédits** montre ce que le client paiera chaque mois, outil par outil, avec les vrais prix publics. Un gros bouton par agent fait apparaître le résultat. |
 | **Le devis** | Ton prix (et ton geste commercial s'il y en a un), la TVA selon ton statut, le **délai de livraison** bien visible, le paiement en deux fois, le déroulé, la signature. |
-| **Le message d'envoi** | Un message WhatsApp ou email, prêt à copier, avec le ton de l'appel (tu ou vous). |
+| **Les messages WhatsApp** | Prêts à copier, à chaque fois : un pour envoyer la démo (avec la précision que c'est une maquette), un pour le devis une fois complété. |
 
 ## Utilisation en 1 message
 
@@ -28,11 +28,11 @@ Si tu as déjà le repo sur ton ordinateur, ouvre son dossier dans Claude Code e
 2. Il écrit le diagnostic : ce que le client vend, son vrai problème, les agents à lui proposer.
 3. Il regarde le LinkedIn (ou le site) du client pour reprendre sa charte. LinkedIn demande d'être connecté : il passe par **Claude in Chrome**, dans ton navigateur où tu es connecté. Sans lien, il fait une charte sobre adaptée au métier.
 4. Il vérifie les prix des outils (abonnements, crédits) sur leurs pages officielles.
-5. **Il construit la démo et le devis d'une traite, les vérifie, les publie et te les ouvre.** Ce qu'il ne sait pas encore (ton prix, ta TVA, les infos de ta société, l'adresse du client) est surligné « à compléter », jamais inventé.
+5. **Il construit la démo et le devis d'une traite, les vérifie, les publie et te les ouvre**, avec **le message WhatsApp** prêt à copier pour envoyer la démo. Ce qu'il ne sait pas encore (ton prix, ta TVA, les infos de ta société, l'adresse du client) est surligné « à compléter », jamais inventé.
 6. **Ensuite, il te pose ses questions, toutes en une fois** :
    - la première fois seulement, les infos de ta société pour le devis : nom, adresse, numéro, régime de TVA. Elles restent dans `entreprise.local.json`, sur ton ordinateur, jamais sur GitHub ;
    - pour chaque client : le prix (HT ou TTC), un éventuel geste commercial, le délai de livraison, le paiement, ce qui reste flou dans l'appel, son adresse, son LinkedIn ou son site.
-7. Avec tes réponses, il complète et republie les deux artefacts **aux mêmes liens**, puis te donne le message d'envoi.
+7. Avec tes réponses, il complète et republie les deux artefacts **aux mêmes liens**, puis te donne le message WhatsApp pour envoyer le devis.
 
 ## Ce qu'il te faut
 

@@ -7,7 +7,7 @@ Ce repo transforme **un ou plusieurs appels avec un prospect, enregistrés sur F
 | **La démo** | Le client, par lien ou en partage d'écran | Son futur outil : ses agents comme de petits employés animés, avec pour chacun sa fiche **Input · Contexte · Output**, ce qu'il coûte et un gros bouton qui fait apparaître le résultat. Ses outils connectés, ses réglages, et un onglet **Crédits** qui dit ce qu'il paie, outil par outil. Le tout aux couleurs de son LinkedIn ou de son site. (`templates/artefact/`) |
 | **Le devis** | Le client | Le prix que **l'utilisateur** a fixé, le geste commercial s'il y en a un, la TVA, le délai de livraison bien visible, le paiement en deux fois, le déroulé, la signature. (`templates/devis/`) |
 
-Plus, dans le chat : **le message d'envoi** (WhatsApp ou email) à copier-coller.
+Plus, dans le chat, **à chaque fois** : **le message WhatsApp** à copier-coller pour envoyer la démo (étape 8), puis celui du devis une fois complété (étape 9).
 
 La méthode est dans `docs/methode-dddc.md` : lis-la avant de commencer. On l'utilise dans **Claude Code, dans l'app Claude de bureau** : tu as l'outil **Artifact**, sers-t'en.
 
@@ -121,11 +121,45 @@ Copie `templates/devis/index.html` dans `demos/<id>/devis.html` et remplis le bl
 5. **Ouvre les deux artefacts** pour l'utilisateur, tout de suite (outil Artifact `open`, sinon `open "<lien>"` dans le terminal).
 6. Écris les deux liens (et les slugs) dans `demos/<id>/liens.md`. Pour toute modification ensuite : republie le même fichier, au même lien. Une fois un artefact partagé, le client voit chaque nouvelle version tout de suite : préviens l'utilisateur.
 
-## Étape 8 · Le message, dans le chat : les liens d'abord, les questions ensuite
+## Étape 8 · Dans le chat : les liens, le message WhatsApp, puis les questions
 
 1. Les deux liens, chacun sur sa ligne : « Démo : … » et « Devis : … » (déjà ouverts).
 2. En 3 lignes : son vrai problème, les agents et pourquoi, ce que ça lui coûtera par mois (onglet Crédits).
-3. **Les questions, toutes en une fois**, pour compléter ce qui est « à compléter » ou « à confirmer ». Avec l'outil `AskUserQuestion` (4 questions maximum par appel, deux appels de suite si besoin ; pour une réponse libre comme un prix, propose 2 ou 3 options plausibles, l'utilisateur peut toujours taper « Autre »). Sans cet outil, un seul message numéroté. Ne pose que les questions utiles :
+3. **Le message WhatsApp pour envoyer la démo**, prêt à copier, dans un bloc de code, **à chaque fois**. Annonce-le d'une ligne (« Écrit pour : <prénom du client>, sur WhatsApp, en le vouvoyant/tutoyant »). Il présente **la démo seule** : le devis attend les réponses aux questions. Suis ce modèle (exemple fictif), sans le recopier mot pour mot :
+
+   ```text
+   Bonjour Marc,
+
+   J'ai vu que l'appel avec <qui a mené l'appel> était fort intéressant ! Je voulais être là mais je n'ai pas pu 😅
+
+   Du coup, j'ai déjà commencé à faire une petite démo de ce à quoi ressembleraient vos agents IA :
+
+   <lien de la démo>
+
+   5 agents sur-mesure & autonomes, chacun avec une tâche :
+
+   – le "Détective" trouve chaque semaine les architectes et agences de votre zone ;
+   – le "Facteur" leur écrit un email personnalisé, dans vos brouillons ;
+   – le "Relanceur" relance ceux qui n'ont pas répondu, et s'arrête dès qu'ils répondent ;
+   – l'"Analyste" vous montre les rendez-vous obtenus.
+
+   Vous relisez et validez tout. <Sa grande crainte, et la réponse en une phrase.> L'onglet « Crédits » montre ce que ça coûte chaque mois.
+
+   (C'est une maquette visuelle : elle montre à quoi ressemblera votre outil, mais les agents ne sont pas encore branchés. Ils le seront une fois construits avec vos propres outils, dans une interface comme celle-ci.)
+
+   Les entreprises et les chiffres sont des exemples. Dites-moi ce qui vous parle ou ce qui manque ☺️
+
+   <signature>
+   ```
+
+   Règles du message :
+   - **Une phrase d'accroche** qui rattache le message à l'appel. Si l'utilisateur n'a pas mené l'appel lui-même, dis-le simplement, comme dans le modèle. S'il l'a mené, remplace par un merci pour l'échange.
+   - **Une ligne par agent** : son surnom entre guillemets et ce qu'il fait pour le client, avec **les mots et les chiffres du client** (« au lieu des 2 à 3 jours actuels »).
+   - **La phrase entre parenthèses est obligatoire** : la démo est une maquette, les agents ne sont pas encore branchés. Adapte « vos propres outils » au cas du client (ses documents, sa boîte mail…).
+   - **Tu ou vous** : comme dans l'appel par défaut. Si l'utilisateur a déjà dit sa préférence pour ce client, suis-la.
+   - **Signature** : le champ `signatureMessage` de `entreprise.local.json`. S'il n'existe pas encore : `<ton prénom>`, et demande-le à l'étape suivante.
+   - Deux emojis maximum. Aucune date de rendez-vous non confirmée. Pas de prix tant que le devis n'est pas complet.
+4. **Les questions, toutes en une fois**, pour compléter ce qui est « à compléter » ou « à confirmer ». Avec l'outil `AskUserQuestion` (4 questions maximum par appel, deux appels de suite si besoin ; pour une réponse libre comme un prix, propose 2 ou 3 options plausibles, l'utilisateur peut toujours taper « Autre »). Sans cet outil, un seul message numéroté. Ne pose que les questions utiles :
 
    **A. Une seule fois : l'entreprise de l'utilisateur** (pour le devis), si `entreprise.local.json` n'existe pas : nom légal de la société, nom commercial, adresse, numéro d'immatriculation (SIRET, company number…), régime de TVA (TVA française 20 %, micro-entreprise en franchise, société hors UE, autre), nom de contact, prénom pour signer les messages. Enregistre les réponses dans `entreprise.local.json` (modèle : `entreprise.example.json`). Ce fichier ne part jamais sur GitHub.
 
@@ -138,13 +172,13 @@ Copie `templates/devis/index.html` dans `demos/<id>/devis.html` et remplis le bl
    6. **Son LinkedIn ou son site**, si l'appel ne le donne pas.
    7. **Une date de rendez-vous** entendue dans l'appel : faut-il la reprendre dans le message ? Ne la reprends jamais sans confirmation.
 
-4. Le rappel : « Les artefacts sont privés. Pour les envoyer, ouvre-les et partage-les depuis le menu Partager. Ne les partage pas avant d'avoir répondu : le devis contient encore des champs à compléter. »
+5. Le rappel : « Les artefacts sont privés. Pour les envoyer, ouvre-les et partage-les depuis le menu Partager. Ne les partage pas avant d'avoir répondu : le devis contient encore des champs à compléter. »
 
 ## Étape 9 · Compléter, republier, puis le message d'envoi
 
 Avec les réponses : mets à jour `entreprise.local.json`, le bloc `DEVIS` (et la démo si un point flou change), puis **republie chaque artefact à son lien existant** (même slug). Rouvre-les. Si l'utilisateur a donné le LinkedIn ou le site du client, refais l'étape 3 et republie la démo.
 
-Puis donne **le message d'envoi**, prêt à copier, dans un bloc de code : WhatsApp par défaut, **tu ou vous comme dans l'appel**, signé avec le prénom de `entreprise.local.json`. Il présente la démo et le devis, le prix (et le geste commercial avec sa raison, s'il y en a un), le délai de livraison après paiement, et invite à poser des questions. Pas de date de rendez-vous non confirmée.
+Puis donne **le message WhatsApp pour envoyer le devis**, prêt à copier, dans un bloc de code, dans le même ton que celui de l'étape 8 (même tu ou vous, même signature). Court : il rappelle la démo en une ligne, présente le devis, le prix (et le geste commercial avec sa raison, s'il y en a un), le délai de livraison après paiement, et invite à poser des questions. Pas de date de rendez-vous non confirmée.
 
 ---
 
