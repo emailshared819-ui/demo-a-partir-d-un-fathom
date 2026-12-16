@@ -8,5 +8,6 @@ Lien(s) Fathom : $ARGUMENTS
 Applique le workflow complet décrit dans `CLAUDE.md` (étapes 0 à 9).
 
 - Si plusieurs liens concernent le même client, ou si ce client a déjà un dossier dans `demos/`, fusionne : un seul dossier, une seule démo, un seul devis, aux mêmes liens.
-- Pose **toutes tes questions en une fois à l'étape 3** (prix HT ou TTC, geste commercial, délai, paiement, points flous, adresse du client, son LinkedIn ou son site, et les infos de la société si `entreprise.local.json` n'existe pas), **avant** de générer la démo ou le devis. Ensuite, enchaîne sans t'arrêter.
+- Ne t'arrête pas pour poser des questions : génère la démo et le devis jusqu'au bout, avec « à compléter » pour ce que tu ne sais pas (prix, TVA, infos de la société, adresse du client…). Publie-les et **ouvre-les**.
+- **Ensuite seulement**, pose toutes tes questions en une fois (étape 8). Avec les réponses, complète et republie aux mêmes liens, puis donne le message d'envoi (étape 9).
 - Ne mets aucune information personnelle (la tienne, celle de l'utilisateur ou de ses clients) ailleurs que dans `demos/` et `entreprise.local.json`.

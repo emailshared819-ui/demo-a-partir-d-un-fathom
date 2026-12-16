@@ -993,9 +993,9 @@ function vueComposer(v, a, n) {
   const empC = employe(a, { grand: true });
   if (a.ctaTitre) v.append(h("section", { class: "cta" }, empC ? empC.el : null, h("div", {}, h("h2", { text: a.ctaTitre }), h("p", { text: a.ctaTexte || a.role }))));
   v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: a.titreZone || "Nouveau post" }), h("span", { class: "grow" }), outilsChips(a)),
-    h("div", { class: "compose" }, h("div", { class: "form" }, h("div", { class: "small muted", text: "1. Le type de post" }), types, aide, champs.length ? h("div", { class: "small muted", text: T("2. Ton idée (facultatif)", "2. Votre idée (facultatif)") }) : null, champs.map((x) => x.el), go),
+    h("div", { class: "compose" }, h("div", { class: "form" }, h("div", { class: "small muted", text: a.reseau === false ? "1. Le type de document" : "1. Le type de post" }), types, aide, champs.length ? h("div", { class: "small muted", text: T("2. Ton idée (facultatif)", "2. Votre idée (facultatif)") }) : null, champs.map((x) => x.el), go),
       h("div", { class: "preview" }, post, h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, planifier, editer), note))));
-  v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: "Programmés" })), q));
+  v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: a.titreFile || "Programmés" })), q));
 }
 
 // --- Séquence de relances : « Lancer les relances » ---
@@ -1102,7 +1102,7 @@ function vueCredits(v) {
   const majSolde = () => { soldeEl.textContent = r.solde.toFixed(2).replace(".", ",") + " $"; jauge.style.width = Math.min(100, (r.solde / 30) * 100) + "%"; jauge.className = r.solde < r.seuil ? "bas" : ""; };
   const auto = h("input", { type: "checkbox", id: "auto-recharge", checked: true });
   const frais = (r.montant * r.frais).toFixed(2).replace(".", ",");
-  const recharger = h("button", { class: "btn primary", type: "button", text: `Recharger ${r.montant} $`, onclick: () => { r.solde += r.montant; majSolde(); info.textContent = `Rechargé : +${r.montant} $ de crédits (${frais} $ de frais OpenRouter). En vrai, le paiement se fait sur ton compte OpenRouter, par carte. (démo)`; } });
+  const recharger = h("button", { class: "btn primary", type: "button", text: `Recharger ${r.montant} $`, onclick: () => { r.solde += r.montant; majSolde(); info.textContent = `Rechargé : +${r.montant} $ de crédits ${r.frais ? "(" + frais + " $ de frais " + (C.fournisseur || "OpenRouter") + ") " : ""}En vrai, le paiement se fait sur ton compte ${C.fournisseur || "OpenRouter"}, par carte. (démo)`; } });
   const conso = h("button", { class: "btn", type: "button", text: "Simuler un mois d'utilisation", onclick: () => { r.solde = Math.max(0, r.solde - (r.consoMois || 9)); majSolde(); info.textContent = r.solde < r.seuil ? (auto.checked ? `Solde sous ${r.seuil} $ : la recharge automatique ajoute ${r.montant} $. (démo)` : `Solde sous ${r.seuil} $ : tu reçois un email pour recharger. Sans crédits, les agents s'arrêtent, rien n'est perdu. (démo)`) : `Un mois d'utilisation : environ ${r.consoMois || 9} $ consommés. (démo)`; if (r.solde < r.seuil && auto.checked) { r.solde += r.montant; setTimeout(majSolde, 700); } } });
   majSolde();
   v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: C.titreRecharge || "Crédits IA (OpenRouter)" }), h("span", { class: "grow" }), h("span", { class: "status new", text: "Solde de démo" })),

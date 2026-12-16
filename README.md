@@ -1,6 +1,6 @@
 # Démo + devis automatisés à partir d'un Fathom
 
-Tu as eu un ou plusieurs appels avec un prospect, enregistrés sur Fathom. Tu colles les liens dans Claude Code. Il te pose quelques questions (ton prix, ton délai, ce qui reste flou), puis il te prépare deux **artefacts Claude** prêts à envoyer, et le message qui va avec :
+Tu as eu un ou plusieurs appels avec un prospect, enregistrés sur Fathom. Tu colles les liens dans Claude Code. Il te prépare tout de suite deux **artefacts Claude** et te les ouvre, puis il te pose ses questions (ton prix, ton délai, ce qui reste flou) pour les compléter, et te donne le message qui va avec :
 
 | Livrable | Ce qu'il y a dedans |
 |---|---|
@@ -26,12 +26,13 @@ Si tu as déjà le repo sur ton ordinateur, ouvre son dossier dans Claude Code e
 
 1. Claude Code récupère les appels (plusieurs appels avec le même client sont fusionnés).
 2. Il écrit le diagnostic : ce que le client vend, son vrai problème, les agents à lui proposer.
-3. **Il te pose ses questions, toutes en une fois** :
+3. Il regarde le LinkedIn (ou le site) du client pour reprendre sa charte. LinkedIn demande d'être connecté : il passe par **Claude in Chrome**, dans ton navigateur où tu es connecté. Sans lien, il fait une charte sobre adaptée au métier.
+4. Il vérifie les prix des outils (abonnements, crédits) sur leurs pages officielles.
+5. **Il construit la démo et le devis d'une traite, les vérifie, les publie et te les ouvre.** Ce qu'il ne sait pas encore (ton prix, ta TVA, les infos de ta société, l'adresse du client) est surligné « à compléter », jamais inventé.
+6. **Ensuite, il te pose ses questions, toutes en une fois** :
    - la première fois seulement, les infos de ta société pour le devis : nom, adresse, numéro, régime de TVA. Elles restent dans `entreprise.local.json`, sur ton ordinateur, jamais sur GitHub ;
    - pour chaque client : le prix (HT ou TTC), un éventuel geste commercial, le délai de livraison, le paiement, ce qui reste flou dans l'appel, son adresse, son LinkedIn ou son site.
-4. Il regarde le LinkedIn (ou le site) du client pour reprendre sa charte. LinkedIn demande d'être connecté : il passe par **Claude in Chrome**, dans ton navigateur où tu es connecté.
-5. Il vérifie les prix des outils (abonnements, crédits) sur leurs pages officielles.
-6. Il construit la démo et le devis, les vérifie, les publie, et te donne les liens et le message d'envoi.
+7. Avec tes réponses, il complète et republie les deux artefacts **aux mêmes liens**, puis te donne le message d'envoi.
 
 ## Ce qu'il te faut
 
@@ -44,7 +45,7 @@ Si tu as déjà le repo sur ton ordinateur, ouvre son dossier dans Claude Code e
 ## Les questions qu'on se pose
 
 **Il va inventer un prix ?**
-Non. Il te le demande toujours avant de générer le devis. Les seuls prix qu'il cherche lui-même sont ceux des outils (Unipile, Buffer, OpenRouter…), sur leurs pages officielles, avec la date et le lien.
+Non. Le devis affiche « Prix à compléter » tant que tu ne le lui as pas donné, et il te le demande juste après t'avoir ouvert les artefacts. Les seuls prix qu'il cherche lui-même sont ceux des outils (Unipile, Buffer, OpenRouter…), sur leurs pages officielles, avec la date et le lien.
 
 **Mes infos de société vont se retrouver sur GitHub ?**
 Non. Elles sont dans `entreprise.local.json`, et les données de tes clients dans `demos/`. Les deux sont ignorés par git. Le repo ne contient que des exemples fictifs.

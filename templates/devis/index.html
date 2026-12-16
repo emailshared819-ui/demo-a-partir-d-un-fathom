@@ -144,6 +144,10 @@ const V = (vous, tu) => (DEVIS.vous === false ? tu : vous);
 const manque = (label) => h("span", { class: "flag", text: label + " à compléter" });
 const val = (x, label) => (x && String(x).trim() ? x : manque(label));
 const euros = (n) => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+// Prix pas encore donné (montant: null) : chaque montant s'affiche « à compléter », jamais inventé
+const prixOk = typeof DEVIS.prix.montant === "number";
+const tvaOk = !!DEVIS.prix.tva;
+const M = (n, label) => (prixOk && Number.isFinite(n) ? euros(n) : manque(label || "Montant"));
 
 // Totaux selon la TVA
 const P = DEVIS.prix;
@@ -182,16 +186,16 @@ root.append(
       h("div", { class: "tbl" }, h("table", {},
         h("thead", {}, h("tr", {}, h("th", { text: "" }), h("th", { text: "Désignation" }), h("th", { class: "r", text: "Montant" }))),
         h("tbody", {}, DEVIS.lignes.map((l, i) => h("tr", {}, h("td", { class: "n", text: i + 1 }), h("td", {}, h("b", { text: l.titre }), h("small", { text: l.detail })), h("td", { class: "r incl", text: "inclus" }))),
-          h("tr", {}, h("td"), h("td", {}, h("b", { text: "Forfait global" })), h("td", { class: "r" }, h("b", { text: euros(taux ? ht : P.montant) + (taux ? " HT" : "") }))))))),
+          h("tr", {}, h("td"), h("td", {}, h("b", { text: "Forfait global" })), h("td", { class: "r" }, h("b", {}, M(taux ? ht : P.montant, "Prix"), prixOk && taux ? " HT" : ""))))))),
     h("div", { class: "totals" },
-      P.prixHabituel ? h("div", { class: "barre" }, h("span", { text: "Prix habituel" }), h("span", { text: euros(P.prixHabituel) })) : null,
-      P.prixHabituel ? h("div", { class: "geste" }, h("span", { text: "Geste commercial" }), h("span", { text: "− " + euros(P.prixHabituel - P.montant) })) : null,
-      h("div", {}, h("span", { text: "Total HT" }), h("span", { text: euros(ht) })),
-      h("div", {}, h("span", { text: taux ? "TVA 20 %" : "TVA" }), h("span", { text: taux ? euros(tvaMontant) : (P.tva === "aucune" ? "—" : "non applicable*") })),
-      h("div", { class: "ttc" }, h("span", { text: taux ? "Total TTC" : "Total à payer" }), h("span", { text: euros(ttc) })),
+      P.prixHabituel ? h("div", { class: "barre" }, h("span", { text: "Prix habituel" }), h("span", {}, M(P.prixHabituel))) : null,
+      P.prixHabituel ? h("div", { class: "geste" }, h("span", { text: "Geste commercial" }), h("span", {}, prixOk ? "− " : "", M(P.prixHabituel - P.montant))) : null,
+      h("div", {}, h("span", { text: "Total HT" }), h("span", {}, M(ht, "Total HT"))),
+      h("div", {}, h("span", { text: taux ? "TVA 20 %" : "TVA" }), h("span", {}, !tvaOk ? manque("Régime de TVA") : taux ? M(tvaMontant, "TVA") : (P.tva === "aucune" ? "—" : "non applicable*"))),
+      h("div", { class: "ttc" }, h("span", { text: taux ? "Total TTC" : "Total à payer" }), h("span", {}, M(ttc, "Total"))),
       mention ? h("span", { class: "mention", text: (taux ? "" : "* ") + mention }) : null),
     h("div", {}, h("h2", { text: "Paiement" }),
-      h("div", { class: "pay" }, DEVIS.paiement.map((p) => h("div", {}, h("div", { class: "lab", text: p.label }), h("div", { class: "amt", text: euros(Math.round(ttc * p.part * 100) / 100) }), h("div", { class: "when", text: p.quand }))))),
+      h("div", { class: "pay" }, DEVIS.paiement.map((p) => h("div", {}, h("div", { class: "lab", text: p.label }), h("div", { class: "amt" }, M(Math.round(ttc * p.part * 100) / 100)), h("div", { class: "when", text: p.quand }))))),
     h("div", {}, h("h2", { text: "Déroulé" }), h("ol", { class: "steps" }, DEVIS.deroule.map((d) => { const [t, ...r] = d.split(" · "); return h("li", {}, h("span", {}, h("b", { text: t }), r.length ? " · " + r.join(" · ") : "")); }))),
     DEVIS.mesure ? h("div", { class: "box" }, h("p", {}, h("b", { text: V("Ce que vous pourrez mesurer. ", "Ce que tu pourras mesurer. ") }), DEVIS.mesure)) : null,
     h("div", {}, h("div", { class: "lab", text: "Conditions" }), h("ul", { class: "terms" }, DEVIS.conditions.map((c) => h("li", { text: c })))),

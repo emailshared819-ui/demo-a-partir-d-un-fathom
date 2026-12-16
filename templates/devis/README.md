@@ -4,7 +4,7 @@ Une page artefact, envoyée au client avec la démo. Elle se remplit avec le blo
 
 ## D'où viennent les infos
 - **L'émetteur** (toi) : `entreprise.local.json`, à la racine du repo. Claude Code le crée la première fois en te posant les questions. Ce fichier est dans `.gitignore` : il ne part jamais sur GitHub.
-- **Le prix, la TVA, le délai, le paiement, le geste commercial** : tes réponses aux questions posées avant la génération. Claude Code n'invente jamais un prix.
+- **Le prix, la TVA, le délai, le paiement, le geste commercial** : tes réponses aux questions posées juste après la première publication. Avant, `prix.montant`, `prix.base` et `prix.tva` valent `null` : tous les montants s'affichent « à compléter ». Claude Code n'invente jamais un prix.
 - **Les lignes de la prestation** : les agents de la démo, plus le tableau de bord, l'onboarding, le coaching et la maintenance.
 - **Le client** : son nom et son entreprise viennent de l'appel. Son adresse, seulement si tu la donnes.
 

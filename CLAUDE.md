@@ -11,7 +11,7 @@ Plus, dans le chat : **le message d'envoi** (WhatsApp ou email) à copier-coller
 
 La méthode est dans `docs/methode-dddc.md` : lis-la avant de commencer. On l'utilise dans **Claude Code, dans l'app Claude de bureau** : tu as l'outil **Artifact**, sers-t'en.
 
-Dès que l'utilisateur colle un ou plusieurs liens `https://fathom.video/share/...`, déroule le workflow ci-dessous. Tu poses **toutes tes questions en une fois, à l'étape 3, avant de générer quoi que ce soit**. Ensuite, tu enchaînes sans redemander de confirmation. Parle à l'utilisateur en français, tutoie-le, fais des phrases simples.
+Dès que l'utilisateur colle un ou plusieurs liens `https://fathom.video/share/...`, déroule **tout** le workflow ci-dessous d'une traite, **sans t'arrêter pour poser de questions** : diagnostic, charte, crédits, démo, devis, vérification, publication. Ce que tu ne sais pas encore (prix, TVA, infos de sa société, adresse du client, point flou) reste **« à compléter »** ou **« à confirmer »**, jamais inventé. Tu publies les deux artefacts, **tu les ouvres** pour l'utilisateur, et **seulement ensuite** tu poses toutes tes questions en une fois (étape 8). Avec ses réponses, tu complètes et tu **republies aux mêmes liens** (étape 9). Parle à l'utilisateur en français, tutoie-le, fais des phrases simples.
 
 Ce qu'il faut garder en tête :
 
@@ -35,15 +35,15 @@ node scripts/fetch-fathom.mjs "<lien-fathom>"
 
 Le script écrit `demos/<titre-de-l-appel>/fathom.md`. Une fois l'appel lu, renomme le dossier en `demos/<metier-prenom>/` (minuscules, sans accents, ex. `cuisiniste-marc`). C'est `<id>` dans la suite.
 
-**Plusieurs appels avec le même client** (même prénom, même entreprise ou même produit, même si le titre Fathom diffère) : un seul dossier. Pour ajouter un appel à un client existant : `node scripts/fetch-fathom.mjs "<lien>" demos/<id>` (le script écrit `fathom-2.md`, `fathom-3.md`…). Lis-les tous dans l'ordre des dates : le plus récent l'emporte quand ils se contredisent, et les promesses s'additionnent. En cas de doute sur « est-ce le même client ? », demande (tu peux le faire à l'étape 3).
+**Plusieurs appels avec le même client** (même prénom, même entreprise ou même produit, même si le titre Fathom diffère) : un seul dossier. Pour ajouter un appel à un client existant : `node scripts/fetch-fathom.mjs "<lien>" demos/<id>` (le script écrit `fathom-2.md`, `fathom-3.md`…). Lis-les tous dans l'ordre des dates : le plus récent l'emporte quand ils se contredisent, et les promesses s'additionnent. En cas de doute sur « est-ce le même client ? », fusionne si c'est probable et pose la question à l'étape 8.
 
-**Si le client a déjà ses artefacts** (`demos/<id>/liens.md` existe) : republie chacun **à son lien existant** (paramètre `url` de l'outil Artifact, après `action: "read"`). Le client garde les mêmes liens.
+**Si le client a déjà ses artefacts** (`demos/<id>/liens.md` existe) : republie chacun **à son lien existant** (même slug, après avoir relu la version en ligne). Le client garde les mêmes liens.
 
 **Si le script échoue** : relance-le une fois. Sinon, ouvre le lien dans un navigateur (navigateur intégré ou Claude in Chrome), attends une dizaine de secondes, lis le texte de la page, clique sur l'onglet « Transcript » (en JavaScript : l'élément dont le texte est exactement `TRANSCRIPT`), attends 3 secondes et relis. En dernier recours, demande à l'utilisateur de coller la transcription (« Copy Transcript » sur Fathom). N'utilise jamais un simple fetch, WebFetch ou curl : la page est vide sans JavaScript.
 
 ## Étape 2 · Le diagnostic → `demos/<id>/diagnostic.md`
 
-Lis **toute** la transcription, pas seulement le résumé Fathom (il contient parfois des erreurs). Les noms sont souvent mal transcrits : vérifie l'orthographe sur son profil LinkedIn ou son site à l'étape 4, et marque `à confirmer` ce dont tu n'es pas sûr.
+Lis **toute** la transcription, pas seulement le résumé Fathom (il contient parfois des erreurs). Les noms sont souvent mal transcrits : vérifie l'orthographe sur son profil LinkedIn ou son site à l'étape 3, et marque `à confirmer` ce dont tu n'es pas sûr. Note au fur et à mesure, à la fin du diagnostic, **les questions à poser à l'étape 8**.
 
 **S'il n'y a pas assez de matière** (appel vide, coupé, on ne sait pas ce que le client vend) : arrête-toi. N'invente rien, ne publie rien. Écris `diagnostic.md` avec ce que tu sais et les questions à poser, et dis-le à l'utilisateur.
 
@@ -57,34 +57,20 @@ Sinon, écris :
 6. **Les agents**, dans l'ordre où ils travaillent. Si son idée est « un gros agent qui fait tout », découpe-la en **3 à 5 agents** qui font chacun une seule chose. Tout ce qui lui a été promis pendant les appels doit apparaître dans un agent. Ajoute au besoin un agent **Relances** (sans suivi, les contacts tombent à l'eau) et un agent **Suivi des résultats** (il veut voir ce que l'outil lui rapporte) : marque-les `[IDÉE AJOUTÉE]`.
 7. **Les informations sensibles** (santé, conflits, remarques sur des tiers) : seulement ici, jamais dans la démo ni le devis.
 
-## Étape 3 · Les questions, toutes en une fois, AVANT de générer
-
-Ne génère ni la démo ni le devis avant d'avoir les réponses. Pose les questions avec l'outil `AskUserQuestion` (4 questions maximum par appel : fais deux appels de suite si besoin ; pour une réponse libre comme un prix, propose 2 ou 3 options plausibles, l'utilisateur peut toujours taper « Autre »). Sans cet outil, pose-les dans un seul message numéroté et attends la réponse.
-
-**A. Une seule fois : l'entreprise de l'utilisateur** (pour le devis). Si `entreprise.local.json` existe, relis-le et ne repose pas ces questions. Sinon, demande : nom légal de la société, nom commercial, adresse, numéro d'immatriculation (SIRET, company number…), régime de TVA (TVA française 20 %, micro-entreprise en franchise, société hors UE, autre), nom de contact, prénom pour signer les messages. Enregistre les réponses dans `entreprise.local.json` (modèle : `entreprise.example.json`). Ce fichier ne part jamais sur GitHub.
-
-**B. Pour chaque client :**
-1. **Le prix** à facturer, et s'il est **HT ou TTC**. Tu ne proposes jamais de prix toi-même comme une évidence, et tu n'en inventes jamais.
-2. **Un geste commercial ?** Si oui, le prix habituel (affiché barré) et la raison à donner dans le message (ex. un délai de réponse).
-3. **Le délai de livraison** (par défaut : 2 semaines maximum après l'acompte) et **le paiement** (par défaut : 50 % à la signature, le travail démarre à réception, 50 % à la livraison). Le suivi compris (par défaut : 3 mois de coaching et de maintenance).
-4. **Ce qui reste flou dans l'appel** et change la démo : un canal, un outil, un agent promis à confirmer, le tu ou le vous si l'appel est ambigu.
-5. **L'adresse du client** pour le devis (sinon le champ restera « à compléter »).
-6. **Son LinkedIn ou son site**, si l'appel ne le donne pas (pour la charte de l'étape 4).
-
-Ne reprends **aucune date de rendez-vous** entendue dans l'appel (« on se revoit le 6 ») dans le devis ou le message sans que l'utilisateur la confirme : ce qui compte, c'est le délai de livraison après paiement.
-
-## Étape 4 · La charte du client (LinkedIn ou site)
+## Étape 3 · La charte du client (LinkedIn ou site)
 
 La démo doit ressembler à **son** univers : couleurs, typo des titres, accroche, style de ses visuels et de ses posts.
 
-1. Ouvre son profil LinkedIn (ou son site). LinkedIn demande d'être connecté : le navigateur intégré ne l'est généralement pas. Utilise **Claude in Chrome**, dans le navigateur où l'utilisateur est connecté : `list_connected_browsers`, puis essaie chaque navigateur relié (`select_browser`) jusqu'à voir le profil, pas la page « Join LinkedIn ». Ne te connecte jamais à la place de l'utilisateur. Si aucun navigateur n'est connecté, demande des captures d'écran (bannière, en-tête, 2 posts avec image).
+Si l'appel ne donne ni LinkedIn ni site : ne t'arrête pas. Fais une charte sobre et crédible pour son métier (sans prétendre que c'est la sienne), note-le dans `charte.md`, et demande le lien à l'étape 8.
+
+1. Ouvre son profil LinkedIn (ou son site). LinkedIn demande d'être connecté : le navigateur intégré ne l'est généralement pas. Utilise **Claude in Chrome**, dans le navigateur où l'utilisateur est connecté : `list_connected_browsers`, puis essaie chaque navigateur relié (`select_browser`) jusqu'à voir le profil, pas la page « Join LinkedIn ». Ne te connecte jamais à la place de l'utilisateur. Si aucun navigateur n'est connecté, fais la charte sobre et demande des captures d'écran (bannière, en-tête, 2 posts avec image) à l'étape 8.
 2. Relève : les couleurs de la bannière (fond, couleur des titres, couleur d'accent), le style de typo (à empattements ou non), l'accroche et ses mots-clés, son titre de profil, sa ville, une phrase signature s'il en a une, le style de ses images de posts (fond, décor), la façon dont il écrit ses posts (format des titres, longueur, hashtags, mention légale).
 3. Vérifie l'orthographe exacte de son nom.
 4. N'utilise **jamais** sa photo ni ses images : la démo montre ses initiales. Ferme les onglets que tu as ouverts.
 
-Ces infos vont dans `demos/<id>/charte.md`, puis dans la démo (étape 6).
+Ces infos vont dans `demos/<id>/charte.md`, puis dans la démo (étape 5).
 
-## Étape 5 · Les crédits : ce que le client paiera chaque mois
+## Étape 4 · Les crédits : ce que le client paiera chaque mois
 
 Pour chaque outil dont les agents ont besoin, **vérifie le prix sur la page de tarifs officielle, le jour même** (recherche web), et note la source et la date. Les prix changent : ne reprends jamais un prix de mémoire. Repères et outils habituels : `docs/cles-et-outils.md`.
 
@@ -93,7 +79,7 @@ Pour chaque outil dont les agents ont besoin, **vérifie le prix sur la page de 
 - Ce qui n'a pas de prix officiel clair (ex. le prix d'une image) : « à confirmer sur les premiers essais ».
 - Attention aux devises : n'additionne pas des € et des $ sans le dire.
 
-## Étape 6 · La démo → `demos/<id>/demo.html`, publiée en artefact
+## Étape 5 · La démo → `demos/<id>/demo.html`, publiée en artefact
 
 Copie `templates/artefact/index.html` dans `demos/<id>/demo.html`, lis-la, puis personnalise trois endroits (le README du template les détaille) :
 
@@ -107,40 +93,58 @@ Copie `templates/artefact/index.html` dans `demos/<id>/demo.html`, lis-la, puis 
    - `activite` et `enDirect` : quelques événements, toujours marqués « (exemple) ».
    - `agents` (3 à 5), chacun avec :
      - `equipe` : un **surnom de petit employé** (« La Plume », « Le Détective », « Le Facteur », « Le Relanceur », « L'Analyste »…), son animation (`plume`, `loupe`, `facteur`, `relance`, `analyste`, `bulle`), une phrase de repos (« Prochain lot lundi 8 h »), 3 à 5 phrases de travail **avec ses vrais mots** (« J'ouvre tes deux livres… »), une phrase de fin.
-     - `fiche` : **Input** (`lancement` : « Automatique », « Manuel » ou « Automatique + manuel » ; `quand` ; `recoit`), **Contexte** (`fixe` : ce qu'il sait toujours, ex. ses livres, sa charte, sa cible ; `variable` : ce qui change à chaque tâche, ex. le profil du prospect, l'actu), **Output** (`rend`), `cout` (en une phrase, depuis l'étape 5), `validation` (true/false) et `validationTexte` (qui valide quoi, avant quelle publication).
+     - `fiche` : **Input** (`lancement` : « Automatique », « Manuel » ou « Automatique + manuel » ; `quand` ; `recoit`), **Contexte** (`fixe` : ce qu'il sait toujours, ex. ses livres, sa charte, sa cible ; `variable` : ce qui change à chaque tâche, ex. le profil du prospect, l'actu), **Output** (`rend`), `cout` (en une phrase, depuis l'étape 4), `validation` (true/false) et `validationTexte` (qui valide quoi, avant quelle publication).
      - Le contenu déjà écrit selon la vue : `table` (10 à 15 **vraies entreprises** de sa cible, sources publiques, source indiquée, jamais de particuliers nommés), `inbox` (un message complet pour au moins 3 lignes + un `modele` avec `{nom}` pour les autres), `composer` (un exemple complet **dans son style d'écriture** pour chaque type de post, et `visuels` pour l'image à sa charte), `sequence`, `stats` (tout marqué « exemple » sauf ses vrais chiffres), `chat`.
      - `consigne` de chaque agent qui écrit : métier, cible, ton, règles, format, et « N'invente aucun fait sur la personne ou l'entreprise à qui tu écris. »
-   - `credits` (étape 5) : `resume` (3 ou 4 chiffres : abonnements fixes, crédits par mois, gratuits, total par mois), `outils` (une carte par outil avec prix, type, à quoi il sert, quels agents, ce qu'il faut faire, lien vers les tarifs), `actions` (coût par action et total), `baseCalcul`, `recharge` (solde d'exemple, seuil, montant, consommation mensuelle), `maj` (« Prix publics vérifiés le <date> »).
+   - `credits` (étape 4) : `resume` (3 ou 4 chiffres : abonnements fixes, crédits par mois, gratuits, total par mois), `outils` (une carte par outil avec prix, type, à quoi il sert, quels agents, ce qu'il faut faire, lien vers les tarifs), `actions` (coût par action et total), `baseCalcul`, `recharge` (solde d'exemple, seuil, montant, consommation mensuelle), `maj` (« Prix publics vérifiés le <date> »).
 
 Règles : ses mots, son métier, ses vrais outils. Aucun jargon (pas de « API », « webhook », « prompt »). Jamais de montant en euros inventé pour ses résultats : les chiffres inventés sont marqués « (exemple) ».
 
-## Étape 7 · Le devis → `demos/<id>/devis.html`, publié en artefact
+## Étape 6 · Le devis → `demos/<id>/devis.html`, publié en artefact
 
 Copie `templates/devis/index.html` dans `demos/<id>/devis.html` et remplis le bloc `DEVIS` (voir `templates/devis/README.md`) :
 
-- `emetteur` depuis `entreprise.local.json` ; `client` depuis l'appel et l'étape 3 (champ vide = « à compléter », jamais inventé).
+- `emetteur` depuis `entreprise.local.json`. S'il n'existe pas encore : champs vides (`""`, `[]`), ils s'affichent « à compléter ». `client` depuis l'appel (champ vide = « à compléter », jamais inventé).
 - `vous` selon l'appel ; `numero` (`DEV-<année>-<suite>`), `date` du jour, `validite` (+30 jours par défaut).
 - `objet` en 2 phrases ; `lignes` = les agents de la démo, puis tableau de bord, onboarding et coaching, maintenance.
-- `prix` : montant, base HT/TTC et régime de TVA **donnés par l'utilisateur**, `prixHabituel` s'il y a un geste commercial.
-- `delai`, `paiement`, `deroule` selon l'étape 3. Le délai doit sauter aux yeux : « livré en 2 semaines maximum à compter de la réception de l'acompte ».
+- `prix` : montant, base HT/TTC et régime de TVA **donnés par l'utilisateur**, `prixHabituel` s'il y a un geste commercial. Tant qu'il ne les a pas donnés : `montant: null`, `base: null`, `tva: null`. Tous les montants (forfait, totaux, TVA, acompte, solde) s'affichent alors « à compléter ».
+- `delai`, `paiement`, `deroule` : les valeurs par défaut (2 semaines maximum après l'acompte, 50 % / 50 %, 3 mois de coaching et de maintenance) ou celles de `entreprise.local.json`, à confirmer à l'étape 8. Le délai doit sauter aux yeux : « livré en 2 semaines maximum à compter de la réception de l'acompte ».
 - `mesure` : ce que le tableau de bord lui montrera (ce qui répond à son besoin de ROI).
 - `conditions` : rappelle que les abonnements et crédits des outils (onglet Crédits de la démo) sont à sa charge, sur des comptes à son nom.
 
-## Étape 8 · Vérifier, puis publier
+## Étape 7 · Vérifier, puis publier
 
 1. Ouvre chaque page une fois dans le navigateur intégré (`file://…/demos/<id>/demo.html?v=1`). Un fichier local s'ouvre comme une page figée qui garde son état : pour repartir de zéro, rouvre-le avec un autre `?v=`. Découpe tes tests JavaScript en appels de moins de 40 secondes.
 2. Démo : « Lancer mes agents » (chaque petit employé attend son tour, travaille, coche « terminé »), chaque agent et son bouton, sa fiche Input · Contexte · Output, l'onglet Crédits (cartes, recharge), Connexions, Réglages. Regarde une capture du tableau de bord : la bannière doit rappeler son LinkedIn.
 3. Devis : totaux justes, geste commercial, délai visible, aucun champ inventé.
-4. Publie la démo avec l'outil **Artifact** et `capabilities: {"sample": {}}` (« Réécrire avec l'IA » fait alors écrire Claude en direct). Publie le devis sans capacité.
-5. Écris les deux liens dans `demos/<id>/liens.md`. Pour toute modification ensuite : republie le même fichier, au même lien. Une fois un artefact partagé, le client voit chaque nouvelle version tout de suite : préviens l'utilisateur.
+4. Publie la démo avec l'outil **Artifact** et `capabilities: {"sample": {}}` (« Réécrire avec l'IA » fait alors écrire Claude en direct). Publie le devis sans capacité. (Avec les outils `claude-artifacts` : `publish_files`, puis `declare_capabilities` avec `{"sample": {}}` pour la démo.) Chaque page commence par `<!DOCTYPE html>`.
+5. **Ouvre les deux artefacts** pour l'utilisateur, tout de suite (outil Artifact `open`, sinon `open "<lien>"` dans le terminal).
+6. Écris les deux liens (et les slugs) dans `demos/<id>/liens.md`. Pour toute modification ensuite : republie le même fichier, au même lien. Une fois un artefact partagé, le client voit chaque nouvelle version tout de suite : préviens l'utilisateur.
 
-## Étape 9 · Le message final, dans le chat
+## Étape 8 · Le message, dans le chat : les liens d'abord, les questions ensuite
 
-1. Les deux liens, chacun sur sa ligne : « Démo : … » et « Devis : … ».
+1. Les deux liens, chacun sur sa ligne : « Démo : … » et « Devis : … » (déjà ouverts).
 2. En 3 lignes : son vrai problème, les agents et pourquoi, ce que ça lui coûtera par mois (onglet Crédits).
-3. Ce qui reste « à compléter » dans le devis ou « à confirmer » dans la démo.
-4. **Le message d'envoi**, prêt à copier, dans un bloc de code : WhatsApp par défaut, **tu ou vous comme dans l'appel**, signé avec le prénom de `entreprise.local.json`. Il présente la démo et le devis, le prix (et le geste commercial avec sa raison, s'il y en a un), le délai de livraison après paiement, et invite à poser des questions. Pas de date de rendez-vous non confirmée.
-5. Le rappel : « Les artefacts sont privés. Pour les envoyer, ouvre-les et partage-les depuis le menu Partager. »
+3. **Les questions, toutes en une fois**, pour compléter ce qui est « à compléter » ou « à confirmer ». Avec l'outil `AskUserQuestion` (4 questions maximum par appel, deux appels de suite si besoin ; pour une réponse libre comme un prix, propose 2 ou 3 options plausibles, l'utilisateur peut toujours taper « Autre »). Sans cet outil, un seul message numéroté. Ne pose que les questions utiles :
+
+   **A. Une seule fois : l'entreprise de l'utilisateur** (pour le devis), si `entreprise.local.json` n'existe pas : nom légal de la société, nom commercial, adresse, numéro d'immatriculation (SIRET, company number…), régime de TVA (TVA française 20 %, micro-entreprise en franchise, société hors UE, autre), nom de contact, prénom pour signer les messages. Enregistre les réponses dans `entreprise.local.json` (modèle : `entreprise.example.json`). Ce fichier ne part jamais sur GitHub.
+
+   **B. Pour chaque client :**
+   1. **Le prix** à facturer, et s'il est **HT ou TTC**. Tu ne proposes jamais de prix toi-même comme une évidence, et tu n'en inventes jamais.
+   2. **Un geste commercial ?** Si oui, le prix habituel (affiché barré) et la raison à donner dans le message.
+   3. **Le délai, le paiement et le suivi** : les valeurs par défaut du devis conviennent-elles ?
+   4. **Ce qui reste flou dans l'appel** et change la démo (un canal, un outil, un agent promis, le tu ou le vous si l'appel est ambigu) : dis ce que tu as choisi par défaut.
+   5. **L'adresse du client** pour le devis.
+   6. **Son LinkedIn ou son site**, si l'appel ne le donne pas.
+   7. **Une date de rendez-vous** entendue dans l'appel : faut-il la reprendre dans le message ? Ne la reprends jamais sans confirmation.
+
+4. Le rappel : « Les artefacts sont privés. Pour les envoyer, ouvre-les et partage-les depuis le menu Partager. Ne les partage pas avant d'avoir répondu : le devis contient encore des champs à compléter. »
+
+## Étape 9 · Compléter, republier, puis le message d'envoi
+
+Avec les réponses : mets à jour `entreprise.local.json`, le bloc `DEVIS` (et la démo si un point flou change), puis **republie chaque artefact à son lien existant** (même slug). Rouvre-les. Si l'utilisateur a donné le LinkedIn ou le site du client, refais l'étape 3 et republie la démo.
+
+Puis donne **le message d'envoi**, prêt à copier, dans un bloc de code : WhatsApp par défaut, **tu ou vous comme dans l'appel**, signé avec le prénom de `entreprise.local.json`. Il présente la démo et le devis, le prix (et le geste commercial avec sa raison, s'il y en a un), le délai de livraison après paiement, et invite à poser des questions. Pas de date de rendez-vous non confirmée.
 
 ---
 

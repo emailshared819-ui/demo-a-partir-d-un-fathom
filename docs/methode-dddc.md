@@ -40,7 +40,7 @@ Tu la présentes dès le premier appel, sous forme de question : « Dans un mond
 
 - **Un seul prix, sans abonnement.** Le montant dépend du client : en B2B, chaque projet est différent. Tiens compte de ce qu'il t'a dit de son budget.
 - **Dedans** : les agents, livrés en 2 semaines maximum après l'acompte, et 3 mois de coaching.
-- **Le prix, c'est toi qui le fixes.** Le repo te le demande avant de générer le devis, avec la TVA, le délai et un éventuel geste commercial. Il n'invente jamais de prix.
+- **Le prix, c'est toi qui le fixes.** Le repo prépare le devis avec « prix à compléter », te l'ouvre, puis te demande le prix, la TVA, le délai et un éventuel geste commercial. Il n'invente jamais de prix.
 - **Le paiement** : 50 % à la commande, 50 % à la livraison.
 - **Un seul agent pour commencer.** Tout livrer d'un coup serait trop cher et trop long. Les autres agents de sa liste, il te les achète ensuite.
 
@@ -109,7 +109,7 @@ Puis laisse-le se présenter. S'il part loin, coupe-le gentiment : « Excuse-moi
 
 ## Entre les deux appels : la démo et le devis
 
-Le repo te les prépare en une fois, après t'avoir posé ses questions (prix, délai, TVA, ce qui reste flou). Tu peux aussi lui demander l'audit en présentation, si tu veux le montrer.
+Le repo te les prépare et te les ouvre d'une traite, puis te pose ses questions (prix, délai, TVA, ce qui reste flou) et les complète aux mêmes liens. Tu peux aussi lui demander l'audit en présentation, si tu veux le montrer.
 
 ### L'audit (optionnel), à montrer au début du deuxième appel
 

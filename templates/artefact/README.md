@@ -18,9 +18,9 @@ L'exemple du fichier est fictif (un cuisiniste, « Atelier Martin »).
 - **Crédits** : ce que le client paiera chaque mois. Le résumé, une carte par outil (abonnement, crédits à recharger, gratuit, déjà payé, à chiffrer), le coût de chaque action et le total, un solde de crédits avec recharge (automatique ou non).
 
 ## Personnaliser (3 endroits)
-1. **La charte** : le bloc « CHARTE DU CLIENT » en haut du `<style>`. Ses couleurs en clair et en sombre, `--serif` pour la police des titres (à charger aussi dans le `<link>` Google Fonts), `--ban-*` pour la bannière, `--vis-*` pour les images de posts. Prends-les sur son LinkedIn ou son site (voir l'étape 4 de `CLAUDE.md`).
+1. **La charte** : le bloc « CHARTE DU CLIENT » en haut du `<style>`. Ses couleurs en clair et en sombre, `--serif` pour la police des titres (à charger aussi dans le `<link>` Google Fonts), `--ban-*` pour la bannière, `--vis-*` pour les images de posts. Prends-les sur son LinkedIn ou son site (voir l'étape 3 de `CLAUDE.md`).
 2. **Le `<title>`** : « Nom de son activité · Agents ».
-3. **Le bloc `DEMO`** en bas de la page (voir l'étape 6 de `CLAUDE.md`) : `app`, `client`, `banniere`, `connexions`, `reglages`, `activite`, `enDirect`, `agents` (avec `equipe` et `fiche` pour chacun) et `credits`.
+3. **Le bloc `DEMO`** en bas de la page (voir l'étape 5 de `CLAUDE.md`) : `app`, `client`, `banniere`, `connexions`, `reglages`, `activite`, `enDirect`, `agents` (avec `equipe` et `fiche` pour chacun) et `credits`.
 
 Tout le contenu est écrit à l'avance, pour que chaque bouton montre un résultat même sans Claude.
 
