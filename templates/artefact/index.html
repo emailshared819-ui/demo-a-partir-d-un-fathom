@@ -848,7 +848,7 @@ function banniere() {
 let journee = false;
 function vueAccueil(v) {
   const nb = DEMO.agents.length;
-  entete(DEMO.client?.prenom ? `Bonjour ${DEMO.client.prenom}` : "Tableau de bord", T(`Ton équipe de ${nb} agents travaille pour ${DEMO.app.nom}. Clique sur un agent pour voir son poste de travail.`, `Votre équipe de ${nb} agents travaille pour ${DEMO.app.nom}. Cliquez sur un agent pour voir son poste de travail.`));
+  entete(DEMO.client?.prenom ? `Bonjour ${DEMO.client.prenom}` : "Tableau de bord", DEMO.accueil?.sousTitre || T(`Tes ${nb} agents sont prêts. Clique sur l'un d'eux pour voir comment il travaille.`, `Vos ${nb} agents sont prêts. Cliquez sur l'un d'eux pour voir comment il travaille.`));
   const cartes = DEMO.agents.map((a, i) => {
     const barre = h("div", { class: "bar" }, h("span"));
     const statut = h("span", { class: "status " + (journee ? "ok" : ""), text: journee ? "Terminé" : "Prêt" });
