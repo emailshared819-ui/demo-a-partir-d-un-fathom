@@ -15,17 +15,17 @@ L'exemple du fichier est fictif (un cuisiniste, « Atelier Martin »).
   - `chat` : une fenêtre de discussion (chatbot, agent vocal montré à l'écrit).
 - **Réglages** : cible, offre, ton, signature, règles, modifiables pendant la démo.
 - **Connexions** : ses outils, ce que les agents en font et ce qu'ils coûtent.
-- **Crédits** : ce que le client paiera chaque mois. Le résumé, une carte par outil (abonnement, crédits à recharger, gratuit, déjà payé, à chiffrer), le coût de chaque action et le total, un solde de crédits avec recharge (automatique ou non).
+- **Abonnement** : ce que le client paiera chaque mois. Par défaut, l'IA tourne sur **son abonnement Claude, via Claude Code** : le résumé, une carte par outil (Claude Pro d'abord, puis gratuit, déjà payé, à chiffrer), chaque action « Inclus » avec son poids (léger, moyen, lourd). Dans le cas d'exception aux crédits API, `recharge: {...}` ajoute un solde avec recharge (automatique ou non).
 
 ## Personnaliser (3 endroits)
 1. **La charte** : le bloc « CHARTE DU CLIENT » en haut du `<style>`. Ses couleurs en clair et en sombre, `--serif` pour la police des titres (à charger aussi dans le `<link>` Google Fonts), `--ban-*` pour la bannière, `--vis-*` pour les images de posts. Prends-les sur son LinkedIn ou son site (voir l'étape 3 de `CLAUDE.md`).
 2. **Le `<title>`** : « Nom de son activité · Agents ».
-3. **Le bloc `DEMO`** en bas de la page (voir l'étape 5 de `CLAUDE.md`) : `app`, `client`, `banniere`, `connexions`, `reglages`, `activite`, `enDirect`, `agents` (avec `equipe` et `fiche` pour chacun) et `credits`.
+3. **Le bloc `DEMO`** en bas de la page (voir l'étape 5 de `CLAUDE.md`) : `app`, `client`, `banniere`, `connexions`, `reglages`, `activite`, `enDirect`, `agents` (avec `equipe` et `fiche` pour chacun) et `credits` (affiché dans l'onglet Abonnement).
 
 Tout le contenu est écrit à l'avance, pour que chaque bouton montre un résultat même sans Claude.
 
 ## Vérifier
-Ouvre `file://…/demo.html?v=1` dans le navigateur intégré. Une page locale garde son état : pour repartir de zéro, rouvre-la avec un autre `?v=`. Teste « Lancer mes agents », chaque agent, l'onglet Crédits.
+Ouvre `file://…/demo.html?v=1` dans le navigateur intégré. Une page locale garde son état : pour repartir de zéro, rouvre-la avec un autre `?v=`. Teste « Lancer mes agents », chaque agent, l'onglet Abonnement.
 
 ## Publier
 Avec l'outil **Artifact** et `capabilities: {"sample": {}}`. « Réécrire avec l'IA » et les générateurs font alors écrire Claude en direct, avec le compte Claude de la personne qui regarde (la première fois, Claude demande d'autoriser la page).

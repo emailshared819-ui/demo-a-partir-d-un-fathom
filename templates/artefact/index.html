@@ -4,8 +4,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap">
 <!--
   DÉMO « APPLI » : le futur outil du client, écran par écran. Chaque agent est un petit employé animé, avec sa fiche
-  Input · Contexte · Output, ce qu'il coûte, et un gros bouton qui fait apparaître le résultat. Onglet Crédits : ce que
-  le client paie, outil par outil. Publier avec capabilities: {"sample": {}}.
+  Input · Contexte · Output, ce qu'il coûte, et un gros bouton qui fait apparaître le résultat. Onglet Abonnement : ce que
+  le client paie, outil par outil (l'IA tourne sur SON abonnement Claude, via Claude Code). Publier avec capabilities: {"sample": {}}.
   À personnaliser : 1) le bloc « CHARTE DU CLIENT » ci-dessous (couleurs, typo, prises sur son LinkedIn ou son site),
   2) la police dans le <link> Google Fonts juste au-dessus, 3) le bloc DEMO en bas de la page.
   Tout se personnalise dans le bloc DEMO (en bas). Vues possibles par agent :
@@ -425,12 +425,12 @@ a{color:var(--accent)}
 <script>
 // ===== À PERSONNALISER PAR CLAUDE CODE POUR CHAQUE CLIENT =====
 // Exemple FICTIF (Atelier Martin). Tout ce qui est inventé reste marqué « (exemple) ». Jamais de montant en euros inventé
-// pour le client ; les prix des outils (onglet Crédits) viennent des pages de tarifs officielles, avec leur date.
+// pour le client ; les prix des outils (onglet Abonnement) viennent des pages de tarifs officielles, avec leur date.
 // La charte (couleurs, typo) se règle dans le bloc « CHARTE DU CLIENT » du <style>, en haut de la page.
 const DEMO = {
   app: { nom: "Atelier Martin", sousTitre: "Prospection automatique · Marc", initiales: "AM", accent: "", tu: true },
   client: { prenom: "Marc" },
-  pied: "Démo préparée pour Atelier Martin. Les entreprises, les chiffres, les statuts et les réponses sont des exemples. Les prix des outils sont publics (onglet Crédits).",
+  pied: "Démo préparée pour Atelier Martin. Les entreprises, les chiffres, les statuts et les réponses sont des exemples. Les prix des outils sont publics (onglet Abonnement).",
 
   // Bannière façon profil LinkedIn / site du client : reprend son accroche, ses mots-clés et son style
   banniere: {
@@ -447,13 +447,13 @@ const DEMO = {
 
   accueil: { titre: "Lance ta semaine de prospection", texte: "Un clic : l'agent 1 publie tes réalisations, l'agent 2 trouve des entreprises, l'agent 3 écrit les emails, l'agent 4 relance, l'agent 5 fait le bilan. Toi, tu valides et tu réponds.", bouton: "Lancer mes agents" },
 
-  // Les outils : ce que les agents en font, et ce que ça coûte (détail dans l'onglet Crédits)
+  // Les outils : ce que les agents en font, et ce que ça coûte (détail dans l'onglet Abonnement)
   connexions: [
     { nom: "Gmail", initiale: "G", compte: "contact@atelier-martin.fr (exemple)", role: "Les emails partent de ta boîte, dans « Envoyés ». Les réponses arrivent chez toi.", cout: "Déjà payé" },
     { nom: "Google Sheets", initiale: "S", compte: "Fichier « Prospects 2027 »", role: "La liste des entreprises et leur statut, mise à jour par les agents.", cout: "Gratuit" },
     { nom: "Buffer", initiale: "B", compte: "Publication programmée", role: "Publie tes réalisations sur Instagram et LinkedIn à l'heure prévue.", cout: "Gratuit" },
-    { nom: "OpenRouter", initiale: "O", compte: "L'IA qui écrit", role: "Écrit les posts, les emails, les relances et le bilan.", cout: "Crédits (exemple)" },
-    { nom: "Trigger.dev", initiale: "T", compte: "Le réveil des agents", role: "Lance chaque agent à son heure, tout seul.", cout: "Gratuit" },
+    { nom: "Claude", initiale: "C", compte: "Ton abonnement Claude, via Claude Code", role: "Écrit les posts, les emails, les relances et le bilan. Tourne sur ton abonnement : pas de crédits à recharger.", cout: "Abonnement" },
+    { nom: "Ton ordinateur", initiale: "O", compte: "Le réveil des agents", role: "Lance chaque agent à son heure, tout seul, quand l'ordinateur est allumé.", cout: "Déjà payé" },
     { nom: "Google Maps", initiale: "M", compte: "Recherche publique", role: "Trouve les entreprises de ta zone.", cout: "À chiffrer", etat: "à brancher" }
   ],
 
@@ -484,7 +484,7 @@ const DEMO = {
     {
       id: "posts", nom: "Publier mes réalisations", vue: "composer", actif: true,
       role: "Écrit tes posts à partir de tes photos de chantier, dans ton ton, avec l'image à ta charte.",
-      outils: ["OpenRouter", "Buffer"], stat: { valeur: "2", libelle: "posts prêts à valider (exemple)" },
+      outils: ["Claude", "Buffer"], stat: { valeur: "2", libelle: "posts prêts à valider (exemple)" },
       // Le petit employé animé : anim = plume | loupe | facteur | relance | analyste | bulle
       equipe: { surnom: "La Plume", anim: "plume", repos: "En pause · prochain post lundi 7 h", travail: ["Je regarde tes photos de chantier…", "Je cherche l'accroche…", "J'écris dans ton style…", "Je prépare l'image…"], fini: "2 posts et leurs images t'attendent" },
       attente: "Rédaction du post et de son image",
@@ -513,7 +513,7 @@ const DEMO = {
         fixe: ["Tes anciens posts et ton site : ton style, tes mots", "Ta charte (couleurs, logo) pour l'image", "Ta cible, ton offre, tes règles (onglet Réglages)"],
         variable: ["Les photos du chantier de la semaine", "Les sujets déjà publiés, pour ne pas te répéter", "Les posts qui ont le mieux marché (donnés par l'agent 5)"],
         rend: ["Un post complet : accroche, texte, question finale", "Son image à ta charte", "Une place dans ton planning, publiée par Buffer"],
-        cout: "Quelques centimes par post (crédits OpenRouter, exemple). Publication par Buffer : gratuit.",
+        cout: "Inclus dans ton abonnement Claude. Publication par Buffer : gratuit.",
         validation: true,
         validationTexte: "À valider par toi avant publication. Rien ne part sans toi."
       }
@@ -540,7 +540,7 @@ const DEMO = {
         fixe: ["La description de ta cible (onglet Réglages)", "Ton fichier : les entreprises déjà contactées sont écartées"],
         variable: ["Les résultats Google Maps du jour", "Le site de chaque entreprise (projets récents, actualité)"],
         rend: ["Une liste d'entreprises avec la raison du choix", "Le statut de chacune, mis à jour au fil des agents"],
-        cout: "Recherche : à chiffrer selon l'outil. Tri : quelques centimes par entreprise (crédits OpenRouter, exemple).",
+        cout: "Recherche : à chiffrer selon l'outil. Tri : inclus dans ton abonnement Claude.",
         validation: false,
         validationTexte: "Pas de validation obligatoire. Tu peux retirer une ligne ; sinon le lot passe à l'agent 3."
       }
@@ -548,7 +548,7 @@ const DEMO = {
     {
       id: "emails", nom: "Préparer les emails", vue: "inbox", actif: true,
       role: "Écrit un email personnalisé pour chaque entreprise. Il attend ta validation dans tes brouillons Gmail.",
-      outils: ["Gmail", "OpenRouter"], stat: { valeur: "12", libelle: "brouillons à valider (exemple)" },
+      outils: ["Gmail", "Claude"], stat: { valeur: "12", libelle: "brouillons à valider (exemple)" },
       equipe: { surnom: "Le Facteur", anim: "facteur", repos: "Prêt · tournée chaque jour à 9 h", travail: ["Je lis le site de l'entreprise…", "J'écris l'email…", "Je vérifie le ton…", "Je range dans tes brouillons…"], fini: "Emails prêts à valider" },
       bouton: "Préparer les emails", attente: "Rédaction", ctaTitre: "Un email personnalisé pour chaque entreprise", ctaTexte: "Ils arrivent dans tes brouillons Gmail. Tu lis, tu corriges si besoin, tu valides.",
       boite: "Brouillons · contact@atelier-martin.fr (exemple)",
@@ -570,7 +570,7 @@ const DEMO = {
         fixe: ["Ton offre, ton ton, ta signature, tes règles", "Les règles CNIL de l'email B2B : se présenter, permettre de se désinscrire"],
         variable: ["Le site et les projets récents de l'entreprise"],
         rend: ["Un email personnalisé dans tes brouillons Gmail", "Le statut mis à jour dans ton Google Sheets"],
-        cout: "Envoi depuis ta boîte : rien de plus. Rédaction : quelques centimes par email (crédits OpenRouter, exemple).",
+        cout: "Envoi depuis ta boîte : rien de plus. Rédaction : incluse dans ton abonnement Claude.",
         validation: true,
         validationTexte: "Le premier lot est à valider par toi. Ensuite, tu peux laisser l'agent envoyer seul. Les réponses, c'est toujours toi."
       }
@@ -578,7 +578,7 @@ const DEMO = {
     {
       id: "relances", nom: "Relancer", vue: "sequence", actif: true,
       role: "Relance les prospects qui n'ont pas répondu, et s'arrête dès qu'ils répondent.",
-      outils: ["Gmail", "OpenRouter"], stat: { valeur: "5", libelle: "relances cette semaine (exemple)" },
+      outils: ["Gmail", "Claude"], stat: { valeur: "5", libelle: "relances cette semaine (exemple)" },
       equipe: { surnom: "Le Relanceur", anim: "relance", repos: "Surveille les réponses · passage à 10 h", travail: ["Je regarde qui n'a pas répondu…", "J'attends le bon délai…", "J'écris une relance légère…", "Quelqu'un a répondu : je m'arrête…"], fini: "1 prospect a répondu, à toi de jouer" },
       bouton: "Lancer les relances", attente: "Relance", ctaTitre: "Personne n'est oublié", ctaTexte: "Les prospects sans réponse sont relancés au bon moment. Tout s'arrête dès qu'ils répondent.",
       etapes: [
@@ -596,7 +596,7 @@ const DEMO = {
         fixe: ["Tes règles : 2 relances maximum, ton léger"],
         variable: ["L'historique de l'échange avec ce prospect", "Ta dernière réalisation publiée, comme prétexte de relance"],
         rend: ["Une relance courte, envoyée au bon moment", "Une alerte pour toi dès qu'un prospect répond (et l'agent s'arrête)"],
-        cout: "Envoi depuis ta boîte : rien de plus. Rédaction : moins d'un centime par relance (crédits OpenRouter, exemple).",
+        cout: "Envoi depuis ta boîte : rien de plus. Rédaction : incluse dans ton abonnement Claude.",
         validation: false,
         validationTexte: "Pas de validation : les textes et les délais sont fixés une fois, ici. Tu peux les modifier à tout moment."
       }
@@ -604,7 +604,7 @@ const DEMO = {
     {
       id: "bilan", nom: "Suivre les résultats", vue: "stats", actif: true,
       role: "Te montre chaque semaine ce que l'outil te rapporte, jusqu'aux rendez-vous obtenus, et propose des ajustements.",
-      outils: ["Google Sheets", "OpenRouter"], stat: { valeur: "3", libelle: "rendez-vous ce mois (exemple)" },
+      outils: ["Google Sheets", "Claude"], stat: { valeur: "3", libelle: "rendez-vous ce mois (exemple)" },
       equipe: { surnom: "L'Analyste", anim: "analyste", repos: "Prochain bilan vendredi 17 h", travail: ["Je compte les emails envoyés…", "Je mesure les réponses…", "Je compare avec la semaine dernière…", "Je prépare mes conseils…"], fini: "Bilan prêt (exemple)" },
       bouton: "Faire le bilan", attente: "Calcul des résultats", ctaTitre: "Tu vois ce que ça te rapporte", ctaTexte: "Chaque semaine : les emails envoyés, les réponses et les rendez-vous obtenus.", apres: "Bilan à jour.",
       titreZone: "Cette semaine", titreGraph: "De l'email au rendez-vous (exemple)",
@@ -630,39 +630,45 @@ const DEMO = {
         fixe: ["Ton objectif : des rendez-vous avec des architectes et des agences", "Les bilans des semaines précédentes"],
         variable: ["Les emails qui ont eu des réponses, et ceux qui n'en ont pas eu"],
         rend: ["Un bilan de la semaine en chiffres", "Des ajustements proposés pour les autres agents"],
-        cout: "Quelques centimes par bilan (crédits OpenRouter, exemple).",
+        cout: "Inclus dans ton abonnement Claude.",
         validation: true,
         validationTexte: "Les ajustements sont à valider par toi avant d'être appliqués aux autres agents."
       }
     }
   ],
 
-  // Onglet Crédits : ce que le client paie, outil par outil.
-  // Prix VÉRIFIÉS sur les pages de tarifs officielles le jour de la génération (lien dans source), coûts par action = estimations.
+  // Onglet Abonnement : ce que le client paie, outil par outil.
+  // Par défaut, l'IA tourne sur l'abonnement Claude du client (Pro, ou Max si l'usage le demande), via Claude Code :
+  // aucun crédit à recharger. Prix VÉRIFIÉS sur claude.com/pricing (et les autres pages officielles) le jour de la génération.
   credits: {
-    maj: "EXEMPLE : prix à vérifier sur les pages officielles le jour de la génération. Les volumes et les coûts par action sont des estimations.",
+    titrePage: "Abonnement",
+    intro: "Ce que tu paies chaque mois pour faire tourner tes agents : ton abonnement Claude, et rien d'autre pour l'IA.",
+    maj: "EXEMPLE : prix à vérifier sur les pages officielles le jour de la génération. Le poids de chaque action est une estimation.",
     resume: [
-      { valeur: "0 €", libelle: "d'abonnement fixe (outils déjà payés ou gratuits) (exemple)" },
-      { valeur: "≈ 5 $", libelle: "par mois de crédits IA à recharger (estimation, exemple)" },
+      { valeur: "≈ 20 $", libelle: "par mois : ton abonnement Claude Pro, Claude Code compris (exemple, prix à vérifier)" },
+      { valeur: "0 €", libelle: "de crédits IA à recharger : tout passe par ton abonnement" },
+      { valeur: "0 €", libelle: "pour les autres outils (déjà payés ou gratuits) (exemple)" },
       { valeur: "À chiffrer", libelle: "recherche d'entreprises sur Google Maps" }
     ],
     outils: [
-      { nom: "OpenRouter", initiale: "O", type: "Crédits à recharger", classe: "new", prix: "≈ 5 $/mois (exemple)", sert: "L'IA qui écrit les posts, les emails, les relances et le bilan.", agents: "Tous", detail: "Pas d'abonnement : tu achètes des crédits à l'avance et chaque action en consomme un peu. Des frais s'appliquent à chaque achat de crédits (voir la page officielle).", afaire: "Compte à ton nom, première recharge, recharge automatique conseillée.", source: "https://openrouter.ai/models" },
+      { nom: "Claude Pro", initiale: "C", type: "Abonnement", classe: "new", prix: "≈ 20 $/mois (exemple)", sert: "L'IA qui écrit les posts, les emails, les relances et le bilan, via Claude Code sur ton ordinateur.", agents: "Tous", detail: "Un abonnement fixe, sans crédits à recharger. Claude Code est inclus et partage les limites d'usage de ton abonnement. Si tes agents travaillent beaucoup, l'offre Max donne plus de marge (voir la page officielle).", afaire: "Abonnement à ton nom, Claude Code installé et connecté à ton compte à la livraison.", source: "https://claude.com/pricing" },
       { nom: "Buffer", initiale: "B", type: "Gratuit", classe: "ok", prix: "0 € (exemple)", sert: "Publie tes posts validés à l'heure prévue.", agents: "Agent 1", detail: "L'offre gratuite suffit pour quelques posts par semaine (limites à vérifier sur la page officielle).", afaire: "Compte gratuit, connexion de tes réseaux.", source: "https://buffer.com/pricing" },
-      { nom: "Trigger.dev", initiale: "T", type: "Gratuit", classe: "ok", prix: "0 € (exemple)", sert: "Lance chaque agent à son heure, tout seul.", agents: "Tous", detail: "L'offre gratuite inclut un petit crédit d'usage chaque mois (à vérifier sur la page officielle).", afaire: "Rien : on le crée à ton nom à la livraison.", source: "https://trigger.dev/pricing" },
       { nom: "Gmail · Google Sheets", initiale: "G", type: "Déjà payé", classe: "", prix: "Inchangé", sert: "Ta boîte mail et ton fichier de prospects.", agents: "Agents 2 à 5", detail: "Rien à ajouter.", afaire: "Donner l'accès aux agents à la livraison.", source: "" }
     ],
+    titreActions: "Ce que chaque action pèse sur ton abonnement (estimation, pour un mois)",
+    colonnesActions: ["Action", "Agent", "Coût", "Volume par mois", "Poids"],
     actions: [
-      { action: "Écrire un post", agent: "Agent 1", unitaire: "≈ 0,05 $ (exemple)", volume: "8 posts", total: "≈ 0,40 $" },
-      { action: "Trier une entreprise trouvée", agent: "Agent 2", unitaire: "≈ 0,01 $ (exemple)", volume: "50", total: "≈ 0,50 $" },
-      { action: "Écrire un email", agent: "Agent 3", unitaire: "≈ 0,01 $ (exemple)", volume: "200", total: "≈ 2,00 $" },
-      { action: "Écrire une relance", agent: "Agent 4", unitaire: "≈ 0,005 $ (exemple)", volume: "150", total: "≈ 0,75 $" },
-      { action: "Faire le bilan", agent: "Agent 5", unitaire: "≈ 0,10 $ (exemple)", volume: "4", total: "≈ 0,40 $" }
+      { action: "Écrire un post", agent: "Agent 1", unitaire: "Inclus", volume: "8 posts", total: "Moyen" },
+      { action: "Trier une entreprise trouvée", agent: "Agent 2", unitaire: "Inclus", volume: "50", total: "Léger" },
+      { action: "Écrire un email", agent: "Agent 3", unitaire: "Inclus", volume: "200", total: "Moyen" },
+      { action: "Écrire une relance", agent: "Agent 4", unitaire: "Inclus", volume: "150", total: "Léger" },
+      { action: "Faire le bilan", agent: "Agent 5", unitaire: "Inclus", volume: "4", total: "Moyen" }
     ],
-    totalLigne: "≈ 4 $",
-    totalActions: "≈ 4 $ par mois. On compte 5 $ avec la marge (exemple).",
-    baseCalcul: "Base de calcul : le prix du modèle d'écriture sur OpenRouter (par million de « tokens », des morceaux de mots, lus et écrits), multiplié par ce que lit et écrit chaque action. L'envoi depuis la boîte du client ne coûte rien de plus.",
-    recharge: { solde: 9.4, seuil: 3, montant: 10, frais: 0.055, consoMois: 4 }
+    totalLibelle: "Total IA par mois",
+    totalLigne: "≈ 20 $ (l'abonnement)",
+    totalActions: "Ces volumes tiennent dans un abonnement Pro (estimation, exemple).",
+    baseCalcul: "Le poids dit combien chaque action consomme de tes limites d'usage : léger (quelques lignes lues et écrites), moyen (un texte complet), lourd (de longs documents). Si tu atteins souvent la limite, on passe à l'offre Max.",
+    recharge: null
   }
 };
 // ===============================================================
@@ -713,7 +719,7 @@ async function generer(prompt, el, secours) {
 $("#logo").textContent = DEMO.app.initiales; $("#app-nom").textContent = DEMO.app.nom; $("#app-sous").textContent = DEMO.app.sousTitre;
 $("#foot").textContent = DEMO.pied;
 $("#nb-agents").textContent = `${DEMO.agents.length} agents en ligne`;
-const pages = [{ id: "accueil", nom: "Tableau de bord" }, ...DEMO.agents.map((a, i) => ({ ...a, n: i + 1, agent: a })), { id: "reglages", nom: "Réglages" }, { id: "connexions", nom: "Connexions" }, { id: "credits", nom: "Crédits" }];
+const pages = [{ id: "accueil", nom: "Tableau de bord" }, ...DEMO.agents.map((a, i) => ({ ...a, n: i + 1, agent: a })), { id: "reglages", nom: "Réglages" }, { id: "connexions", nom: "Connexions" }, { id: "credits", nom: "Abonnement" }];
 let courant = "accueil";
 function nav() {
   const n = $("#nav"); n.textContent = "";
@@ -1081,10 +1087,10 @@ function vueConnexions(v) {
   v.append(h("p", { class: "note" }, T("Démo : aucune connexion réelle. Les accès se branchent avec toi le jour de la livraison, sur des comptes à ton nom. ", "Démo : aucune connexion réelle. Les accès se branchent avec vous le jour de la livraison. "), h("button", { class: "btn", type: "button", text: "Voir ce que coûte chaque outil →", onclick: () => aller("credits") })));
 }
 
-// --- Crédits : ce que le client paie, outil par outil ---
+// --- Abonnement : ce que le client paie, outil par outil ---
 function vueCredits(v) {
   const C = DEMO.credits;
-  entete("Crédits", T("Ce que tu paies pour faire tourner tes agents : abonnements, crédits à recharger, outils gratuits.", "Ce que vous payez pour faire tourner vos agents."));
+  entete(C.titrePage || "Abonnement", C.intro || T("Ce que tu paies chaque mois pour faire tourner tes agents.", "Ce que vous payez chaque mois pour faire tourner vos agents."));
   v.append(h("div", { class: "kpis" }, C.resume.map((r) => h("div", { class: "kpi panel" }, h("div", { class: "stat", text: r.valeur }), h("div", { class: "small muted", text: r.libelle })))));
   // Outil par outil : une carte par outil
   const cartes = h("div", { class: "outils" }, C.outils.map((o) => h("article", { class: "outil" },
@@ -1094,15 +1100,16 @@ function vueCredits(v) {
     h("dl", { class: "o-dl" }, h("dt", { text: "Agents" }), h("dd", { text: o.agents }), h("dt", { text: "À faire" }), h("dd", { text: o.afaire })),
     o.source ? h("a", { class: "small", href: o.source, target: "_blank", rel: "noopener", text: "Voir les tarifs officiels ↗" }) : null)));
   v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: T("Ce que tu paies, outil par outil", "Ce que vous payez, outil par outil") }), h("span", { class: "grow" }), h("span", { class: "small muted", text: T("Tous les comptes sont à ton nom.", "Tous les comptes sont à votre nom.") })), cartes));
-  // Crédits OpenRouter : solde et recharge
+  // Crédits à recharger : seulement si le client n'a pas d'abonnement Claude (cas d'exception, recharge: {...})
   const r = C.recharge;
+  if (r) {
   const soldeEl = h("div", { class: "stat" });
   const jauge = h("span");
   const info = h("p", { class: "note" });
   const majSolde = () => { soldeEl.textContent = r.solde.toFixed(2).replace(".", ",") + " $"; jauge.style.width = Math.min(100, (r.solde / 30) * 100) + "%"; jauge.className = r.solde < r.seuil ? "bas" : ""; };
   const auto = h("input", { type: "checkbox", id: "auto-recharge", checked: true });
   const frais = (r.montant * r.frais).toFixed(2).replace(".", ",");
-  const recharger = h("button", { class: "btn primary", type: "button", text: `Recharger ${r.montant} $`, onclick: () => { r.solde += r.montant; majSolde(); info.textContent = `Rechargé : +${r.montant} $ de crédits ${r.frais ? "(" + frais + " $ de frais " + (C.fournisseur || "OpenRouter") + ") " : ""}En vrai, le paiement se fait sur ton compte ${C.fournisseur || "OpenRouter"}, par carte. (démo)`; } });
+  const recharger = h("button", { class: "btn primary", type: "button", text: `Recharger ${r.montant} $`, onclick: () => { r.solde += r.montant; majSolde(); info.textContent = `Rechargé : +${r.montant} $ de crédits ${r.frais ? "(" + frais + " $ de frais " + (C.fournisseur || "Claude") + ") " : ""}En vrai, le paiement se fait sur ton compte ${C.fournisseur || "Claude"}, par carte. (démo)`; } });
   const conso = h("button", { class: "btn", type: "button", text: "Simuler un mois d'utilisation", onclick: () => { r.solde = Math.max(0, r.solde - (r.consoMois || 9)); majSolde(); info.textContent = r.solde < r.seuil ? (auto.checked ? `Solde sous ${r.seuil} $ : la recharge automatique ajoute ${r.montant} $. (démo)` : `Solde sous ${r.seuil} $ : tu reçois un email pour recharger. Sans crédits, les agents s'arrêtent, rien n'est perdu. (démo)`) : `Un mois d'utilisation : environ ${r.consoMois || 9} $ consommés. (démo)`; if (r.solde < r.seuil && auto.checked) { r.solde += r.montant; setTimeout(majSolde, 700); } } });
   majSolde();
   v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: C.titreRecharge || "Crédits IA (OpenRouter)" }), h("span", { class: "grow" }), h("span", { class: "status new", text: "Solde de démo" })),
@@ -1111,11 +1118,12 @@ function vueCredits(v) {
       h("div", { class: "rc-actions" },
         h("label", { class: "toggle", for: "auto-recharge" }, auto, ` Recharge automatique de ${r.montant} $ quand le solde passe sous ${r.seuil} $`),
         h("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, recharger, conso), info))));
-  // Coût par action
+  }
+  // Coût ou poids de chaque action
   const tb2 = h("tbody", {}, C.actions.map((a) => h("tr", {}, h("td", { text: a.action }), h("td", { class: "small", text: a.agent }), h("td", { class: "prix", text: a.unitaire }), h("td", { text: a.volume }), h("td", { class: "prix", text: a.total }))),
-    h("tr", { class: "total" }, h("td", { colspan: "4" }, h("b", { text: "Total crédits IA par mois (estimation)" })), h("td", { class: "prix" }, h("b", { text: C.totalLigne || "" }))));
-  v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: "Combien coûte chaque action (estimation, pour un mois)" })),
-    h("div", { class: "tw" }, h("table", {}, h("thead", {}, h("tr", {}, ["Action", "Agent", "Coût par action", "Volume par mois", "Total"].map((c) => h("th", { text: c })))), tb2)),
+    h("tr", { class: "total" }, h("td", { colspan: "4" }, h("b", { text: C.totalLibelle || "Total crédits IA par mois (estimation)" })), h("td", { class: "prix" }, h("b", { text: C.totalLigne || "" }))));
+  v.append(h("section", { class: "panel" }, h("header", {}, h("h2", { text: C.titreActions || "Combien coûte chaque action (estimation, pour un mois)" })),
+    h("div", { class: "tw" }, h("table", {}, h("thead", {}, h("tr", {}, (C.colonnesActions || ["Action", "Agent", "Coût par action", "Volume par mois", "Total"]).map((c) => h("th", { text: c })))), tb2)),
     h("p", { class: "note pad", text: C.totalActions + " " + C.baseCalcul })));
   v.append(h("p", { class: "note", text: C.maj }));
 }

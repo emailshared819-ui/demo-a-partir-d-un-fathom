@@ -128,7 +128,7 @@ Ce qui fait la différence :
 
 - **Ses agents sont de petits employés animés** (un crayon qui écrit, une loupe qui cherche, une enveloppe qui part). Quand il clique sur « Lancer mes agents », il les voit attendre leur tour, travailler, puis cocher « terminé ». Il comprend que l'outil tourne pour lui.
 - **Chaque agent a sa fiche Input · Contexte · Output** : quand il se lance (automatique ou manuel) et ce qu'il reçoit ; ce qu'il sait toujours (ses livres, sa charte, sa cible) et ce qui change à chaque tâche (le profil du prospect, l'actu) ; ce qu'il rend, et s'il faut valider avant publication.
-- **L'onglet Crédits** dit ce qu'il paiera chaque mois : les abonnements, les crédits à recharger, les outils gratuits, avec les vrais prix publics et le coût de chaque action. Plus de surprise après la signature.
+- **L'onglet Abonnement** dit ce qu'il paiera chaque mois : son abonnement Claude (ses agents tournent dessus, via Claude Code, sans crédits à recharger), ses autres outils, avec les vrais prix publics et le poids de chaque action. Plus de surprise après la signature.
 - **Elle est à ses couleurs** : la bannière, la typo et les images de posts reprennent son LinkedIn ou son site, et les textes reprennent sa façon d'écrire.
 
 Publie-la en **artefact Claude** : dedans, Claude peut répondre en direct, avec ton compte, sans clé API. Le client tape un cas de son métier et voit le résultat s'écrire devant lui. Avec Claude Code, ça te prend quelques heures, et le repo du module le fait pour toi.
@@ -172,7 +172,7 @@ Envoie le devis (l'artefact préparé par le repo), avec :
 - ce qui est compris, et ce qui ne l'est pas ;
 - le prix, le paiement en deux fois (le travail démarre à réception de l'acompte) ;
 - le délai de livraison, bien visible ;
-- ce qu'il paiera chaque mois pour ses outils (onglet Crédits de la démo) ;
+- ce qu'il paiera chaque mois pour ses outils (son abonnement Claude et ses autres outils, onglet Abonnement de la démo) ;
 - les accès dont tu as besoin.
 
 Sois très clair sur ce qu'il achète. Un client qui n'a pas compris ce qu'il a acheté sera déçu, même si le travail est bien fait.
@@ -228,7 +228,7 @@ Tes clients veulent posséder leurs agents et savoir s'en servir. Un client l'a 
 
 Le coaching répond aussi aux deux questions qu'on te posera presque à chaque fois :
 
-- **« Il y a un abonnement ? »** Non. C'est un seul prix, tout est à son nom, et ensuite il ne paie que ses outils : l'onglet Crédits de la démo lui montre lesquels et combien.
+- **« Il y a un abonnement ? »** Non. C'est un seul prix, tout est à son nom, et ensuite il ne paie que ses outils, à commencer par son abonnement Claude, sur lequel tournent ses agents : l'onglet Abonnement de la démo lui montre lesquels et combien.
 - **« Je saurai m'en servir ? »** Oui, c'est exactement le rôle des 3 mois de coaching.
 
 ### Ce que vous faites pendant ces 3 mois

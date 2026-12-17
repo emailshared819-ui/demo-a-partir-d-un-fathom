@@ -4,20 +4,21 @@ Ce repo transforme **un ou plusieurs appels avec un prospect, enregistrés sur F
 
 | Artefact | Pour qui | Ce qu'il y a dedans |
 |---|---|---|
-| **La démo** | Le client, par lien ou en partage d'écran | Son futur outil : ses agents comme de petits employés animés, avec pour chacun sa fiche **Input · Contexte · Output**, ce qu'il coûte et un gros bouton qui fait apparaître le résultat. Ses outils connectés, ses réglages, et un onglet **Crédits** qui dit ce qu'il paie, outil par outil. Le tout aux couleurs de son LinkedIn ou de son site. (`templates/artefact/`) |
+| **La démo** | Le client, par lien ou en partage d'écran | Son futur outil : ses agents comme de petits employés animés, avec pour chacun sa fiche **Input · Contexte · Output**, ce qu'il coûte et un gros bouton qui fait apparaître le résultat. Ses outils connectés, ses réglages, et un onglet **Abonnement** qui dit ce qu'il paie chaque mois : son abonnement Claude (l'IA tourne dessus) et ses autres outils. Le tout aux couleurs de son LinkedIn ou de son site. (`templates/artefact/`) |
 | **Le devis** | Le client | Le prix que **l'utilisateur** a fixé, le geste commercial s'il y en a un, la TVA, le délai de livraison bien visible, le paiement en deux fois, le déroulé, la signature. (`templates/devis/`) |
 
 Plus, dans le chat, **à chaque fois** : **le message WhatsApp** à copier-coller pour envoyer la démo (étape 8), puis celui du devis une fois complété (étape 9).
 
 La méthode est dans `docs/methode-dddc.md` : lis-la avant de commencer. On l'utilise dans **Claude Code, dans l'app Claude de bureau** : tu as l'outil **Artifact**, sers-t'en.
 
-Dès que l'utilisateur colle un ou plusieurs liens `https://fathom.video/share/...`, déroule **tout** le workflow ci-dessous d'une traite, **sans t'arrêter pour poser de questions** : diagnostic, charte, crédits, démo, devis, vérification, publication. Ce que tu ne sais pas encore (prix, TVA, infos de sa société, adresse du client, point flou) reste **« à compléter »** ou **« à confirmer »**, jamais inventé. Tu publies les deux artefacts, **tu les ouvres** pour l'utilisateur, et **seulement ensuite** tu poses toutes tes questions en une fois (étape 8). Avec ses réponses, tu complètes et tu **republies aux mêmes liens** (étape 9). Parle à l'utilisateur en français, tutoie-le, fais des phrases simples.
+Dès que l'utilisateur colle un ou plusieurs liens `https://fathom.video/share/...`, déroule **tout** le workflow ci-dessous d'une traite, **sans t'arrêter pour poser de questions** : diagnostic, charte, abonnement, démo, devis, vérification, publication. Ce que tu ne sais pas encore (prix, TVA, infos de sa société, adresse du client, point flou) reste **« à compléter »** ou **« à confirmer »**, jamais inventé. Tu publies les deux artefacts, **tu les ouvres** pour l'utilisateur, et **seulement ensuite** tu poses toutes tes questions en une fois (étape 8). Avec ses réponses, tu complètes et tu **republies aux mêmes liens** (étape 9). Parle à l'utilisateur en français, tutoie-le, fais des phrases simples.
 
 Ce qu'il faut garder en tête :
 
 - Le client ne sait pas ce qu'est un agent IA. La démo doit lui faire **comprendre comment chaque agent travaille** (quand il se lance, ce qu'il reçoit, ce qu'il sait, ce qu'il rend, s'il faut valider) et lui donner envie : c'est **son** outil, à **ses** couleurs, avec **ses** mots.
 - Sa vraie question est souvent « comment je trouve plus de clients ? », parfois « comment je gagne du temps ? ». Les agents répondent à **sa** douleur principale.
-- Il veut savoir **ce que ça lui coûtera chaque mois** en plus du prix : abonnements, crédits à recharger, outils gratuits. L'onglet Crédits y répond, avec les vrais prix publics.
+- Il veut savoir **ce que ça lui coûtera chaque mois** en plus du prix. L'onglet **Abonnement** y répond, avec les vrais prix publics.
+- **Par défaut, l'IA tourne sur l'abonnement Claude du client, via Claude Code.** Il prend un abonnement Claude à son nom (Pro, ou Max si ses agents travaillent beaucoup). Son tableau de bord et ses agents tournent avec Claude Code, installé sur son ordinateur et connecté à son compte. Pas de clé API, pas de crédits à recharger : un prix fixe par mois. Détails et limites : `docs/cles-et-outils.md`.
 - **Rien de personnel dans le repo.** Le repo est public et partagé. Les données des clients restent dans `demos/`, les infos de l'utilisateur dans `entreprise.local.json`. Ces deux emplacements sont ignorés par git.
 
 ---
@@ -70,14 +71,16 @@ Si l'appel ne donne ni LinkedIn ni site : ne t'arrête pas. Fais une charte sobr
 
 Ces infos vont dans `demos/<id>/charte.md`, puis dans la démo (étape 5).
 
-## Étape 4 · Les crédits : ce que le client paiera chaque mois
+## Étape 4 · L'abonnement : ce que le client paiera chaque mois
 
 Pour chaque outil dont les agents ont besoin, **vérifie le prix sur la page de tarifs officielle, le jour même** (recherche web), et note la source et la date. Les prix changent : ne reprends jamais un prix de mémoire. Repères et outils habituels : `docs/cles-et-outils.md`.
 
-- Classe chaque outil : **Abonnement**, **Crédits à recharger**, **Gratuit**, **Déjà payé** (ce que le client a déjà), **À chiffrer** (quand tu n'as pas trouvé de prix fiable).
-- Pour l'IA (crédits) : calcule un **coût par action** (un post, un email, une invitation, une relance, un bilan) à partir du prix du modèle par million de tokens et d'une estimation de ce que lit et écrit chaque action. Multiplie par un volume mensuel réaliste (ex. 20 invitations par jour ouvré). Écris la base de calcul. Tout ce qui est estimé est marqué « estimation ».
+- **L'IA : l'abonnement Claude du client**, via Claude Code (règle par défaut). Vérifie le prix de Claude Pro et de Claude Max sur https://claude.com/pricing. Le prix est affiché en dollars ; le prix en euros apparaît au paiement : dis-le.
+- Pour chaque action (un post, un email, une relance, un bilan), indique **« Inclus »** et son **poids** sur les limites de l'abonnement : **léger** (quelques lignes lues et écrites), **moyen** (un texte complet), **lourd** (de longs documents). Avec un volume mensuel réaliste, dis si Pro suffit ou si Max est conseillé (« estimation »).
+- Classe les autres outils : **Abonnement**, **Gratuit**, **Déjà payé** (ce que le client a déjà), **À chiffrer** (quand tu n'as pas trouvé de prix fiable). **Crédits à recharger** seulement pour un outil qui n'a pas d'autre formule.
 - Ce qui n'a pas de prix officiel clair (ex. le prix d'une image) : « à confirmer sur les premiers essais ».
 - Attention aux devises : n'additionne pas des € et des $ sans le dire.
+- **Exception** : si le client ne peut pas avoir d'abonnement Claude (son entreprise l'interdit, ou l'outil doit servir à plusieurs personnes sur un serveur), repasse aux crédits API à son nom, avec un coût par action calculé (voir `docs/cles-et-outils.md`), et dis-le à l'étape 8.
 
 ## Étape 5 · La démo → `demos/<id>/demo.html`, publiée en artefact
 
@@ -88,7 +91,7 @@ Copie `templates/artefact/index.html` dans `demos/<id>/demo.html`, lis-la, puis 
 3. **Le bloc `DEMO`** :
    - `app`, `client.prenom` (le tableau de bord dit « Bonjour <prénom> »), `pied` (qui dit ce qui est exemple).
    - `banniere` : son accroche avec un `motCle` mis en couleur, ses `piliers` (les étapes de ses agents), ses initiales, son nom, son titre de profil et sa ville, sa phrase signature, un `decor` proche de sa bannière (`courbe`, `montagnes`, `vagues` ou `aucun`).
-   - `connexions` : ses vrais outils et ceux à brancher, avec leur `cout` en un mot (« 49 €/mois », « Gratuit », « Déjà payé », « Crédits »…).
+   - `connexions` : ses vrais outils et ceux à brancher, avec leur `cout` en un mot (« Abonnement », « 49 €/mois », « Gratuit », « Déjà payé »…). Claude apparaît comme « Claude · ton abonnement, via Claude Code ».
    - `reglages` : sa cible, son offre, **son ton tel qu'il écrit vraiment** (format de ses posts, hashtags, mentions légales), sa signature, ses règles (limites d'envoi, validation, arrêt dès qu'un prospect répond).
    - `activite` et `enDirect` : quelques événements, toujours marqués « (exemple) ».
    - `agents` (3 à 5), chacun avec :
@@ -96,7 +99,7 @@ Copie `templates/artefact/index.html` dans `demos/<id>/demo.html`, lis-la, puis 
      - `fiche` : **Input** (`lancement` : « Automatique », « Manuel » ou « Automatique + manuel » ; `quand` ; `recoit`), **Contexte** (`fixe` : ce qu'il sait toujours, ex. ses livres, sa charte, sa cible ; `variable` : ce qui change à chaque tâche, ex. le profil du prospect, l'actu), **Output** (`rend`), `cout` (en une phrase, depuis l'étape 4), `validation` (true/false) et `validationTexte` (qui valide quoi, avant quelle publication).
      - Le contenu déjà écrit selon la vue : `table` (10 à 15 **vraies entreprises** de sa cible, sources publiques, source indiquée, jamais de particuliers nommés), `inbox` (un message complet pour au moins 3 lignes + un `modele` avec `{nom}` pour les autres), `composer` (un exemple complet **dans son style d'écriture** pour chaque type de post, et `visuels` pour l'image à sa charte), `sequence`, `stats` (tout marqué « exemple » sauf ses vrais chiffres), `chat`.
      - `consigne` de chaque agent qui écrit : métier, cible, ton, règles, format, et « N'invente aucun fait sur la personne ou l'entreprise à qui tu écris. »
-   - `credits` (étape 4) : `resume` (3 ou 4 chiffres : abonnements fixes, crédits par mois, gratuits, total par mois), `outils` (une carte par outil avec prix, type, à quoi il sert, quels agents, ce qu'il faut faire, lien vers les tarifs), `actions` (coût par action et total), `baseCalcul`, `recharge` (solde d'exemple, seuil, montant, consommation mensuelle), `maj` (« Prix publics vérifiés le <date> »).
+   - `credits` (étape 4), affiché dans l'onglet **Abonnement** : `titrePage` et `intro`, `resume` (3 ou 4 chiffres : l'abonnement Claude, 0 € de crédits à recharger, les autres outils, ce qui est à chiffrer), `outils` (une carte par outil avec prix, type, à quoi il sert, quels agents, ce qu'il faut faire, lien vers les tarifs ; la carte Claude Pro en premier), `titreActions`, `colonnesActions` et `actions` (chaque action « Inclus » avec son volume et son poids), `totalLibelle`, `totalLigne`, `totalActions`, `baseCalcul` (ce que veut dire le poids, et quand passer à Max), `recharge: null` (un objet `recharge` seulement dans le cas d'exception aux crédits API), `maj` (« Prix publics vérifiés le <date> »).
 
 Règles : ses mots, son métier, ses vrais outils. Aucun jargon (pas de « API », « webhook », « prompt »). Jamais de montant en euros inventé pour ses résultats : les chiffres inventés sont marqués « (exemple) ».
 
@@ -110,12 +113,12 @@ Copie `templates/devis/index.html` dans `demos/<id>/devis.html` et remplis le bl
 - `prix` : montant, base HT/TTC et régime de TVA **donnés par l'utilisateur**, `prixHabituel` s'il y a un geste commercial. Tant qu'il ne les a pas donnés : `montant: null`, `base: null`, `tva: null`. Tous les montants (forfait, totaux, TVA, acompte, solde) s'affichent alors « à compléter ».
 - `delai`, `paiement`, `deroule` : les valeurs par défaut (2 semaines maximum après l'acompte, 50 % / 50 %, 3 mois de coaching et de maintenance) ou celles de `entreprise.local.json`, à confirmer à l'étape 8. Le délai doit sauter aux yeux : « livré en 2 semaines maximum à compter de la réception de l'acompte ».
 - `mesure` : ce que le tableau de bord lui montrera (ce qui répond à son besoin de ROI).
-- `conditions` : rappelle que les abonnements et crédits des outils (onglet Crédits de la démo) sont à sa charge, sur des comptes à son nom.
+- `conditions` : rappelle que son abonnement Claude et les abonnements de ses autres outils (onglet Abonnement de la démo) sont à sa charge, sur des comptes à son nom.
 
 ## Étape 7 · Vérifier, puis publier
 
 1. Ouvre chaque page une fois dans le navigateur intégré (`file://…/demos/<id>/demo.html?v=1`). Un fichier local s'ouvre comme une page figée qui garde son état : pour repartir de zéro, rouvre-le avec un autre `?v=`. Découpe tes tests JavaScript en appels de moins de 40 secondes.
-2. Démo : « Lancer mes agents » (chaque petit employé attend son tour, travaille, coche « terminé »), chaque agent et son bouton, sa fiche Input · Contexte · Output, l'onglet Crédits (cartes, recharge), Connexions, Réglages. Regarde une capture du tableau de bord : la bannière doit rappeler son LinkedIn.
+2. Démo : « Lancer mes agents » (chaque petit employé attend son tour, travaille, coche « terminé »), chaque agent et son bouton, sa fiche Input · Contexte · Output, l'onglet Abonnement (cartes, poids des actions), Connexions, Réglages. Regarde une capture du tableau de bord : la bannière doit rappeler son LinkedIn.
 3. Devis : totaux justes, geste commercial, délai visible, aucun champ inventé.
 4. Publie la démo avec l'outil **Artifact** et `capabilities: {"sample": {}}` (« Réécrire avec l'IA » fait alors écrire Claude en direct). Publie le devis sans capacité. (Avec les outils `claude-artifacts` : `publish_files`, puis `declare_capabilities` avec `{"sample": {}}` pour la démo.) Chaque page commence par `<!DOCTYPE html>`.
 5. **Ouvre les deux artefacts** pour l'utilisateur, tout de suite (outil Artifact `open`, sinon `open "<lien>"` dans le terminal).
@@ -124,7 +127,7 @@ Copie `templates/devis/index.html` dans `demos/<id>/devis.html` et remplis le bl
 ## Étape 8 · Dans le chat : les liens, le message WhatsApp, puis les questions
 
 1. Les deux liens, chacun sur sa ligne : « Démo : … » et « Devis : … » (déjà ouverts).
-2. En 3 lignes : son vrai problème, les agents et pourquoi, ce que ça lui coûtera par mois (onglet Crédits).
+2. En 3 lignes : son vrai problème, les agents et pourquoi, ce que ça lui coûtera par mois (son abonnement Claude et ses autres outils, onglet Abonnement).
 3. **Le message WhatsApp pour envoyer la démo**, prêt à copier, dans un bloc de code, **à chaque fois**. Annonce-le d'une ligne (« Écrit pour : <prénom du client>, sur WhatsApp, en le vouvoyant/tutoyant »). Il présente **la démo seule** : le devis attend les réponses aux questions. Suis ce modèle (exemple fictif), sans le recopier mot pour mot :
 
    ```text
@@ -143,7 +146,7 @@ Copie `templates/devis/index.html` dans `demos/<id>/devis.html` et remplis le bl
    – le "Relanceur" relance ceux qui n'ont pas répondu, et s'arrête dès qu'ils répondent ;
    – l'"Analyste" vous montre les rendez-vous obtenus.
 
-   Vous relisez et validez tout. <Sa grande crainte, et la réponse en une phrase.> L'onglet « Crédits » montre ce que ça coûte chaque mois.
+   Vous relisez et validez tout. <Sa grande crainte, et la réponse en une phrase.> Tout tourne sur votre abonnement Claude, sans crédits en plus : l'onglet « Abonnement » montre ce que ça coûte chaque mois.
 
    (C'est une maquette visuelle : elle montre à quoi ressemblera votre outil, mais les agents ne sont pas encore branchés. Ils le seront une fois construits avec vos propres outils, dans une interface comme celle-ci.)
 
@@ -197,4 +200,5 @@ Puis donne **le message WhatsApp pour envoyer le devis**, prêt à copier, dans 
 - Rien de sensible dans ce que voit le client.
 - Ne te connecte jamais à un site à la place de l'utilisateur ; ne réutilise pas ses photos ou images.
 - Modèle par défaut pour les agents livrés : le Claude le plus récent adapté (Sonnet pour le volume, Opus pour le raisonnement difficile).
+- **L'IA tourne sur l'abonnement Claude du client**, via Claude Code sur son ordinateur et connecté à son compte (Pro, ou Max si l'usage le demande). Un abonnement sert **une seule personne** : on ne fait jamais passer les demandes de plusieurs personnes par le même abonnement. Préviens le client que les conditions des offres Pro et Max sont celles des particuliers : il désactive « Aider à améliorer Claude » pour que ses données n'entraînent pas les modèles. S'il lui faut un contrat sur ses données (entreprise, santé, pharma…), propose l'offre Team ou Enterprise, ou des crédits API à son nom.
 - En production, les comptes sont **au nom du client**. Celui qui construit l'agent est invité, pas propriétaire.
